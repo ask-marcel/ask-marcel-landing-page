@@ -1,29 +1,40 @@
 {
-  "version": 1,
   "skills": {
     "atelier": {
-      "source": "vdelacou/atelier",
-      "sourceType": "github",
+      "commit": "da6491ebc49de2ef0d1dfebf257521348fe5bc40",
+      "computedHash": "dd834c92639f1e918783e3c0718c36693df31cf60f94839c48b42934a16ba57e",
       "skillPath": "skills/atelier/SKILL.md",
-      "computedHash": "0b0ea7fd0b1c438f8fb429d2cae2a59292f94bcb667d1f94809d7c1042b68102"
+      "source": "vdelacou/atelier",
+      "sourceType": "github"
+    },
+    "atelier-distill": {
+      "commit": "da6491ebc49de2ef0d1dfebf257521348fe5bc40",
+      "computedHash": "05087c7714e247bad65c455c2fcc473d5eb76705bbad0745e12b508b7bda0add",
+      "skillPath": "skills/atelier-distill/SKILL.md",
+      "source": "vdelacou/atelier",
+      "sourceType": "github"
     },
     "atelier-greenfield": {
-      "source": "vdelacou/atelier",
-      "sourceType": "github",
+      "commit": "da6491ebc49de2ef0d1dfebf257521348fe5bc40",
+      "computedHash": "9b2306a0b7f76b037ad651ec53dfe0ceffd1db26f0937930f361edead13b0fdd",
       "skillPath": "skills/atelier-greenfield/SKILL.md",
-      "computedHash": "3a130c20de78b09c1596de7653d9736a3f6b35a735f3ff4a32e658ed3d03b76d"
+      "source": "vdelacou/atelier",
+      "sourceType": "github"
     },
     "atelier-grill-me": {
-      "source": "vdelacou/atelier",
-      "sourceType": "github",
+      "commit": "da6491ebc49de2ef0d1dfebf257521348fe5bc40",
+      "computedHash": "6ff454837e5315b90f42ec97ddc09ee01da0bed63bae8378c9eb21fbdcdea76f",
       "skillPath": "skills/atelier-grill-me/SKILL.md",
-      "computedHash": "70ef971c4798c6dd379da0c80f3c89f1b1503a16ba81403a61885a4733f6edc5"
+      "source": "vdelacou/atelier",
+      "sourceType": "github"
     },
     "atelier-review-me": {
-      "source": "vdelacou/atelier",
-      "sourceType": "github",
+      "commit": "da6491ebc49de2ef0d1dfebf257521348fe5bc40",
+      "computedHash": "ba1635e0976d3664419c9496e174bf187b8d21dff29d7e215b3af38bfff7b754",
       "skillPath": "skills/atelier-review-me/SKILL.md",
-      "computedHash": "1984f80aafceb085c119a4b10bc6c5eb4628c3a44818441c1f3464459d89b7c3"
+      "source": "vdelacou/atelier",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

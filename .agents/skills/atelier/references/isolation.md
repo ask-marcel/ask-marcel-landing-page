@@ -36,10 +36,16 @@ const rows = await db.transaction(async (tx) => {
 ```
 
 ```sql
--- migration: the second layer; a forgotten WHERE clause is caught here
+-- migration: the second layer; a forgotten WHERE clause is caught here. A policy does
+-- nothing until row-level security is enabled on the table, and FORCE applies it to the
+-- table's owner too, the role migrations and often the app run as.
+ALTER TABLE invoices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE invoices FORCE ROW LEVEL SECURITY;
 CREATE POLICY tenant_isolation ON invoices
   USING (org_id = current_setting('app.current_org')::uuid);
 ```
+
+The policy ships in the same change as the filter, as a file. A repo with no migration tooling and no `migrations/` folder still gets one: a plain SQL migration, `migrations/NNNN_<table>_tenant_isolation.sql`, numbered after the highest present (`0001` when none is), holding the three statements above. A comment, a TODO, or a closing note that names RLS is not a second layer; it is the miss this section exists to prevent.
 
 Java: run the `set_config` native query inside the same `@Transactional` block as the read. The policy is identical; the layer that forgets is different, the layer that catches is the same.
 
@@ -114,7 +120,7 @@ export const invoices = pgTable('invoices', {
 app.get('/me/invoices', requireAuth, (c) => c.json(listInvoices(c.get('claims').org_id)));
 ```
 
-## 7. No service-token backdoor for bulk reads (7.7)
+## 7. No service-token backdoor for bulk reads (canon 7.7)
 
 Every API call carries the token of the user or tenant it acts for (section 1). There is **no anonymous service-key route** that returns everyone's rows for a dashboard or an export: that one endpoint bypasses every per-owner control in the system, and one leaked key becomes total exposure.
 
@@ -134,12 +140,12 @@ The in-memory fakes in `src/test-helpers/` must model the boundary, or use-case 
 
 ## Executable tripwire
 
-`assets/check-isolation-tests.sh` refuses a newly staged route/resource file with no nearby test mentioning a 404 (globs configurable at the top of the script; `*public*`/`*health*` paths exempt by convention). It is deliberately the weakest of the four guards: it proves a cross-tenant test exists near the route, not that it asserts the right thing. The per-endpoint test above remains the contract; the wire just refuses the common failure of landing a route with no isolation test at all.
+`assets/check-isolation-tests.sh` refuses a newly staged route/resource file with no test named for it (the route's basename in the test's filename, `invoices.test.ts` for `invoices.ts`, `InvoiceResourceTest.java` for `InvoiceResource.java`) that asserts a 404 inside a test block, comments excluded (globs configurable at the top of the script; `*public*`/`*health*`/`*to-response*` paths exempt by convention, the last because a response mapper is a presenter, not a route). It is deliberately the weakest of the five guards: it proves a named cross-tenant test asserts a 404 somewhere, not that it asserts the right thing. The per-endpoint test above remains the contract; the wire just refuses the common failure of landing a route with no isolation test at all.
 
 ## Review checklist (changes in a multi-user code path)
 
 1. Where does the owner id come from? A verified claim (or a branded `OrgId` minted from one), or something the caller controls?
-2. Is there a second enforcement layer (RLS or equivalent) behind the application filter?
+2. Is there a second enforcement layer (RLS or equivalent) behind the application filter, written as a migration file in this diff, not a comment?
 3. What happens when the owner context is missing? Empty result, or everything?
 4. Does the runtime role's grant list match what the code path needs, nothing more?
 5. Does the endpoint ship its cross-tenant 404 test and, at the edge, the forged-header test?
