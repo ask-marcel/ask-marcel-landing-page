@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "bradlc.vscode-tailwindcss",
+    "usernamehw.errorlens",
+    "lacroixdavid1.vscode-format-context-menu",
+    "kisstkondoros.vscode-codemetrics",
+    "snyk-security.snyk-vulnerability-scanner",
+    "sonarsource.sonarlint-vscode"
+  ]
+}

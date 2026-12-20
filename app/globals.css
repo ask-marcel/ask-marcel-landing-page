@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography - Font Families */
+  --font-family-display: "Playfair Display", Georgia, serif;
+  --font-family-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Enterprise Palette - Primary (Cool Grays, Almost Black) */
+  --color-primary-50: #F8F9FA;
+  --color-primary-100: #F1F3F5;
+  --color-primary-200: #E9ECEF;
+  --color-primary-300: #DEE2E6;
+  --color-primary-400: #CED4DA;
+  --color-primary-500: #ADB5BD;
+  --color-primary-600: #6C757D;
+  --color-primary-700: #495057;
+  --color-primary-800: #343A40;
+  --color-primary-900: #212529;
+  --color-primary-950: #0A0A0A;
+
+  /* Accent Color - Subtle Navy (Barely Visible) */
+  --color-accent-50: #F8FAFC;
+  --color-accent-100: #F1F5F9;
+  --color-accent-200: #E2E8F0;
+  --color-accent-300: #CBD5E1;
+  --color-accent-400: #94A3B8;
+  --color-accent-500: #64748B;
+  --color-accent-600: #475569;
+  --color-accent-700: #334155;
+  --color-accent-800: #1E293B;
+  --color-accent-900: #0F172A;
+  --color-accent-950: #020617;
+
+  /* Neutral - Warm Grays */
+  --color-neutral-50: #fafaf9;
+  --color-neutral-100: #f5f5f4;
+  --color-neutral-200: #e7e5e4;
+  --color-neutral-300: #d6d3d1;
+  --color-neutral-400: #a8a29e;
+  --color-neutral-500: #78716c;
+  --color-neutral-600: #57534e;
+  --color-neutral-700: #44403c;
+  --color-neutral-800: #292524;
+  --color-neutral-900: #1c1917;
+  --color-neutral-950: #0c0a09;
+
+  /* Minimal Enterprise Shadows - Barely Visible */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.02);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-md: 0 2px 4px 0 rgb(0 0 0 / 0.04);
+  --shadow-lg: 0 4px 8px 0 rgb(0 0 0 / 0.06);
+  --shadow-xl: 0 8px 16px 0 rgb(0 0 0 / 0.08);
+  --shadow-2xl: 0 16px 32px 0 rgb(0 0 0 / 0.1);
+  --shadow-premium: 0 20px 40px 0 rgb(0 0 0 / 0.08);
+  --shadow-primary: 0 2px 8px 0 rgb(0 0 0 / 0.04);
+  --shadow-accent: 0 2px 8px 0 rgb(0 0 0 / 0.06);
+
+  /* The real macOS window controls. Drawn grey, they were the one native signal in
+     the mockup and they said nothing; these are the actual system colours. */
+  --color-mac-close: #FF5F57;
+  --color-mac-minimize: #FEBC2E;
+  --color-mac-zoom: #28C840;
+
+  /* Motion. The enterprise aesthetic stays still; the one exception is the hero
+     mockup, where the agent narrates its own work. That is the product's whole claim,
+     so the demo runs itself on a loop rather than playing once and freezing.
+
+     One 10s cycle, shared by every animated part, with each part's in and out points
+     written as percentages of it rather than as delays. Percentages keep the parts in
+     lockstep forever; delays would let each element reset at its own moment and the
+     loop would visibly come apart.
+
+     Timeline: step one at 0.4s, step two at 1.4s, step three at 2.4s with its spinner
+     running, the spinner giving way to a tick at 4.2s, the reply at 5.1s, everything
+     held until 9s, then cleared.
+
+     Every use is gated behind motion-safe:, and the unanimated state is the finished
+     one, so a reduced-motion visitor sees a completed conversation rather than a blank
+     card waiting for an animation that never runs. */
+  --animate-demo-step-1: demo-step-1 10s ease-out infinite;
+  --animate-demo-step-2: demo-step-2 10s ease-out infinite;
+  --animate-demo-step-3: demo-step-3 10s ease-out infinite;
+  --animate-demo-spinner: demo-spinner 10s ease-out infinite;
+  --animate-demo-check: demo-check 10s ease-out infinite;
+  --animate-demo-reply: demo-reply 10s ease-out infinite;
+
+  @keyframes demo-step-1 {
+    0% {
+      opacity: 0;
+      transform: translateY(0.25rem);
+    }
+    4%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    96%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes demo-step-2 {
+    0%,
+    9% {
+      opacity: 0;
+      transform: translateY(0.25rem);
+    }
+    14%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    96%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes demo-step-3 {
+    0%,
+    19% {
+      opacity: 0;
+      transform: translateY(0.25rem);
+    }
+    24%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    96%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* The spinner exists only while the step is genuinely in progress. The previous
+     build left it turning forever, so the card read as hung rather than working. */
+  @keyframes demo-spinner {
+    0%,
+    23% {
+      opacity: 0;
+    }
+    26%,
+    40% {
+      opacity: 1;
+    }
+    44%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes demo-check {
+    0%,
+    40% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    45%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    96%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes demo-reply {
+    0%,
+    47% {
+      opacity: 0;
+      transform: translateY(0.25rem);
+    }
+    54%,
+    90% {
+      opacity: 1;
+      transform: none;
+    }
+    96%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Spacing Scale - Generous */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 8rem;
+}
+
+/* Remove all flashy animations for enterprise aesthetic */
+
+/* Base Styles */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Typography Scale - Modern, Precise */
+.text-heading-xl {
+  font-size: 2.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.text-heading-lg {
+  font-size: 1.875rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
