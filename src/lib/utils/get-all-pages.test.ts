@@ -9,7 +9,7 @@ describe('the site identity the sitemap and structured data publish', () => {
   });
 
   it('points visitors at the real repository and its licence', () => {
-    expect(seoConfig.repositoryUrl).toBe('https://github.com/vdelacou/ask-marcel-studio');
+    expect(seoConfig.repositoryUrl).toBe('https://github.com/ask-marcel/ask-marcel-studio');
     expect(seoConfig.licenseUrl.startsWith(seoConfig.repositoryUrl)).toBe(true);
   });
 });

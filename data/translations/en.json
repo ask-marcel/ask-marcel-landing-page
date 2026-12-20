@@ -38,7 +38,7 @@
     },
     "cta": {
       "name": "View on GitHub",
-      "href": "https://github.com/vdelacou/ask-marcel-studio"
+      "href": "https://github.com/ask-marcel/ask-marcel-studio"
     },
     "mobileMenuButtonLabels": {
       "open": "Open navigation menu",
@@ -56,7 +56,7 @@
     "cta": {
       "primary": {
         "name": "View on GitHub",
-        "href": "https://github.com/vdelacou/ask-marcel-studio"
+        "href": "https://github.com/ask-marcel/ask-marcel-studio"
       },
       "secondary": "See what Marcel can do"
     },
@@ -141,7 +141,7 @@
     ],
     "cta": {
       "text": "View on GitHub",
-      "href": "https://github.com/vdelacou/ask-marcel-studio",
+      "href": "https://github.com/ask-marcel/ask-marcel-studio",
       "subtext": "bun install && bun run dev, macOS DMG coming soon"
     }
   },
@@ -251,7 +251,7 @@
           },
           {
             "question": "Where do I report a bug or contribute?",
-            "answer": "On GitHub at github.com/vdelacou/ask-marcel-studio. Issues and pull requests are welcome. The project is at version 0.1.0."
+            "answer": "On GitHub at github.com/ask-marcel/ask-marcel-studio. Issues and pull requests are welcome. The project is at version 0.1.0."
           }
         ]
       }
@@ -262,7 +262,7 @@
     "description": "Open source, MIT licensed, bring your own model. Marcel reads, drafts and remembers, and you stay the one who sends.",
     "button": {
       "name": "View on GitHub",
-      "href": "https://github.com/vdelacou/ask-marcel-studio"
+      "href": "https://github.com/ask-marcel/ask-marcel-studio"
     },
     "note": "macOS DMG coming soon. Today: bun install && bun run dev"
   },
@@ -273,8 +273,8 @@
       "license": "MIT License"
     },
     "links": {
-      "github": "https://github.com/vdelacou/ask-marcel-studio",
-      "license": "https://github.com/vdelacou/ask-marcel-studio/blob/main/LICENSE"
+      "github": "https://github.com/ask-marcel/ask-marcel-studio",
+      "license": "https://github.com/ask-marcel/ask-marcel-studio/blob/main/LICENSE"
     },
     "copyright": "© {year} Vincent Delacourt. MIT licensed."
   }

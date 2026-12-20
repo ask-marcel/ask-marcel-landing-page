@@ -1,17 +1,17 @@
 # www.ask-marcel.com
 
-Marketing site for [Ask Marcel Studio](https://github.com/vdelacou/ask-marcel-studio), the open-source macOS AI studio. Next.js 16 App Router, static export, Tailwind v4, English only, one page.
+Marketing site for [Ask Marcel Studio](https://github.com/ask-marcel/ask-marcel-studio), the open-source macOS AI studio. Next.js 16 App Router, static export, Tailwind v4, English only, one page.
 
 ## Commands
 
 Run from the repo root:
 
 ```bash
-bun run --filter pandaaverse-02-www-ask-marcel.com dev
-bun run --filter pandaaverse-02-www-ask-marcel.com lint
-bun run --filter pandaaverse-02-www-ask-marcel.com typecheck
-bun run --filter pandaaverse-02-www-ask-marcel.com test
-bun run --filter pandaaverse-02-www-ask-marcel.com build
+bun run dev
+bun run lint
+bun run typecheck
+bun run test
+bun run build
 ```
 
 `build` writes static HTML to `out/`; `start` serves that directory.

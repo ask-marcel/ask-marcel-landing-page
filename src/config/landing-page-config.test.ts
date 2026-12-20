@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import enTranslations from '../../data/translations/en.json';
 import { getLandingPageConfig } from './landing-page-config';
 
-const repositoryUrl = 'https://github.com/vdelacou/ask-marcel-studio';
+const repositoryUrl = 'https://github.com/ask-marcel/ask-marcel-studio';
 
 describe('what the landing page asks a visitor to do', () => {
   it('sends the primary call to action to the repository, since there is no installer yet', async () => {
