@@ -18,7 +18,7 @@ const FooterCTA: FC<FooterCTAProps> = ({ title, description, ctaButton, note, cr
   const CtaButtonLink = createLink(ctaButton.href);
 
   return (
-    <section className="border-t border-primary-200 bg-primary-50 py-24 sm:py-32">
+    <section className="border-t border-primary-200 bg-primary-50 py-12 sm:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <SectionHeader title={title} description={description} spacing="compact" />
