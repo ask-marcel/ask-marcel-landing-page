@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+#
+# The fast gates. CI (.github/workflows/ci.yml) runs the same scripts on every pull request, plus the build.
+# Install once per clone: git config core.hooksPath .githooks
+#
+# The scripts stay in the vendored standard and are not copied to scripts/: a new version of the standard
+# brings its gates with it, and no second copy can drift from the first.
+set -euo pipefail
+
+gates=.agents/skills/atelier/assets
+
+echo "[1/8] commit size"
+bash "$gates/check-commit-size.sh"
+
+echo "[2/8] package.json"
+bash "$gates/check-package-json.sh"
+
+echo "[3/8] secrets in the staged lines"
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --staged --pre-commit --ignore-gitleaks-allow --redact --no-banner
+else
+  echo "  gitleaks is not on the PATH: CI scans the full history" >&2
+fi
+
+echo "[4/8] names of persons in the staged lines"
+bash "$gates/check-identity.sh"
+
+echo "[5/8] discipline tripwires"
+bash "$gates/check-disciplines.sh"
+
+echo "[6/8] lint of the staged files"
+bash "$gates/lint-staged.sh"
+
+echo "[7/8] typecheck"
+bun run typecheck
+
+echo "[8/8] tests"
+bun run test
