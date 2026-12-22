@@ -70,8 +70,9 @@ jobs:
       - name: the README's Verify block still runs
         run: bash "$GATES/check-docs.sh"
 
-  # The two jobs below stay skipped until the owner sets the variable DEPLOY_ENABLED to true. The
-  # README says what else they need.
+  # Vercel publishes main by itself today, so the two jobs below are a spare way and stay skipped.
+  # With DEPLOY_ENABLED set to true and Vercel still connected, each push is published twice: the
+  # README says what to change first.
   preview:
     needs: gates
     # A pull request from a fork or from Dependabot gets no secret, so it gets no preview.

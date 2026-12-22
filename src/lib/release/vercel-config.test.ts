@@ -16,6 +16,6 @@ test('the short download address of a platform goes where the button on the page
   expect(vercel.redirects).toEqual(expected);
 });
 
-test('a push to GitHub never deploys on its own: only the workflow does, after the gates', () => {
-  expect(vercel.git.deploymentEnabled).toBe(false);
+test('leaves the publishing of main to Vercel, so the live site does not stop at an old page', () => {
+  expect(vercel).not.toHaveProperty('git');
 });
