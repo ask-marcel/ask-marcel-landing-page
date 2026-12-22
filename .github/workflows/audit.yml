@@ -1,0 +1,30 @@
+# .github/workflows/audit.yml - known security faults in the packages, and the age of the vendored standard
+#
+# Not a part of ci.yml: advisories change each day with no change here. It runs daily, and on a pull
+# request that changes a package or the standard.
+name: audit
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  pull_request:
+    paths:
+      - package.json
+      - bun.lock
+      - .agents/skills/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - run: bun install --frozen-lockfile
+      - run: bun audit --audit-level=high
+      - name: the vendored standard is current
+        if: ${{ !cancelled() }}
+        env:
+          SKILL_PIN_UPSTREAM: https://github.com/vdelacou/atelier
+        run: bash .agents/skills/atelier/assets/check-skill-pin.sh
