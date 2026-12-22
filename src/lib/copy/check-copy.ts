@@ -14,7 +14,7 @@ const bannedWords: readonly { word: string; pattern: RegExp }[] = [
   { word: 'CLI', pattern: /\bcli\b/i },
   { word: 'token', pattern: /\btokens?\b/i },
   { word: 'never leaves', pattern: /\b(never|not) leaves?\b|\bleaves? (your|the) (own )?(computer|laptop|machine|mac|pc)\b/i },
-  { word: 'stays on your computer', pattern: /\bstays? (only )?(on|in) (your|the) (own )?(computer|laptop|machine|mac|pc)\b/i },
+  { word: 'stays on your computer', pattern: /\bstays? (only )?(on|in) (your|the) (own )?(computer|laptop|machine|mac|pc)\b|\b(stays?|remains?|kept) local(ly)?\b/i },
   { word: 'drafts only', pattern: /\bdrafts only\b/i },
   { word: 'a version number', pattern: /\b(version|v) ?\d|\b0\d\b|\b\d+\.\d+\.\d+\b/i },
   { word: 'em dash', pattern: /\u2014/ },

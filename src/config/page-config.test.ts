@@ -52,7 +52,8 @@ describe('what the page says about events marked private', () => {
     const answer = faq.faqs.find(({ question }) => question.includes('private events'))?.answer;
 
     expect(answer).toStartWith('Yes');
-    expect(answer).toContain('"Preparation"');
+    expect(answer).toContain('never the subject');
+    expect(answer).toContain('the company behind your AI app');
     expect(work.features.filter(({ desc }) => /private/i.test(desc))).toEqual([]);
   });
 });

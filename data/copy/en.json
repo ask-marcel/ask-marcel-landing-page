@@ -46,7 +46,7 @@
       "you": "You own the decisions.",
       "marcel": "Ask Marcel owns the execution."
     },
-    "description": "Your job is to take the ten decisions with the most impact each day. Marcel does the rest: the mail, the slides, the meeting preparation and the documents.",
+    "description": "Your job is to take the ten decisions with the most impact each day. Marcel prepares the rest: the mail, the slides, the meeting preparation and the documents.",
     "audience": "For people who work in Outlook, Teams and Office. Runs in the Claude desktop app.",
     "cta": {
       "primary": "Try one decision",
@@ -60,10 +60,10 @@
   },
   "demo": {
     "title": "One of your ten",
-    "note": "An example with invented names.",
+    "note": "An invented example.",
     "decisionLabel": "You decide",
     "executionLabel": "Marcel prepares",
-    "question": "Larkfield asks to move the launch from 3 March to 24 March. What do you answer?",
+    "question": "A client asks to move the launch from 3 March to 24 March. What do you answer?",
     "context": "Their project lead wrote this morning.",
     "options": [
       {
@@ -82,7 +82,7 @@
         "risk": "The client can be unhappy.",
         "execution": [
           "A polite reply that explains why 3 March stays, in your drafts",
-          "The list of what Larkfield must deliver before 3 March",
+          "The list of what the client must deliver before 3 March",
           "A reminder to check their progress next week"
         ]
       },
@@ -93,14 +93,14 @@
         "execution": [
           "A reply that offers 17 March, in your drafts",
           "A short note on what 17 March changes for your team",
-          "A reminder if Larkfield does not answer in two days"
+          "A reminder if the client does not answer in two days"
         ]
       }
     ],
     "footnote": "No reply goes out before you press send."
   },
   "work": {
-    "title": "The rest is his job",
+    "title": "He prepares the rest",
     "description": "Marcel reads your mail, calendar, Teams chats and files, and prepares. You choose.",
     "items": [
       {
@@ -147,7 +147,7 @@
       },
       {
         "title": "Sign in and start",
-        "desc": "Open a new session and say the sentence that the installer gives you. Your browser opens for the Microsoft sign-in."
+        "desc": "Open a new session in the same folder and say the sentence that the installer gives you. Your browser opens for the Microsoft sign-in."
       }
     ],
     "downloads": {
@@ -244,7 +244,7 @@
       },
       {
         "question": "Does he read private events?",
-        "answer": "Yes. He reads and prepares them like all your other events. If he puts a block in your calendar for one, the block says only \"Preparation\"."
+        "answer": "Yes, like all your other events. What he reads goes to the company behind your AI app, like your mail. If he puts a block in your calendar for one, its title says only that it is a draft preparation, never the subject."
       },
       {
         "question": "What does it cost?",
@@ -252,7 +252,7 @@
       },
       {
         "question": "Will my company allow it?",
-        "answer": "Marcel signs in as you, in your own mailbox, and asks for no new app in your company's Microsoft 365. Some companies block this kind of sign-in. Follow the rules of your IT team."
+        "answer": "Marcel signs in as you, in your own mailbox, through the sign-in of Microsoft's own Teams website. So no new app is registered in your company. Some companies block this. Ask your IT team before you install."
       },
       {
         "question": "Which computer do I need?",

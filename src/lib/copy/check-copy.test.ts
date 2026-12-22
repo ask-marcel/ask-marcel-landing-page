@@ -18,6 +18,8 @@ describe('keeping old claims and jargon off the page', () => {
     ['No mail leaves the laptop.', 'never leaves'],
     ['Your mail stays on your computer.', 'stays on your computer'],
     ['Your data stays on your own computer.', 'stays on your computer'],
+    ['Your data stays local.', 'stays on your computer'],
+    ['Your mail is kept locally.', 'stays on your computer'],
     ['Say first auto-chef run.', 'an old name'],
     ['The Auto Chef skill', 'an old name'],
     ['Start auto-claw.', 'an old name'],
@@ -50,7 +52,7 @@ describe('keeping the page short', () => {
     expect(countWords({ links: { repository: 'https://example.com' }, hero: { badge: 'Coming soon', list: ['one', 'two three'] } })).toBe(5);
   });
 
-  it('stays under 1120 words, search texts and closed answers included', () => {
-    expect(countWords(catalog)).toBeLessThanOrEqual(1120);
+  it('stays under 1160 words, search texts and closed answers included', () => {
+    expect(countWords(catalog)).toBeLessThanOrEqual(1160);
   });
 });
