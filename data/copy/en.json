@@ -58,6 +58,51 @@
       "Free and open source"
     ]
   },
+  "chat": {
+    "windowTitle": "Your AI desktop app",
+    "label": "An invented conversation.",
+    "pause": {
+      "word": "Pause",
+      "more": "the animation"
+    },
+    "sidebar": {
+      "header": "Conversations",
+      "items": [
+        {
+          "label": "Inbox triage",
+          "active": true
+        },
+        {
+          "label": "Board deck follow-up",
+          "active": false
+        },
+        {
+          "label": "Q3 budget review",
+          "active": false
+        }
+      ]
+    },
+    "question": "What did I miss from Anna this week?",
+    "toolCard": {
+      "title": "Marcel is working",
+      "items": [
+        {
+          "label": "Reading your last 5 emails",
+          "done": true
+        },
+        {
+          "label": "Checking Thursday's calendar",
+          "done": true
+        },
+        {
+          "label": "Drafting a reply in your voice",
+          "done": false
+        }
+      ]
+    },
+    "reply": "Anna sent two updates on the Q3 budget. The deadline moved to Friday, so I drafted a reply confirming you will review by Thursday. It is waiting in your Outlook drafts.",
+    "composer": "Ask Marcel, or type / for a skill"
+  },
   "demo": {
     "title": "One of your ten",
     "note": "An invented example.",

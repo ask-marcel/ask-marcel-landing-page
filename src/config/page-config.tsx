@@ -2,6 +2,7 @@ import copy from '../../data/copy/en.json';
 import { FeatureIcon1 as MailIcon } from '../components/atoms/icons/feature-icons';
 import { PrivacyIcon2 as ShieldIcon, PrivacyIcon3 as LockIcon, PrivacyIcon4 as ComputerIcon } from '../components/atoms/icons/privacy-icons';
 import { CalendarIcon, DocumentIcon, ListIcon, NoEntryIcon, PresentationIcon, TrendIcon } from '../components/atoms/icons/work-icons';
+import type { ChatWindowProps } from '../components/organisms/chat-window';
 import type { DecisionDemoProps } from '../components/organisms/decision-demo';
 import type { FrequentlyAskedQuestionsProps } from '../components/organisms/faq';
 import type { FeaturesProps } from '../components/organisms/features';
@@ -24,7 +25,8 @@ export type PageConfig = {
     ctaProps: { name: string; href: string };
     mobileMenuButtonLabels: { open: string; close: string };
   };
-  hero: Omit<HeroProps, 'createLink' | 'demoSlot'>;
+  hero: Omit<HeroProps, 'createLink' | 'chatSlot' | 'demoSlot'>;
+  chat: ChatWindowProps;
   demo: Omit<DecisionDemoProps, 'selected' | 'onSelect'>;
   work: FeaturesProps;
   install: Omit<InstallProps, 'createLink'>;
@@ -71,7 +73,7 @@ const footerOf = ({ footer, links }: PageCopy): PageConfig['footer'] => ({
 
 /** The page text as component props. The published page passes nothing; a test passes a catalogue of its own. */
 export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
-  const { hero, demo, work, local, plugins, safety, faq, footerCTA, links } = pageCopy;
+  const { hero, chat, demo, work, local, plugins, safety, faq, footerCTA, links } = pageCopy;
   return {
     navBar: navBarOf(pageCopy),
     hero: {
@@ -83,6 +85,7 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
       cta2: { name: hero.cta.secondary, href: '#install' },
       guarantees: hero.guarantees,
     },
+    chat,
     demo,
     work: { sectionTitle: work.title, introText: work.description, features: work.items.map((item, index) => ({ ...item, icon: workIcons.at(index) ?? MailIcon })) },
     install: installOf(pageCopy),
