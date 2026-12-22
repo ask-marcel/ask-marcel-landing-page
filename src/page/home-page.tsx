@@ -25,6 +25,7 @@ export type HomePageProps = {
 
 const HomePage = ({ translations, landingPageConfig }: HomePageProps): ReactElement => {
   const { mobileMenuOpen, handleMobileMenuToggle, closeMobileMenu } = useNavState();
+  const { title } = landingPageConfig.hero;
 
   const BrandImageWrapper = createImageWrapper(landingPageConfig.navBar.brandImage);
   const BrandLinkWrapper = createBrandLinkWrapper(landingPageConfig.navBar.brandHref);
@@ -45,7 +46,13 @@ const HomePage = ({ translations, landingPageConfig }: HomePageProps): ReactElem
         onNavigate={closeMobileMenu}
       />
       <main>
-        <Hero createLink={createLinkWrapper} {...landingPageConfig.hero} mockupSlot={<AppWindowMockup {...landingPageConfig.hero.mockup} />} />
+        <Hero
+          createLink={createLinkWrapper}
+          {...landingPageConfig.hero}
+          title={{ you: `${title.left} ${title.withGradient}`, marcel: title.right }}
+          audience=""
+          demoSlot={<AppWindowMockup {...landingPageConfig.hero.mockup} />}
+        />
         <Features {...landingPageConfig.features} />
         <HowItWorks {...landingPageConfig.howItWorks} CtaLink={createLinkWrapper(landingPageConfig.howItWorks.cta.href)} />
         <Privacy {...landingPageConfig.privacy} mockupSlot={<SettingsMockup {...landingPageConfig.privacy.mockup} />} />

@@ -7,8 +7,10 @@ import type { CreateLink } from '../../types';
 export type HeroProps = {
   createLink: CreateLink;
   badge: string;
-  title: { right: string; withGradient: string; left: string };
+  title: { you: string; marcel: string };
   description: string;
+  /** For whom it is and where it runs. */
+  audience: string;
   cta1: {
     name: string;
     href: string;
@@ -18,61 +20,50 @@ export type HeroProps = {
     href: string;
   };
   guarantees: string[];
-  mockupSlot?: ReactNode;
+  demoSlot?: ReactNode;
 };
 
-export const Hero: FC<HeroProps> = ({ badge, title, description, cta1, cta2, guarantees, createLink, mockupSlot }) => {
-  const Cta1Link = createLink(cta1.href);
-  const Cta2Link = createLink(cta2.href);
+export const Hero: FC<HeroProps> = ({ badge, title, description, audience, cta1, cta2, guarantees, createLink, demoSlot }) => (
+  <section className="bg-white">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto max-w-4xl text-center">
+        <Badge variant="neutral">{badge}</Badge>
 
-  return (
-    <section className="relative overflow-hidden bg-white">
-      {/* The demo leads. It is the only thing on the page that shows the product
-          working rather than describing it, and it plays itself, so putting it first
-          means a visitor sees the product do its job before reading a claim about it.
-          The copy follows, centred and short, with its opening lines still in view. */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8">
-        {mockupSlot}
+        {/* Two sentences, two owners: the space keeps them apart in the accessible name too. */}
+        <h1 className="my-5 text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <span className="block text-primary-950">{title.you}</span> <span className="mt-1 block text-accent-600">{title.marcel}</span>
+        </h1>
 
-        <div className="mx-auto mt-14 max-w-3xl text-center lg:mt-16">
-          <Badge variant="neutral">{badge}</Badge>
+        <p className="text-body-lg mx-auto max-w-2xl text-pretty text-primary-700">{description}</p>
+        <p className="mx-auto mt-4 mb-7 max-w-2xl text-base font-medium text-balance text-primary-950">{audience}</p>
 
-          <h1 className="my-6 text-4xl font-semibold tracking-tight text-balance text-primary-950 sm:text-5xl lg:text-6xl">
-            {title.left} <span className="bg-linear-to-br from-accent-500 via-accent-700 to-primary-950 bg-clip-text text-transparent">{title.withGradient}</span>{' '}
-            {/* Explicit space: the next span is a block, so JSX would otherwise strip the
-                newline and the accessible name would read "365and never sends". */}
-            <span className="mt-2 block">{title.right}</span>
-          </h1>
-
-          {/* Held to a narrower measure than the headline: 48rem of 18px text runs past
-              85 characters a line, which is beyond comfortable reading. */}
-          <p className="text-body-lg mx-auto mb-8 max-w-2xl text-primary-700">{description}</p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <LinkButton Link={Cta1Link} variant="primary" size="lg">
-              {cta1.name}
-            </LinkButton>
-            <LinkButton Link={Cta2Link} variant="secondary" size="lg">
-              {cta2.name}
-            </LinkButton>
-          </div>
-
-          {/* The three bounds on what the agent can do, stated before the visitor has to scroll for them. */}
-          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            {guarantees.map((guarantee) => (
-              <li key={guarantee} className="flex items-center gap-2 text-sm font-medium text-primary-700">
-                <span className="text-accent-700">
-                  <CheckIcon className="size-4" />
-                </span>
-                {guarantee}
-              </li>
-            ))}
-          </ul>
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <LinkButton Link={createLink(cta1.href)} variant="primary" size="lg">
+            {cta1.name}
+          </LinkButton>
+          <LinkButton Link={createLink(cta2.href)} variant="secondary" size="lg">
+            {cta2.name}
+          </LinkButton>
         </div>
-      </div>
 
-      {/* Minimal Grid Background */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-size-[4rem_4rem]"></div>
-    </section>
-  );
-};
+        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          {guarantees.map((guarantee) => (
+            <li key={guarantee} className="flex items-center gap-2 text-sm font-medium text-primary-700">
+              <span aria-hidden="true" className="text-accent-700">
+                <CheckIcon className="size-4" />
+              </span>
+              {guarantee}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {demoSlot && (
+        <div id="try" className="mt-10 scroll-mt-20 sm:mt-14">
+          {demoSlot}
+        </div>
+      )}
+    </div>
+  </section>
+);
+
+Hero.displayName = 'Hero';
