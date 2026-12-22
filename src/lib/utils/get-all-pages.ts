@@ -1,6 +1,7 @@
 export type PageInfo = {
   path: string;
-  lastModified?: Date;
+  /** The day of the last change of the text. A build with no change of the text keeps it. */
+  lastModified: Date;
   changeFrequency?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
   priority?: number;
 };
@@ -12,6 +13,7 @@ export type PageInfo = {
 export const getAllPages = async (): Promise<PageInfo[]> => [
   {
     path: '/',
+    lastModified: new Date('2026-12-22'),
     changeFrequency: 'monthly',
     priority: 1,
   },

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { seoConfig } from '../src/config/landing-page-config';
+import { seo } from '../data/copy/en.json';
 
 export const dynamic = 'force-static';
 
@@ -10,7 +10,7 @@ const robots = (): MetadataRoute.Robots => {
       allow: '/',
       disallow: [],
     },
-    sitemap: `${seoConfig.siteUrl}/sitemap.xml`,
+    sitemap: `${seo.siteUrl}/sitemap.xml`,
   };
 };
 
