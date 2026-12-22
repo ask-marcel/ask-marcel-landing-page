@@ -26,7 +26,7 @@ export type PageConfig = {
     mobileMenuButtonLabels: { open: string; close: string };
   };
   hero: Omit<HeroProps, 'createLink' | 'chatSlot' | 'demoSlot'>;
-  chat: ChatWindowProps;
+  chat: Omit<ChatWindowProps, 'paused' | 'onTogglePause'>;
   demo: Omit<DecisionDemoProps, 'selected' | 'onSelect'>;
   work: FeaturesProps;
   install: Omit<InstallProps, 'createLink'>;

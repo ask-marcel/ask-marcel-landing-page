@@ -43,7 +43,7 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | Replies wait in the Outlook drafts, in the visitor's style | Skill: `references/drafts.md` | Text. Quality not measured |
 | A first draft of slides | Skill: `agents/document-builder.md` | Text. Without a deck tool in the agent the result is an outline. Quality not measured |
 | Documents show a missing fact as a gap | Skill: `references/drafts.md` | Text |
-| In the drawn chat, he reads mail, checks the calendar, and leaves a reply in the Outlook drafts | Command line: the mail and calendar commands. Skill: `references/drafts.md` | Code and text. The names, the dates and the budget are invented |
+| In the drawn chat, he reads mail, sees that a day in the calendar is free, and leaves a reply in the Outlook drafts that asks a question | Command line: the mail and calendar commands. Skill: `references/drafts.md` | Code and text. The names, the dates and the budget are invented, and a note below the chat says so. The reply only asks: it agrees to nothing, because the decision is the visitor's |
 | Meetings are prepared before and followed up after | Skill: `references/plan.md` | Text |
 | He reads and prepares private events like all others, and the title of a calendar block for one says only that it is a draft preparation, never the subject | Decision of the owner, 22 December 2026. Skill: `references/plan.md`, `agents/drafter.md`; its plan program: `plan-view.ts` | On the main branch of the skill since 22 December 2026. Code and tests for the plan. The title of the block is a written rule for the agent: no code holds it |
 | He learns from what the visitor really sent | Skill: `references/learn-loop.md` | Text |
