@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/download/win-x64", "destination": "/#install", "permanent": false },
+    { "source": "/download/macos-arm64", "destination": "/#install", "permanent": false },
+    { "source": "/download/linux-x64", "destination": "/#install", "permanent": false }
+  ]
+}
