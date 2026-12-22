@@ -2,7 +2,8 @@
 #
 # The set is the atelier standard for a Next.js site (.agents/skills/atelier/assets/ci-next.yml), for a
 # repository with one package at its root. The gate scripts run from the vendored standard, as in the
-# hooks. Nothing here deploys, and no step needs a secret.
+# hooks. No gate needs a secret. The two deploy jobs at the end do, and they stay skipped until the
+# owner has set them up.
 #
 # Each action is pinned to a full commit; the comment names its release.
 name: ci
@@ -68,3 +69,44 @@ jobs:
         run: bash "$GATES/check-bundle-size.sh" out
       - name: the README's Verify block still runs
         run: bash "$GATES/check-docs.sh"
+
+  # The two jobs below stay skipped until the owner sets the variable DEPLOY_ENABLED to true. The
+  # README says what else they need.
+  preview:
+    needs: gates
+    # A pull request from a fork gets no secret, so it gets no preview.
+    if: vars.DEPLOY_ENABLED == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: preview
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - run: bun install --frozen-lockfile
+      - run: bash scripts/deploy.sh preview
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+  production:
+    needs: gates
+    if: vars.DEPLOY_ENABLED == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    # One production deploy at a time, and none is stopped halfway.
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - run: bun install --frozen-lockfile
+      - run: bash scripts/deploy.sh production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
