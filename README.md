@@ -56,8 +56,6 @@ src/lib/              text check, release state, layout wrappers, seo, hooks, ut
 src/page/             home-page.tsx, the one 'use client' shell
 ```
 
-The page before this one left files that nothing uses: `data/translations/`, `src/config/landing-page-config.tsx`, `src/lib/i18n/` and the organisms `app-window-mockup`, `settings-mockup`, `how-it-works` and `stats`. They stay until the owner agrees to delete their tests.
-
 ## How a change is made
 
 - **Text**: edit `data/copy/en.json`. `src/lib/copy/check-copy.ts` refuses old product names, jargon, version numbers and the claim that data never leaves the computer. Each claim needs its proof in the claims table of `PRODUCT.md`.
