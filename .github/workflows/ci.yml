@@ -74,8 +74,11 @@ jobs:
   # README says what else they need.
   preview:
     needs: gates
-    # A pull request from a fork gets no secret, so it gets no preview.
-    if: vars.DEPLOY_ENABLED == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    # A pull request from a fork or from Dependabot gets no secret, so it gets no preview.
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' && github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]' && github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: preview

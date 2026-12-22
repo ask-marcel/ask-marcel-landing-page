@@ -48,8 +48,10 @@ The gate scripts run from the vendored standard (`.agents/skills/atelier/assets/
 
 `.github/workflows/ci.yml` deploys after the gates: a preview for each pull request of this repository, and production for each push to `main`. Both jobs are skipped until the owner has set this up:
 
-1. A Vercel project with the domains `www.ask-marcel.com` and `ask-marcel.com`, the second with a 308 redirect to the first.
-2. In the GitHub settings, the environments `preview` and `production`, each with the secret `VERCEL_TOKEN`. The owner types the secret.
+1. A Vercel project with the domains `www.ask-marcel.com` and `ask-marcel.com`, the second with a 308 redirect to the first. Today (22 December 2026) both still go to the domain registrar, and its certificate does not match the name: change the DNS records to those that Vercel gives, then check that `https://www.ask-marcel.com` opens with no warning.
+2. In the GitHub settings, the environments `preview` and `production`, each with a secret `VERCEL_TOKEN` of its own. The owner types the secrets.
+   - Restrict `production` to the branch `main` ("Deployment branches and tags", "Selected branches"). Without this, any branch of this repository can change the workflow and read the token.
+   - Make two tokens, with the narrowest scope and an end date. A branch can always read the one of `preview`.
 3. The repository variables `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`, and then `DEPLOY_ENABLED` with the value `true`.
 
 `vercel.json` turns off the deploys that Vercel starts from a push, so nothing goes live before the gates pass. It also holds the short download addresses, for example `/download/win-x64`. They go to the install steps until a file is released, and `src/lib/release/vercel-config.test.ts` keeps them equal to the buttons on the page.

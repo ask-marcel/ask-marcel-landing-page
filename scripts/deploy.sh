@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-# deploy.sh preview|production - build the site and send that exact build to Vercel.
+# deploy.sh preview|production - build the site and send the result to Vercel.
+#
+# It builds again from the commit and the lock file that the gates checked: Vercel needs its own form
+# of the output. The version of the Vercel program is fixed, but not its own packages, so give it a
+# token that reaches this one project and nothing else.
 #
 # CI runs it after the gates. It needs VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID in the
 # environment and stops before any network call when one is missing.
