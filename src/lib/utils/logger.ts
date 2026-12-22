@@ -22,7 +22,7 @@ const logger = winston.createLogger({
     timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
     process.env.NODE_ENV === 'production' ? json() : combine(colorize(), devFormat)
   ),
-  defaultMeta: { service: 'ask-marcel-studio' },
+  defaultMeta: { service: 'ask-marcel-landing-page' },
   transports: [
     // Write all logs to console
     new winston.transports.Console({

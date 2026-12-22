@@ -16,6 +16,34 @@ bun run build
 
 `build` writes static HTML to `out/`; `start` serves that directory.
 
+## Verify
+
+After a build, these commands must pass. CI runs this block, so it cannot go out of date.
+
+```bash
+bun run typecheck
+bun run test
+test -f out/index.html
+```
+
+## Gates
+
+The hooks are in `.githooks/`. Turn them on one time in each clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+| Where | What it checks |
+|:---|:---|
+| `.githooks/pre-commit` | Commit size, `package.json`, secrets, names of persons, discipline tripwires, lint of the staged files, typecheck, tests |
+| `.githooks/commit-msg` | Conventional Commits |
+| `.github/workflows/ci.yml` | The same gates on each commit of a pull request and of `main`, plus the full lint, the build and the JavaScript budget |
+| `.github/workflows/audit.yml` | Daily: known security faults in the packages, and the age of the vendored standard |
+| `.github/workflows/branches.yml` | Daily: branches that landed or are older than a day, and the GitHub settings |
+
+The gate scripts run from the vendored standard (`.agents/skills/atelier/assets/`): this repository keeps no second copy. One gate is our own: `scripts/check-identity.sh` refuses the name of a person in a file. The standard had it until version 2.10.0. No workflow merges a pull request, and none deploys.
+
 ## Layout
 
 ```
