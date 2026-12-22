@@ -113,7 +113,7 @@
       },
       {
         "title": "Meetings",
-        "desc": "Prepared before, followed up after. Private events are left alone."
+        "desc": "Prepared before, followed up after."
       },
       {
         "title": "Documents",
@@ -202,11 +202,11 @@
   },
   "safety": {
     "title": "Clear limits",
-    "description": "What he does with your account, and what not.",
+    "description": "What he can do, and what he cannot.",
     "items": [
       {
         "title": "You press send",
-        "desc": "Marcel's own commands cannot send a mail, post in Teams or invite a person. If you let him give a colleague a Planner task, Planner tells them."
+        "desc": "Marcel's own commands cannot send a mail, post in Teams or invite a person. If he gives a colleague a Planner task, Planner tells them."
       },
       {
         "title": "Changes start switched off",
@@ -241,6 +241,10 @@
       {
         "question": "Can he send by mistake?",
         "answer": "His own commands cannot send. Replies wait in your Outlook drafts, and texts for Teams wait in a file. A plugin can start another program, so take plugins only from people you trust."
+      },
+      {
+        "question": "Does he read private events?",
+        "answer": "Yes. He reads and prepares them like all your other events. If he puts a block in your calendar for one, the block says only \"Preparation\"."
       },
       {
         "question": "What does it cost?",

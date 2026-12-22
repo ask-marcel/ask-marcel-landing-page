@@ -46,6 +46,17 @@ describe('finding the way on the page', () => {
   });
 });
 
+describe('what the page says about events marked private', () => {
+  it('says that he reads and prepares them, and what a calendar block for one shows', () => {
+    const { work, faq } = getPageConfig();
+    const answer = faq.faqs.find(({ question }) => question.includes('private events'))?.answer;
+
+    expect(answer).toStartWith('Yes');
+    expect(answer).toContain('"Preparation"');
+    expect(work.features.filter(({ desc }) => /private/i.test(desc))).toEqual([]);
+  });
+});
+
 describe('the example decision', () => {
   it('proposes one option, puts it first, and prepares work for each option', () => {
     const { options } = getPageConfig().demo;
