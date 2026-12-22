@@ -43,7 +43,8 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | Replies wait in the Outlook drafts, in the visitor's style | Skill: `references/drafts.md` | Text. Quality not measured |
 | A first draft of slides | Skill: `agents/document-builder.md` | Text. Without a deck tool in the agent the result is an outline. Quality not measured |
 | Documents show a missing fact as a gap | Skill: `references/drafts.md` | Text |
-| Meetings are prepared before and followed up after, and private events are left alone | Skill: `references/plan.md` | Text |
+| Meetings are prepared before and followed up after | Skill: `references/plan.md` | Text |
+| He reads and prepares private events like all others, and a calendar block for one says only "Preparation" | Decision of the owner, 22 December 2026. Skill: drafts 27 and 43 | **Not on the main branch of the skill yet.** Check it there before the first release |
 | He learns from what the visitor really sent | Skill: `references/learn-loop.md` | Text |
 | The four install steps | Skill: `INSTALL.md`, case A | **Not tried:** a zip dropped into the Code tab of the Claude desktop app |
 | A plugin is added, checked and turned off in the chat | Skill: `references/plugins.md` | **Not tried** by a sentence in the chat |
