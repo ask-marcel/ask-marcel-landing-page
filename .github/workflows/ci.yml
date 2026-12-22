@@ -26,8 +26,10 @@ jobs:
       GATES: .agents/skills/atelier/assets
       # The left side of the pushed range for the two commit gates. Empty on a pull request.
       GITHUB_EVENT_BEFORE: ${{ github.event.before }}
-      # The gzipped JavaScript of the exported site, in KB. A higher number is a reviewed change.
-      BUDGET_KB: 250
+      # The gzipped JavaScript of the exported site, in KB. The standard says 180. The site was at 190
+      # when this gate came, nearly all of it the framework, so the budget starts just above that.
+      # A higher number is a reviewed change.
+      BUDGET_KB: 200
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
