@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import enTranslations from '../../../data/translations/en.json';
+import enTranslations from '../../../data/copy/en.json';
 import { generateMetadataFromSEO } from './generate-metadata';
 
 const metadata = generateMetadataFromSEO({ seo: enTranslations.seo, canonicalPath: '/' });
@@ -25,7 +25,7 @@ describe('the metadata a crawler reads from the landing page', () => {
   it('titles inner pages with the site name appended', () => {
     expect(metadata.title).toEqual({
       default: enTranslations.seo.title,
-      template: '%s | Ask Marcel Studio',
+      template: '%s | Ask Marcel',
     });
   });
 

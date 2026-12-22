@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'bun:test';
-import { seoConfig } from '../../config/landing-page-config';
+import { links, seo as seoConfig } from '../../../data/copy/en.json';
 import { getAllPages } from './get-all-pages';
 
 describe('the site identity the sitemap and structured data publish', () => {
-  it('is Ask Marcel Studio, not the sibling site it was scaffolded from', () => {
+  it('is Ask Marcel, not the sibling site it was scaffolded from', () => {
     expect(seoConfig.siteUrl).toBe('https://www.ask-marcel.com');
-    expect(seoConfig.siteName).toBe('Ask Marcel Studio');
+    expect(seoConfig.siteName).toBe('Ask Marcel');
   });
 
   it('points visitors at the real repository and its licence', () => {
-    expect(seoConfig.repositoryUrl).toBe('https://github.com/ask-marcel/ask-marcel-studio');
-    expect(seoConfig.licenseUrl.startsWith(seoConfig.repositoryUrl)).toBe(true);
+    expect(links.repository).toBe('https://github.com/ask-marcel/ask-marcel');
+    expect(links.license.startsWith(links.repository)).toBe(true);
   });
 });
 
