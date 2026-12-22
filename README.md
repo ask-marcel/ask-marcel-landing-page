@@ -46,7 +46,7 @@ The gate scripts run from the vendored standard (`.agents/skills/atelier/assets/
 
 ## Deploy
 
-**Vercel publishes each push to `main` by itself**, through its connection to this repository, at https://ask-marcel-landing-page.vercel.app. It does not wait for the checks. So protect `main` in the GitHub settings, with the required check `gates`: only then does a red change never go online.
+**Vercel publishes each push to `main` by itself**, through its connection to this repository, at https://ask-marcel-landing-page.vercel.app. It also builds a preview for each pull request, which only people with access to the Vercel project can open. It does not wait for the checks. So protect `main` in the GitHub settings, with the required check `gates`: only then does a red change never go online.
 
 To go back, promote the last good deployment in Vercel, then revert the change on `main`.
 
@@ -79,6 +79,8 @@ src/page/             home-page.tsx, the one 'use client' shell
 ```
 
 ## How a change is made
+
+**A pull request lands by rebase, never by a merge commit.** `main` stays one straight line, so each commit on it is small and was checked. On `main`, `check-commit-range.sh` refuses a merge commit: `gates` goes red at that step, and the tests, the lint and the build after it do not run. On GitHub, choose "Rebase and merge".
 
 - **Text**: edit `data/copy/en.json`. `src/lib/copy/check-copy.ts` refuses old product names, jargon, version numbers and the claim that data never leaves the computer. Each claim needs its proof in the claims table of `PRODUCT.md`.
 - **A release**: in `install.downloads.platforms`, set the `status` of a platform to `ready`. Its card then links to `ask-marcel-<id>.zip` of the newest release. Do this only after the file is on the release and tested. Change the "coming soon" texts in the same pull request, and the tests in `src/config/page-config.test.ts` that hold the state "nothing is released".
