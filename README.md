@@ -1,6 +1,6 @@
 # www.ask-marcel.com
 
-Marketing site for [Ask Marcel Studio](https://github.com/ask-marcel/ask-marcel-studio), the open-source macOS AI studio. Next.js 16 App Router, static export, Tailwind v4, English only, one page.
+The site of [Ask Marcel](https://github.com/ask-marcel/ask-marcel), the skill that prepares your Microsoft 365 work and leaves the decisions to you. Next.js 16 App Router, static export, Tailwind v4, English only, one page.
 
 ## Commands
 
@@ -48,22 +48,24 @@ The gate scripts run from the vendored standard (`.agents/skills/atelier/assets/
 
 ```
 app/                  routes: layout, page, robots, sitemap, icon.svg, globals.css (design tokens)
-data/translations/    en.json, the single source of every user-facing string
+data/copy/            en.json, the single source of every text of the page
 public/               logo-mark.svg, og-image.png
 src/components/       design system: atoms, molecules, organisms (all styling lives here)
-src/config/           landing-page-config.tsx, catalog to component props
-src/lib/              i18n, layout wrappers, seo, hooks, utils
+src/config/           page-config.tsx, from the text to the props of the components
+src/lib/              text check, release state, layout wrappers, seo, hooks, utils
 src/page/             home-page.tsx, the one 'use client' shell
 ```
 
+The page before this one left files that nothing uses: `data/translations/`, `src/config/landing-page-config.tsx`, `src/lib/i18n/` and the organisms `app-window-mockup`, `settings-mockup`, `how-it-works` and `stats`. They stay until the owner agrees to delete their tests.
+
 ## How a change is made
 
-- **Copy** (headlines, features, FAQ, mockup strings): edit `data/translations/en.json`. Nothing else needs to change; the config reads the catalog and the SEO metadata, sitemap and JSON-LD derive from it.
-- **A new section**: add the copy to the catalog, add an organism under `src/components/organisms/`, map it in `src/config/landing-page-config.tsx`, and render it in `src/page/home-page.tsx`.
-- **Visual change**: only under `src/components/**` and the `@theme` tokens in `app/globals.css`. Routes, the page shell, `src/lib/**` and `src/config/**` never carry a class string.
-- **A new route**: add it under `app/`, then add its path to `src/lib/utils/get-all-pages.ts` so the sitemap covers it.
-
-The two app windows in the hero and the privacy section are drawn in JSX (`organisms/app-window-mockup`, `organisms/settings-mockup`), not screenshotted. They are decorative and `aria-hidden`, so every claim they make visually is also written in the surrounding copy.
+- **Text**: edit `data/copy/en.json`. `src/lib/copy/check-copy.ts` refuses old product names, jargon, version numbers and the claim that data never leaves the computer. Each claim needs its proof in the claims table of `PRODUCT.md`.
+- **A release**: in `install.downloads.platforms`, set the `status` of a platform to `ready`. Its card then links to `ask-marcel-<id>.zip` of the newest release. Do this only after the file is on the release and tested. Change the "coming soon" texts in the same pull request, and the tests in `src/config/page-config.test.ts` that hold the state "nothing is released".
+- **A new section**: add the text to the catalogue, add an organism in `src/components/organisms/`, map it in `src/config/page-config.tsx`, and render it in `src/page/home-page.tsx`.
+- **Visual change**: only in `src/components/**` and the `@theme` tokens in `app/globals.css`. Routes, the page shell, `src/lib/**` and `src/config/**` never carry a class string.
+- **A new route**: add it in `app/`, then add its path to `src/lib/utils/get-all-pages.ts` so the sitemap has it.
+- **The date in the sitemap**: `lastModified` in `src/lib/utils/get-all-pages.ts`. Change it when the text changes.
 
 ## Conventions
 
