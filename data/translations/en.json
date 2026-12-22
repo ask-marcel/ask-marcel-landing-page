@@ -17,7 +17,7 @@
       "AI email drafts",
       "Electron AI app"
     ],
-    "author": "Vincent Delacourt",
+    "author": "Ask Marcel contributors",
     "appVersion": "0.1.0",
     "images": {
       "socialImage": "/og-image.png",
@@ -276,6 +276,6 @@
       "github": "https://github.com/ask-marcel/ask-marcel-studio",
       "license": "https://github.com/ask-marcel/ask-marcel-studio/blob/main/LICENSE"
     },
-    "copyright": "© {year} Vincent Delacourt. MIT licensed."
+    "copyright": "© {year} Ask Marcel contributors. MIT licensed."
   }
 }

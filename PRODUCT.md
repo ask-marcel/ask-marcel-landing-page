@@ -49,7 +49,7 @@ Everything else follows from that: read-mostly access across the whole account, 
 ## Brand Commitments
 
 - Name: **Ask Marcel Studio**. The agent is **Marcel**, referred to as a person ("he"), consistently.
-- Author and copyright holder: Vincent Delacourt. MIT licensed.
+- Author and copyright holder: the Ask Marcel contributors. MIT licensed.
 - Existing assets: `public/logo-mark.svg`, `public/og-image.png`.
 - **Voice: limits before benefits.** The existing copy states what Marcel cannot do before what he can, and answers hard questions with the honest word first. This is the strongest thing the product has written and is binding on all future copy.
 - English only, one page.
