@@ -13,7 +13,7 @@ export type DownloadCardProps = {
 };
 
 export const DownloadCard: FC<DownloadCardProps> = ({ createLink, name, detail, label, href }) => (
-  <li className="flex items-center justify-between gap-3 rounded-md border border-primary-300 bg-white px-4 py-3 sm:flex-col sm:items-start sm:gap-4 sm:p-5">
+  <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-md border border-primary-300 bg-white px-4 py-3 sm:flex-col sm:flex-nowrap sm:items-start sm:gap-4 sm:p-5">
     <div>
       <h4 className="text-lg font-semibold text-primary-950">{name}</h4>
       <p className="text-sm text-primary-700">{detail}</p>
