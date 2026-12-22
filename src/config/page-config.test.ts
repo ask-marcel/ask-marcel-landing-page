@@ -58,6 +58,15 @@ describe('what the page says about events marked private', () => {
   });
 });
 
+describe('what the page says about the sign-in', () => {
+  it('names both Microsoft websites that the sign-in opens, and sends the reader to the IT team', () => {
+    const answer = getPageConfig().faq.faqs.find(({ question }) => question.includes('my company'))?.answer;
+
+    expect(answer).toContain("through the sign-in of Microsoft's own Teams and Microsoft 365 websites");
+    expect(answer).toContain('Ask your IT team before you install.');
+  });
+});
+
 describe('the example decision', () => {
   it('proposes one option, puts it first, and prepares work for each option', () => {
     const { options } = getPageConfig().demo;
