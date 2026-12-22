@@ -37,14 +37,14 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | Each kind of change starts switched off | Command line: ADR 0006 | Code and tests, with one exception that the page names: to read an attached file, he can put a temporary copy in the visitor's OneDrive, then remove it |
 | He asks before a delete | Skill: `references/permissions.md` | A written rule for the agent. No code stops a delete once deletes are on, so the page calls it "his rule" |
 | The visitor signs in, in a window of Edge or Chrome | Command line: `auth/README.md`, `browser-auth.ts` | Code. With neither browser, for example a Mac with only Safari, the sign-in probably fails: the page asks for Edge or Chrome |
-| It signs in through the sign-in of the Teams website, so no new app is registered in the company | Command line: `auth/README.md` | Code. The page says to ask the IT team first. Not tried with a company that blocks it |
+| It signs in through the sign-in of Microsoft's own Teams and Microsoft 365 websites, so no new app is registered in the company | Command line: `auth/README.md`, `browser-auth.ts` | Code. The page says to ask the IT team first. Not tried with a company that blocks it |
 | No server of ours, no usage data | The code of the three programs calls Microsoft only | Read in the code |
 | The AI app sends what a task needs to its own company | Skill: `INSTRUCTIONS.md`, the agent reads the mail | Text |
 | Replies wait in the Outlook drafts, in the visitor's style | Skill: `references/drafts.md` | Text. Quality not measured |
 | A first draft of slides | Skill: `agents/document-builder.md` | Text. Without a deck tool in the agent the result is an outline. Quality not measured |
 | Documents show a missing fact as a gap | Skill: `references/drafts.md` | Text |
 | Meetings are prepared before and followed up after | Skill: `references/plan.md` | Text |
-| He reads and prepares private events like all others, and the title of a calendar block for one says only that it is a draft preparation, never the subject | Decision of the owner, 22 December 2026. Skill: drafts 27 and 43 | **Not on the main branch of the skill yet.** Check it there before the first release |
+| He reads and prepares private events like all others, and the title of a calendar block for one says only that it is a draft preparation, never the subject | Decision of the owner, 22 December 2026. Skill: `references/plan.md`, `agents/drafter.md`; its plan program: `plan-view.ts` | On the main branch of the skill since 22 December 2026. Code and tests for the plan. The title of the block is a written rule for the agent: no code holds it |
 | He learns from what the visitor really sent | Skill: `references/learn-loop.md` | Text |
 | The four install steps | Skill: `INSTALL.md`, case A | **Not tried:** a zip dropped into the Code tab of the Claude desktop app |
 | A plugin is added, checked and turned off in the chat | Skill: `references/plugins.md` | **Not tried** by a sentence in the chat |

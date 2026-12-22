@@ -252,7 +252,7 @@
       },
       {
         "question": "Will my company allow it?",
-        "answer": "Marcel signs in as you, in your own mailbox, through the sign-in of Microsoft's own Teams website. So no new app is registered in your company. Some companies block this. Ask your IT team before you install."
+        "answer": "Marcel signs in as you, in your own mailbox, through the sign-in of Microsoft's own Teams and Microsoft 365 websites. So no new app is registered in your company. Some companies block this. Ask your IT team before you install."
       },
       {
         "question": "Which computer do I need?",
