@@ -1,66 +1,56 @@
 'use client';
 
 import type { ReactElement } from 'react';
-import { AppWindowMockup } from '../components/organisms/app-window-mockup';
 import { FrequentlyAskedQuestions } from '../components/organisms/faq';
 import Features from '../components/organisms/features';
 import Footer from '../components/organisms/footer';
 import FooterCTA from '../components/organisms/footer-cta';
 import { Hero } from '../components/organisms/hero';
-import HowItWorks from '../components/organisms/how-it-works';
+import { Install } from '../components/organisms/install';
+import { LocalReason } from '../components/organisms/local-reason';
 import { NavBar } from '../components/organisms/nav-bar';
+import { Plugins } from '../components/organisms/plugins';
 import Privacy from '../components/organisms/privacy';
-import { SettingsMockup } from '../components/organisms/settings-mockup';
-import Stats from '../components/organisms/stats';
-import type { LandingPageConfig } from '../config/landing-page-config';
+import { copyrightOf, getPageConfig } from '../config/page-config';
 import { useNavState } from '../lib/hooks/use-nav-state';
 import { createBrandLinkWrapper, createImageWrapper, createLinkWrapper } from '../lib/layout/wrappers';
-import StructuredData from '../lib/seo/structured-data';
-import type { Translations } from '../types/translations';
+import { LiveDecisionDemo } from './live-decision-demo';
 
-export type HomePageProps = {
-  translations: Translations;
-  landingPageConfig: LandingPageConfig;
-};
+const config = getPageConfig();
+const BrandImage = createImageWrapper(config.navBar.brandImage);
+const BrandLink = createBrandLinkWrapper(config.navBar.brandHref);
 
-const HomePage = ({ translations, landingPageConfig }: HomePageProps): ReactElement => {
+export type HomePageProps = { year: number };
+
+const HomePage = ({ year }: HomePageProps): ReactElement => {
   const { mobileMenuOpen, handleMobileMenuToggle, closeMobileMenu } = useNavState();
-  const { title } = landingPageConfig.hero;
-
-  const BrandImageWrapper = createImageWrapper(landingPageConfig.navBar.brandImage);
-  const BrandLinkWrapper = createBrandLinkWrapper(landingPageConfig.navBar.brandHref);
+  const { navBar } = config;
 
   return (
     <>
-      <StructuredData translations={translations} landingPageConfig={landingPageConfig} />
       <NavBar
         createLink={createLinkWrapper}
-        brandImage={BrandImageWrapper}
-        brandLink={BrandLinkWrapper}
-        brandName={landingPageConfig.navBar.brandName}
-        navLinkProps={landingPageConfig.navBar.navLinkProps}
-        ctaProps={landingPageConfig.navBar.ctaProps}
-        mobileMenuButtonLabels={landingPageConfig.navBar.mobileMenuButtonLabels}
+        brandImage={BrandImage}
+        brandLink={BrandLink}
+        brandName={navBar.brandName}
+        navLinkProps={navBar.navLinkProps}
+        ctaProps={navBar.ctaProps}
+        mobileMenuButtonLabels={navBar.mobileMenuButtonLabels}
         mobileMenuOpen={mobileMenuOpen}
         onMobileMenuToggle={handleMobileMenuToggle}
         onNavigate={closeMobileMenu}
       />
       <main>
-        <Hero
-          createLink={createLinkWrapper}
-          {...landingPageConfig.hero}
-          title={{ you: `${title.left} ${title.withGradient}`, marcel: title.right }}
-          audience=""
-          demoSlot={<AppWindowMockup {...landingPageConfig.hero.mockup} />}
-        />
-        <Features {...landingPageConfig.features} />
-        <HowItWorks {...landingPageConfig.howItWorks} CtaLink={createLinkWrapper(landingPageConfig.howItWorks.cta.href)} />
-        <Privacy {...landingPageConfig.privacy} mockupSlot={<SettingsMockup {...landingPageConfig.privacy.mockup} />} />
-        <Stats {...landingPageConfig.stats} />
-        <FrequentlyAskedQuestions {...landingPageConfig.faq} />
-        <FooterCTA createLink={createLinkWrapper} {...landingPageConfig.footerCTA} />
+        <Hero createLink={createLinkWrapper} {...config.hero} demoSlot={<LiveDecisionDemo {...config.demo} />} />
+        <Features {...config.work} />
+        <Install createLink={createLinkWrapper} {...config.install} />
+        <LocalReason {...config.local} />
+        <Plugins {...config.plugins} />
+        <Privacy {...config.safety} />
+        <FrequentlyAskedQuestions {...config.faq} />
+        <FooterCTA createLink={createLinkWrapper} {...config.footerCTA} />
       </main>
-      <Footer createLink={createLinkWrapper} {...landingPageConfig.footer} />
+      <Footer createLink={createLinkWrapper} {...config.footer} copyright={copyrightOf(year)} />
     </>
   );
 };

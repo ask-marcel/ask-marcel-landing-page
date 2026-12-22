@@ -1,14 +1,11 @@
 import type { Metadata } from 'next';
 import type { FC, ReactNode } from 'react';
-import type { Translations } from '../../types/translations';
+import type { PageCopy } from '../../types/page-copy';
 import { generateMetadataFromSEO } from '../seo/generate-metadata';
 import { inter } from '../utils/fonts';
 
-export const createLayout = (translations: Translations, lang: string, canonicalPath: string): { metadata: Metadata; Layout: FC<{ children: ReactNode }> } => {
-  const metadata: Metadata = generateMetadataFromSEO({
-    seo: translations.seo,
-    canonicalPath,
-  });
+export const createLayout = ({ seo }: Pick<PageCopy, 'seo'>, lang: string, canonicalPath: string): { metadata: Metadata; Layout: FC<{ children: ReactNode }> } => {
+  const metadata: Metadata = generateMetadataFromSEO({ seo, canonicalPath });
 
   const Layout: FC<{ children: ReactNode }> = ({ children }) => (
     <html lang={lang} className={inter.variable} data-scroll-behavior="smooth">
