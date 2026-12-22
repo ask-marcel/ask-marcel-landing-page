@@ -60,10 +60,11 @@
   },
   "chat": {
     "windowTitle": "Your AI desktop app",
-    "label": "An invented conversation.",
-    "pause": {
-      "word": "Pause",
-      "more": "the animation"
+    "note": "An invented example.",
+    "control": {
+      "pause": "Pause",
+      "play": "Play",
+      "what": "the animation"
     },
     "sidebar": {
       "header": "Conversations",
@@ -100,7 +101,7 @@
         }
       ]
     },
-    "reply": "Anna sent two updates on the Q3 budget. The deadline moved to Friday, so I drafted a reply confirming you will review by Thursday. It is waiting in your Outlook drafts.",
+    "reply": "Anna sent two updates on the Q3 budget. The deadline moved to Friday, and your Thursday is free. A reply that asks her for the final numbers is waiting in your Outlook drafts.",
     "composer": "Ask Marcel, or type / for a skill"
   },
   "demo": {
