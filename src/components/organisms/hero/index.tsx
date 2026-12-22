@@ -25,7 +25,7 @@ export type HeroProps = {
 
 export const Hero: FC<HeroProps> = ({ badge, title, description, audience, cta1, cta2, guarantees, createLink, demoSlot }) => (
   <section className="bg-white">
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-20 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-4xl text-center">
         <Badge variant="neutral">{badge}</Badge>
 
@@ -58,7 +58,7 @@ export const Hero: FC<HeroProps> = ({ badge, title, description, audience, cta1,
         </ul>
       </div>
       {demoSlot && (
-        <div id="try" className="mt-10 scroll-mt-20 sm:mt-14">
+        <div id="try" className="mt-8 scroll-mt-20 sm:mt-14">
           {demoSlot}
         </div>
       )}

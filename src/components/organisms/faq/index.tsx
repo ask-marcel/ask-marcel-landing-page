@@ -18,7 +18,7 @@ export const FrequentlyAskedQuestions: FC<FrequentlyAskedQuestionsProps> = ({ fa
     <section id="faq" className="scroll-mt-16 py-12 lg:py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <SectionHeader title={title} description={description} />
-        <ul className="grid gap-3 sm:gap-6 lg:grid-cols-2">
+        <ul className="grid gap-2 sm:gap-6 lg:grid-cols-2">
           {faqs.map((item) => (
             <li key={item.question}>
               {/* `group` belongs on the element that receives [open], so group-open:* can match. */}
