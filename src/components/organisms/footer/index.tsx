@@ -14,8 +14,8 @@ export type FooterProps = {
 
 const Footer: FC<FooterProps> = ({ navigation, copyright, createLink }) => (
   <footer className="border-t border-neutral-200 bg-neutral-50">
-    <div className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-      <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+    <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-12">
+      <div className="flex flex-col items-center justify-between gap-3 md:flex-row md:gap-6">
         <ul className="flex flex-wrap items-center gap-6 text-sm">
           {navigation.map((item) => {
             const LinkComponent = createLink(item.href);

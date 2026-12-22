@@ -20,12 +20,12 @@ export const NavHeader: FC<NavHeaderProps> = ({ mobileMenuButtonOnClick, open, b
   const BrandImage = brandImage;
 
   return (
-    <div className="flex items-center justify-between py-3 md:block">
+    <div className="flex items-center justify-between py-3 lg:block">
       <BrandLink className="flex min-h-11 cursor-pointer items-center gap-2.5">
         <BrandImage />
         <span className="text-base font-semibold tracking-tight text-primary-950">{brandName}</span>
       </BrandLink>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <button
           className="-mr-2 flex size-14 items-center justify-center text-primary-600 hover:text-primary-900"
           onClick={() => mobileMenuButtonOnClick()}

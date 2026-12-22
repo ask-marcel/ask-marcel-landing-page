@@ -1,13 +1,14 @@
 import type { ReactElement } from 'react';
-import { getLandingPageConfig } from '../src/config/landing-page-config';
-import { loadTranslations } from '../src/lib/i18n/load-translations';
+import copy from '../data/copy/en.json';
+import { JsonLd } from '../src/lib/seo/json-ld';
+import { buildStructuredData } from '../src/lib/seo/page-structured-data';
 import HomePage from '../src/page/home-page';
 
-const Home = async (): Promise<ReactElement> => {
-  const translations = await loadTranslations();
-  const landingPageConfig = await getLandingPageConfig();
-
-  return <HomePage translations={translations} landingPageConfig={landingPageConfig} />;
-};
+const Home = (): ReactElement => (
+  <>
+    <JsonLd entries={buildStructuredData(copy)} />
+    <HomePage year={new Date().getFullYear()} />
+  </>
+);
 
 export default Home;
