@@ -26,8 +26,8 @@ jobs:
       GATES: .agents/skills/atelier/assets
       # The left side of the pushed range for the two commit gates. Empty on a pull request.
       GITHUB_EVENT_BEFORE: ${{ github.event.before }}
-      # The gzipped JavaScript of the exported site, in KB. The standard says 180. The site was at 190
-      # when this gate came, nearly all of it the framework, so the budget starts just above that.
+      # The gzipped JavaScript of the exported site, in KB. The standard's CI for
+      # Next.js allows 250. The site is at 191, nearly all of it the framework, so this holds it there.
       # A higher number is a reviewed change.
       BUDGET_KB: 200
     steps:
@@ -49,10 +49,10 @@ jobs:
           tar -xzf gitleaks.tar.gz gitleaks && sudo install gitleaks /usr/local/bin/ && rm gitleaks gitleaks.tar.gz
       - name: secret scan (full history)
         run: gitleaks git --ignore-gitleaks-allow --redact --no-banner
-      - name: names of persons in file contents (rule 26, the whole tree)
+      - name: names of persons in file contents (our own gate, the whole tree)
         env:
           REPO_VISIBILITY: ${{ github.event.repository.private && 'private' || 'public' }}
-        run: bash "$GATES/check-identity.sh" --all
+        run: bash scripts/check-identity.sh --all
       - name: discipline tripwires (rules 27, 29, 30, the whole tree)
         run: bash "$GATES/check-disciplines.sh" --all
       - run: bun install --frozen-lockfile # a lock file that does not match package.json fails here

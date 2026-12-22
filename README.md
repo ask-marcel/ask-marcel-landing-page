@@ -42,7 +42,7 @@ git config core.hooksPath .githooks
 | `.github/workflows/audit.yml` | Daily: known security faults in the packages, and the age of the vendored standard |
 | `.github/workflows/branches.yml` | Daily: branches that landed or are older than a day, and the GitHub settings |
 
-The gate scripts run from the vendored standard (`.agents/skills/atelier/assets/`): this repository keeps no second copy. No workflow merges a pull request, and none deploys.
+The gate scripts run from the vendored standard (`.agents/skills/atelier/assets/`): this repository keeps no second copy. One gate is our own: `scripts/check-identity.sh` refuses the name of a person in a file. The standard had it until version 2.10.0. No workflow merges a pull request, and none deploys.
 
 ## Layout
 

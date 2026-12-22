@@ -4,7 +4,8 @@
 # Install once per clone: git config core.hooksPath .githooks
 #
 # The scripts stay in the vendored standard and are not copied to scripts/: a new version of the standard
-# brings its gates with it, and no second copy can drift from the first.
+# brings its gates with it, and no second copy can drift from the first. One gate is our own:
+# scripts/check-identity.sh. The standard dropped it in 2.10.0, and this repository is public.
 set -euo pipefail
 
 gates=.agents/skills/atelier/assets
@@ -23,7 +24,7 @@ else
 fi
 
 echo "[4/8] names of persons in the staged lines"
-bash "$gates/check-identity.sh"
+bash scripts/check-identity.sh
 
 echo "[5/8] discipline tripwires"
 bash "$gates/check-disciplines.sh"
