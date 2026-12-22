@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactElement } from 'react';
+import { ChatWindow } from '../components/organisms/chat-window';
 import { FrequentlyAskedQuestions } from '../components/organisms/faq';
 import Features from '../components/organisms/features';
 import Footer from '../components/organisms/footer';
@@ -41,7 +42,7 @@ const HomePage = ({ year }: HomePageProps): ReactElement => {
         onNavigate={closeMobileMenu}
       />
       <main>
-        <Hero createLink={createLinkWrapper} {...config.hero} demoSlot={<LiveDecisionDemo {...config.demo} />} />
+        <Hero createLink={createLinkWrapper} {...config.hero} chatSlot={<ChatWindow {...config.chat} />} demoSlot={<LiveDecisionDemo {...config.demo} />} />
         <Features {...config.work} />
         <Install createLink={createLinkWrapper} {...config.install} />
         <LocalReason {...config.local} />

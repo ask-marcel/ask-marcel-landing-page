@@ -43,6 +43,7 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | Replies wait in the Outlook drafts, in the visitor's style | Skill: `references/drafts.md` | Text. Quality not measured |
 | A first draft of slides | Skill: `agents/document-builder.md` | Text. Without a deck tool in the agent the result is an outline. Quality not measured |
 | Documents show a missing fact as a gap | Skill: `references/drafts.md` | Text |
+| In the drawn chat, he reads mail, checks the calendar, and leaves a reply in the Outlook drafts | Command line: the mail and calendar commands. Skill: `references/drafts.md` | Code and text. The names, the dates and the budget are invented |
 | Meetings are prepared before and followed up after | Skill: `references/plan.md` | Text |
 | He reads and prepares private events like all others, and the title of a calendar block for one says only that it is a draft preparation, never the subject | Decision of the owner, 22 December 2026. Skill: `references/plan.md`, `agents/drafter.md`; its plan program: `plan-view.ts` | On the main branch of the skill since 22 December 2026. Code and tests for the plan. The title of the block is a written rule for the agent: no code holds it |
 | He learns from what the visitor really sent | Skill: `references/learn-loop.md` | Text |
@@ -77,13 +78,15 @@ A row that says "not tried" needs one real try before the first release.
 - Name: **Ask Marcel**. The agent is **Marcel**, "he", always.
 - Author and copyright holder: the Ask Marcel contributors. MIT licensed.
 - Existing assets: `public/logo-mark.svg`, `public/og-image.png`.
-- Voice: short and warm, plain and candid. It is a marketing page and not a manual: 8 phone screens at most.
+- Voice: short and warm, plain and candid. It is a marketing page and not a manual: 9 phone screens at most, the chat included.
 - The names that the product had before are never used, also not in a link. `src/lib/copy/check-copy.ts` refuses them.
 - English only, one page.
 
 ## Pictures
 
-The page draws no app window: Marcel has none, and a drawing of one is a false claim. The example decision is the picture. It is invented, names no client, and says so.
+Two examples are the pictures, and both are invented. The chat that plays under the headline comes from the owner's decision of 22 December 2026: it stands for any desktop AI app, because Marcel has no app of its own. So its title names no product. The example decision below it names no client, and says that it is invented.
+
+The chat repeats without an end, so it has a pause control. A visitor who asks for less motion sees the finished chat.
 
 Real screenshots need a demo mailbox with invented content. Until the owner supplies one, the page has none.
 
