@@ -1,0 +1,270 @@
+{
+  "seo": {
+    "siteName": "Ask Marcel",
+    "siteUrl": "https://www.ask-marcel.com",
+    "locale": "en_US",
+    "title": "Ask Marcel: you own the decisions, he owns the execution",
+    "description": "Marcel reads your Microsoft 365 mail, calendar and files on your own computer. He prepares replies, slides, meetings and documents, and brings you the decisions. You press send. Free and open source.",
+    "keywords": [
+      "Microsoft 365 AI assistant",
+      "Outlook AI drafts",
+      "daily plan from email",
+      "meeting preparation",
+      "AI skill for the Claude desktop app",
+      "open source AI agent"
+    ],
+    "author": "Ask Marcel contributors",
+    "images": {
+      "socialImage": "/og-image.png",
+      "brandLogo": "/logo-mark.svg"
+    }
+  },
+  "links": {
+    "repository": "https://github.com/ask-marcel/ask-marcel",
+    "license": "https://github.com/ask-marcel/ask-marcel/blob/main/LICENSE",
+    "releaseFiles": "https://github.com/ask-marcel/ask-marcel/releases/latest/download"
+  },
+  "navBar": {
+    "brandName": "Ask Marcel",
+    "logoAlt": "Ask Marcel logo",
+    "links": {
+      "work": "What he does",
+      "install": "Install",
+      "local": "Why your computer",
+      "plugins": "Plugins",
+      "questions": "Questions"
+    },
+    "cta": "Try one decision",
+    "menuButton": {
+      "open": "Open navigation menu",
+      "close": "Close navigation menu"
+    }
+  },
+  "hero": {
+    "badge": "First release coming soon",
+    "title": {
+      "you": "You own the decisions.",
+      "marcel": "Ask Marcel owns the execution."
+    },
+    "description": "Your job is to take the ten decisions with the most impact each day. Marcel does the rest: the mail, the slides, the meeting preparation and the documents.",
+    "audience": "For people who work in Outlook, Teams and Office. Runs in the Claude desktop app.",
+    "cta": {
+      "primary": "Try one decision",
+      "secondary": "See how to install"
+    },
+    "guarantees": [
+      "You press send",
+      "No server of ours",
+      "Free and open source"
+    ]
+  },
+  "demo": {
+    "title": "One of your ten",
+    "note": "An example with invented names.",
+    "decisionLabel": "You decide",
+    "executionLabel": "Marcel prepares",
+    "question": "Larkfield asks to move the launch from 3 March to 24 March. What do you answer?",
+    "context": "Their project lead wrote this morning.",
+    "options": [
+      {
+        "label": "Accept 24 March",
+        "advice": "Recommended",
+        "risk": "Your team is free until 28 March.",
+        "execution": [
+          "A reply that accepts 24 March, in your Outlook drafts",
+          "The project slides with the new date, for you to check",
+          "Your preparation for Thursday's project meeting"
+        ]
+      },
+      {
+        "label": "Keep 3 March",
+        "advice": "",
+        "risk": "The client can be unhappy.",
+        "execution": [
+          "A polite reply that explains why 3 March stays, in your drafts",
+          "The list of what Larkfield must deliver before 3 March",
+          "A reminder to check their progress next week"
+        ]
+      },
+      {
+        "label": "Propose 17 March",
+        "advice": "",
+        "risk": "One more round of mail.",
+        "execution": [
+          "A reply that offers 17 March, in your drafts",
+          "A short note on what 17 March changes for your team",
+          "A reminder if Larkfield does not answer in two days"
+        ]
+      }
+    ],
+    "footnote": "No reply goes out before you press send."
+  },
+  "work": {
+    "title": "The rest is his job",
+    "description": "Marcel reads your mail, calendar, Teams chats and files, and prepares. You choose.",
+    "items": [
+      {
+        "title": "Mail",
+        "desc": "Sorted, with replies in your drafts, written the way you write."
+      },
+      {
+        "title": "Slides",
+        "desc": "A first draft, not a blank page."
+      },
+      {
+        "title": "Meetings",
+        "desc": "Prepared before, followed up after. Private events are left alone."
+      },
+      {
+        "title": "Documents",
+        "desc": "Built from your own sources. A missing fact stays a visible gap."
+      },
+      {
+        "title": "One plan",
+        "desc": "What to do today, and who owes you an answer."
+      },
+      {
+        "title": "Better each time",
+        "desc": "He learns from what you really sent."
+      }
+    ]
+  },
+  "install": {
+    "title": "Install in four steps",
+    "description": "You need a Microsoft 365 work account, the Claude desktop app with a paid plan, and Edge or Chrome.",
+    "steps": [
+      {
+        "title": "Download the zip",
+        "desc": "Pick your computer. Leave the file zipped."
+      },
+      {
+        "title": "Open a folder for Marcel",
+        "desc": "In the Claude desktop app, open the Code tab, choose Local, and open a new folder."
+      },
+      {
+        "title": "Drop in the zip",
+        "desc": "Drop it into the message box and write: install this skill. The installer asks you where to put it. The box does not take the zip? Write where the file is."
+      },
+      {
+        "title": "Sign in and start",
+        "desc": "Open a new session and say the sentence that the installer gives you. Your browser opens for the Microsoft sign-in."
+      }
+    ],
+    "downloads": {
+      "button": "Download for {name}",
+      "coming": "Coming soon",
+      "note": "The buttons open with the first release.",
+      "platforms": [
+        {
+          "id": "win-x64",
+          "name": "Windows",
+          "detail": "64-bit",
+          "status": "coming"
+        },
+        {
+          "id": "macos-arm64",
+          "name": "Mac",
+          "detail": "Apple chip",
+          "status": "coming"
+        },
+        {
+          "id": "linux-x64",
+          "name": "Linux",
+          "detail": "Ubuntu or Debian",
+          "status": "coming"
+        }
+      ]
+    }
+  },
+  "local": {
+    "title": "Marcel works where you work",
+    "description": "He starts the day like you do: a browser window opens on your screen, and you sign in to Microsoft 365.",
+    "away": {
+      "title": "In a normal chat or in Cowork",
+      "items": [
+        "The AI works apart from your computer",
+        "Marcel's sign-in window cannot open on your screen from there"
+      ]
+    },
+    "here": {
+      "title": "On your computer",
+      "items": [
+        "You sign in yourself, in a window that you see",
+        "Your password stays between you and Microsoft, not in the chat"
+      ]
+    }
+  },
+  "plugins": {
+    "title": "Teach Marcel a new job",
+    "description": "A plugin is one small text file: a new source to read, or a rule of your own. Drop it into your Marcel session and say: add this plugin. Changed your mind? Say: turn it off.",
+    "planned": "Planned first: meeting notes, today's plan on your phone, your tasks in Planner.",
+    "caution": "Take plugins only from people you trust: a plugin can start a program."
+  },
+  "safety": {
+    "title": "Clear limits",
+    "description": "What he does with your account, and what not.",
+    "items": [
+      {
+        "title": "You press send",
+        "desc": "Marcel's own commands cannot send a mail, post in Teams or invite a person. If you let him give a colleague a Planner task, Planner tells them."
+      },
+      {
+        "title": "Changes start switched off",
+        "desc": "You say yes to each kind of change. To read an attached file, he can put a temporary copy in your OneDrive, then remove it."
+      },
+      {
+        "title": "He asks before a delete",
+        "desc": "His rule: name each item, then wait for your answer."
+      },
+      {
+        "title": "No server of ours",
+        "desc": "We receive nothing, not even usage data. Your AI app sends what a task needs to its own company, under your plan."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "description": "The honest answers, before you decide.",
+    "items": [
+      {
+        "question": "Can I download it today?",
+        "answer": "Not yet. The code is public on GitHub, and the download buttons on this page open with the first release."
+      },
+      {
+        "question": "Why not in a chat or in Cowork?",
+        "answer": "They work apart from your computer, so Marcel's sign-in program cannot open its window on your screen. Use the Code tab of the desktop app, with Local selected."
+      },
+      {
+        "question": "Where does my mail go?",
+        "answer": "Marcel keeps a working copy in a folder on your computer. Your AI app reads the parts that a task needs and sends them to the company behind that app, under your plan with them. Nothing goes to us."
+      },
+      {
+        "question": "Can he send by mistake?",
+        "answer": "His own commands cannot send. Replies wait in your Outlook drafts, and texts for Teams wait in a file. A plugin can start another program, so take plugins only from people you trust."
+      },
+      {
+        "question": "What does it cost?",
+        "answer": "Ask Marcel is free and open source, under the MIT license. You pay for the plan of your AI app."
+      },
+      {
+        "question": "Will my company allow it?",
+        "answer": "Marcel signs in as you, in your own mailbox, and asks for no new app in your company's Microsoft 365. Some companies block this kind of sign-in. Follow the rules of your IT team."
+      },
+      {
+        "question": "Which computer do I need?",
+        "answer": "Windows, a Mac with an Apple chip, or Ubuntu or Debian. On a Mac, the installer also asks to allow the program, and this version still needs its test on a real Mac. The computer must be awake, with the app open: Marcel does not work while it is off."
+      }
+    ]
+  },
+  "footerCTA": {
+    "title": "Keep the ten decisions. Hand over the rest.",
+    "description": "Be there for the first release: on GitHub, choose Watch, Custom, Releases.",
+    "button": "Follow on GitHub"
+  },
+  "footer": {
+    "home": "Home",
+    "github": "GitHub",
+    "license": "MIT license",
+    "copyright": "© {year} Ask Marcel contributors. MIT license."
+  }
+}
