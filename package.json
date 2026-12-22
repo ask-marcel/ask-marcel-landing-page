@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "bun next dev",
     "build": "rimraf out && bun next build",
-    "start": "bunx serve ./out",
-    "test": "bun test",
+    "start": "bunx serve@14.2.5 ./out",
+    "test": "bun test --randomize",
     "typecheck": "tsc --noEmit",
     "lint": "eslint --max-warnings=0"
   },

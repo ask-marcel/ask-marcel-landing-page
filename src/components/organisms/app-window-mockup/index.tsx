@@ -49,7 +49,7 @@ const stepLoopClass = (index: number): string => {
 export const AppWindowMockup: FC<AppWindowMockupProps> = ({ windowTitle, sidebar, question, toolCard, reply, composer }) => (
   <div aria-hidden="true" className="mx-auto max-w-5xl overflow-hidden rounded-xl border border-primary-200 bg-white shadow-xl">
     <WindowChrome title={windowTitle} />
-    <div className="flex min-h-[34rem]">
+    <div className="flex min-h-136">
       <div className="hidden w-56 shrink-0 border-r border-primary-100 bg-primary-50 p-4 sm:block">
         <p className="mb-2 px-2 text-xs font-semibold tracking-wide text-primary-700 uppercase">{sidebar.header}</p>
         <ul className="space-y-1">

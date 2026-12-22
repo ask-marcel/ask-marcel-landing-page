@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "pandaaverse-02-www-ask-marcel.com",
+      "name": "ask-marcel-landing-page",
       "dependencies": {
         "next": "16.5.3",
         "react": "19.2.3",
