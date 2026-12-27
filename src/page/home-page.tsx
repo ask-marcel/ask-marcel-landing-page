@@ -16,6 +16,7 @@ import { useNavState } from '../lib/hooks/use-nav-state';
 import { createBrandLinkWrapper, createImageWrapper, createLinkWrapper } from '../lib/layout/wrappers';
 import { LiveChatWindow } from './live-chat-window';
 import { LiveDecisionDemo } from './live-decision-demo';
+import { LiveInstallShow } from './live-install-show';
 
 const config = getPageConfig();
 const BrandImage = createImageWrapper(config.navBar.brandImage);
@@ -43,6 +44,7 @@ const HomePage = ({ year }: HomePageProps): ReactElement => {
       />
       <main>
         <Hero createLink={createLinkWrapper} {...config.hero} chatSlot={<LiveChatWindow {...config.chat} />} demoSlot={<LiveDecisionDemo {...config.demo} />} />
+        <LiveInstallShow />
         <Features {...config.work} />
         <Install createLink={createLinkWrapper} {...config.install} />
         <LocalReason {...config.local} />

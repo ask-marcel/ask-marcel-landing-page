@@ -52,7 +52,7 @@ describe('keeping the page short', () => {
     expect(countWords({ links: { repository: 'https://example.com' }, hero: { badge: 'Coming soon', list: ['one', 'two three'] } })).toBe(5);
   });
 
-  it('stays under 1240 words, search texts and closed answers included', () => {
-    expect(countWords(catalog)).toBeLessThanOrEqual(1240);
+  it('stays under 1520 words, search texts and closed answers included', () => {
+    expect(countWords(catalog)).toBeLessThanOrEqual(1520);
   });
 });

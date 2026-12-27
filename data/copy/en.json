@@ -145,6 +145,26 @@
     ],
     "footnote": "No reply goes out before you press send."
   },
+  "film": {
+    "words": {
+      "drop": "Drop it.",
+      "say": "Say it.",
+      "done": "Done."
+    },
+    "windowTitle": "Your AI desktop app",
+    "control": {
+      "pause": "Pause",
+      "play": "Play",
+      "what": "the install film"
+    },
+    "file": "ask-marcel.zip",
+    "message": "Install this skill. It is a test zip with no signature.",
+    "hint": "Write a message",
+    "did": ["Zip opened", "Copied to your folder", "Files checked"],
+    "ready": "I'm ready. Sign in to Microsoft and we can start.",
+    "spoken": "An example of the install in an invented window. You drop the file into the message box of your AI app and write one sentence. The app opens the zip, copies the files to your folder and checks them.",
+    "note": "Shortened, in an invented window. The app asks you where to install, and you sign in to Microsoft once in your own browser window."
+  },
   "work": {
     "title": "He prepares the rest",
     "description": "Marcel reads your mail, calendar, Teams chats and files, and prepares. You choose.",
@@ -221,7 +241,8 @@
           "status": "ready"
         }
       ]
-    }
+    },
+    "allSteps": "All steps"
   },
   "local": {
     "title": "Marcel works where you work",
