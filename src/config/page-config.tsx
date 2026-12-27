@@ -1,8 +1,9 @@
 import copy from '../../data/copy/en.json';
 import { FeatureIcon1 as MailIcon } from '../components/atoms/icons/feature-icons';
-import { PrivacyIcon2 as ShieldIcon, PrivacyIcon3 as LockIcon, PrivacyIcon4 as ComputerIcon } from '../components/atoms/icons/privacy-icons';
-import { CalendarIcon, DocumentIcon, ListIcon, NoEntryIcon, PresentationIcon, TrendIcon } from '../components/atoms/icons/work-icons';
+import { CalendarIcon, DocumentIcon, ListIcon, PresentationIcon, TrendIcon } from '../components/atoms/icons/work-icons';
+import type { FeatureCardProps } from '../components/molecules/feature-card';
 import type { InstallWindowProps } from '../components/molecules/install-window';
+import type { CardSectionProps } from '../components/organisms/card-section';
 import type { ChatWindowProps } from '../components/organisms/chat-window';
 import type { DecisionDemoProps } from '../components/organisms/decision-demo';
 import type { FeaturesProps } from '../components/organisms/features';
@@ -12,11 +13,13 @@ import type { HeroProps } from '../components/organisms/hero';
 import type { InstallShowProps } from '../components/organisms/install-show';
 import type { LocalReasonProps } from '../components/organisms/local-reason';
 import type { PluginsProps } from '../components/organisms/plugins';
-import type { PrivacyProps } from '../components/organisms/privacy';
 import type { QuestionsProps } from '../components/organisms/questions';
 import { toDownloadTarget } from '../lib/release/download-target';
 import { releasePageOf } from '../lib/release/release-page';
 import type { PageCopy } from '../types/page-copy';
+
+type Card = Pick<FeatureCardProps, 'title' | 'desc' | 'result' | 'marcel'>;
+type Section = Omit<CardSectionProps, 'children'>;
 
 export type PageConfig = {
   navBar: {
@@ -32,7 +35,7 @@ export type PageConfig = {
   demo: Omit<DecisionDemoProps, 'selected' | 'onSelect'>;
   film: Pick<InstallShowProps, 'words' | 'spoken' | 'note' | 'control'> & { screen: Omit<InstallWindowProps, 'frame' | 'control'> };
   work: FeaturesProps;
-  safety: PrivacyProps;
+  safety: { section: Section; items: Record<keyof PageCopy['safety']['items'], Card>; screens: PageCopy['safety']['screens'] };
   install: Pick<GetMarcelProps, 'title' | 'phone' | 'downloads'> & Pick<InstallShowProps, 'steps' | 'allSteps'> & { description: string };
   local: LocalReasonProps;
   plugins: PluginsProps;
@@ -42,7 +45,6 @@ export type PageConfig = {
 
 // Icons are paired with catalogue entries by position: the text stays in the catalogue, the drawing in the design system.
 const workIcons = [MailIcon, PresentationIcon, CalendarIcon, DocumentIcon, ListIcon, TrendIcon];
-const safetyIcons = [NoEntryIcon, LockIcon, ShieldIcon, ComputerIcon];
 
 const navBarOf = ({ navBar, seo }: PageCopy): PageConfig['navBar'] => ({
   brandImage: { src: seo.images.brandLogo, alt: navBar.logoAlt, width: 32, height: 32 },
@@ -92,7 +94,11 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
     demo,
     film: filmOf(pageCopy),
     work: { sectionTitle: work.title, introText: work.description, features: work.items.map((item, index) => ({ ...item, icon: workIcons.at(index) ?? MailIcon })) },
-    safety: { title: safety.title, description: safety.description, items: safety.items.map((item, index) => ({ ...item, icon: safetyIcons.at(index) ?? ShieldIcon })) },
+    safety: {
+      section: { id: 'limits', title: safety.title, description: safety.description, more: safety.more },
+      items: safety.items,
+      screens: safety.screens,
+    },
     install: installOf(pageCopy),
     local,
     plugins,

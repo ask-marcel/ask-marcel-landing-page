@@ -273,26 +273,59 @@
     "caution": "Take plugins only from people you trust: a plugin can start a program."
   },
   "safety": {
-    "title": "Clear limits",
-    "description": "What he can do, and what he cannot.",
-    "items": [
-      {
-        "title": "You press send",
-        "desc": "Marcel's own commands cannot send a mail, post in Teams or invite a person. If he gives a colleague a Planner task, Planner tells them."
-      },
-      {
+    "title": "He asks. You decide.",
+    "description": "Marcel's own commands cannot send a mail, post in Teams or invite a person.",
+    "more": "If he gives a colleague a Planner task, Planner tells them.",
+    "items": {
+      "changes": {
         "title": "Changes start switched off",
-        "desc": "You say yes to each kind of change. To read an attached file, he can put a temporary copy in your OneDrive, then remove it."
+        "desc": "You say yes to each kind of change. To read an attached file, he can put a temporary copy in your OneDrive, then remove it. Before a delete, his rule: name each item, then wait for your answer.",
+        "result": {
+          "strong": "You said yes",
+          "soft": "to mail drafts"
+        }
       },
-      {
-        "title": "He asks before a delete",
-        "desc": "His rule: name each item, then wait for your answer."
-      },
-      {
+      "server": {
         "title": "No server of ours",
-        "desc": "We receive nothing, not even usage data. Your AI app sends what a task needs to its own company, under your plan."
+        "desc": "We receive nothing, not even usage data. But your AI app sends what a task needs to its own company, under your plan with them.",
+        "result": {
+          "strong": "To us: nothing",
+          "soft": ""
+        }
+      },
+      "signIn": {
+        "title": "On your computer, signed in as you",
+        "desc": "A window of Edge or Chrome opens, and you sign in to Microsoft there, not in the chat. The computer must be awake, with the app open.",
+        "result": {
+          "strong": "App closed?",
+          "soft": "Marcel sleeps"
+        }
       }
-    ]
+    },
+    "screens": {
+      "changes": {
+        "caption": "What Marcel may change",
+        "on": "Mail drafts",
+        "off": ["Calendar drafts", "To Do tasks", "Planner tasks"]
+      },
+      "delete": {
+        "question": "Delete these two old drafts?",
+        "items": ["Agenda for the workshop", "Question about the training"],
+        "yes": "Yes",
+        "no": "Keep them"
+      },
+      "server": {
+        "from": "Your Microsoft 365",
+        "marcel": "Marcel, on your computer",
+        "to": "The company of your AI app",
+        "what": "What the task needs"
+      },
+      "signIn": {
+        "window": "Your browser",
+        "title": "Sign in to Microsoft",
+        "button": "Next"
+      }
+    }
   },
   "faq": {
     "title": "Questions",

@@ -7,7 +7,6 @@ import { Hero } from '../components/organisms/hero';
 import { LocalReason } from '../components/organisms/local-reason';
 import { NavBar } from '../components/organisms/nav-bar';
 import { Plugins } from '../components/organisms/plugins';
-import Privacy from '../components/organisms/privacy';
 import { Questions } from '../components/organisms/questions';
 import { copyrightOf, getPageConfig } from '../config/page-config';
 import { useNavState } from '../lib/hooks/use-nav-state';
@@ -16,6 +15,7 @@ import { LiveChatWindow } from './live-chat-window';
 import { LiveDecisionDemo } from './live-decision-demo';
 import { LiveGetMarcel } from './live-get-marcel';
 import { LiveInstallShow } from './live-install-show';
+import { SafetySection } from './safety-section';
 
 const config = getPageConfig();
 const BrandImage = createImageWrapper(config.navBar.brandImage);
@@ -47,7 +47,7 @@ const HomePage = ({ year }: HomePageProps): ReactElement => {
         <Features {...config.work} />
         <LocalReason {...config.local} />
         <Plugins {...config.plugins} />
-        <Privacy {...config.safety} />
+        <SafetySection />
         <Questions {...config.faq} />
         <LiveGetMarcel />
       </main>

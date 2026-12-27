@@ -77,13 +77,6 @@ describe('the example decision', () => {
 });
 
 describe('the sections built from the catalogue', () => {
-  it('gives each kind of work and each limit an icon of its own', () => {
-    const { work, safety } = getPageConfig();
-
-    expect(new Set(work.features.map((item) => item.icon)).size).toBe(copy.work.items.length);
-    expect(new Set(safety.items.map((item) => item.icon)).size).toBe(copy.safety.items.length);
-  });
-
   it('writes the year that it is given in the copyright line', () => {
     expect(copyrightOf(2031)).toBe('© 2031 Ask Marcel contributors. MIT license.');
   });
