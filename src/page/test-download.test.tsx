@@ -45,6 +45,14 @@ describe('a visitor who downloads the test version', () => {
     expect(install).toContain(downloads.fingerprint);
   });
 
+  it('is told to keep the folder out of OneDrive, because it gets a copy of the mail', () => {
+    expect(copy.install.steps[1]!.desc).toContain('not in OneDrive');
+  });
+
+  it('learns from the name of the link that there is a guide', () => {
+    expect(downloads.fingerprint).toMatch(/guide/i);
+  });
+
   it('gets the sentence that tells the installer about the missing signature', () => {
     expect(copy.install.steps[2]!.desc).toContain('"Install this skill. It is a test zip with no signature."');
   });

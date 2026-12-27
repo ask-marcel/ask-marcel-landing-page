@@ -39,7 +39,8 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | The visitor signs in, in a window of Edge or Chrome | Command line: `auth/README.md`, `browser-auth.ts` | Code |
 | With neither Edge nor Chrome, he offers to download a browser of his own, about 300 MB | Skill: `references/browser.md` | Text. Nothing downloads before a yes |
 | The files are a test version with no signature, and Windows or a Mac can show a warning | `VERSION.json` in each zip has no signer. Skill: `INSTALL.md` | The page says it beside the buttons, with "Not yet tried with a real sign-in on a real Mac" |
-| The visitor can check the fingerprint of the file | The page of the test release on GitHub, with `SHA256SUMS` | The link goes there |
+| There is a guide, and the visitor can check the fingerprint of the file | The page of the test release on GitHub, with `READ-ME-FIRST.md` and `SHA256SUMS` | The link goes there. The files must be on it before this page is online |
+| The folder for Marcel must not be in OneDrive | Skill: the store in `.marcel/` is a copy of the mail with no encryption | Text |
 | It signs in through the sign-in of Microsoft's own Teams and Microsoft 365 websites, so no new app is registered in the company | Command line: `auth/README.md`, `browser-auth.ts` | Code. The page says to ask the IT team first. Not tried with a company that blocks it |
 | No server of ours, no usage data | The code of the three programs calls Microsoft only | Read in the code |
 | The AI app sends what a task needs to its own company | Skill: `INSTRUCTIONS.md`, the agent reads the mail | Text |
@@ -57,7 +58,7 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | The three systems: Windows, a Mac with an Apple chip, Ubuntu or Debian | The three builds, and the Claude desktop app for Linux | On a Mac, the system blocks the program until the visitor allows it (skill: `INSTALL.md`) |
 | The three planned plugins | None: they are plans | The page says "Planned first" |
 
-A row that says "not tried" needs one real try before the first release.
+A row that says "not tried" needs one real try before the first full release. The test version is out before that.
 
 ## Never on the page
 
