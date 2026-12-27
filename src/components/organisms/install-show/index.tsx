@@ -39,7 +39,7 @@ export const InstallShow: FC<InstallShowProps> = ({ words, spoken, note, control
         <div ref={place} className={`motion-reduce:hidden noscript:hidden ${paused ? '**:[animation-play-state:paused]!' : ''}`}>
           <InstallWindow {...screen} frame={frame} control={<PauseButton control={control} paused={paused} onToggle={onTogglePause} />} />
         </div>
-        <div className="hidden items-start gap-5 motion-reduce:grid md:grid-cols-3 noscript:grid">
+        <div className="hidden items-start gap-5 motion-reduce:grid min-[68.75rem]:grid-cols-3 noscript:grid">
           {stills.map((still) => (
             <div key={still.word}>
               <p aria-hidden="true" className="mb-3 px-1.5 text-4xl font-medium tracking-tight">
