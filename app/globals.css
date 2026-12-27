@@ -238,3 +238,154 @@ body {
   line-height: 1.6;
   font-weight: 400;
 }
+
+@theme {
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+
+  /* The header has room for its links from here on. */
+  --breakpoint-md: 54rem;
+
+  /* Paper and ink. Each text colour passes 4.5:1 on each ground that it stands on; `dim` is for large text only. */
+  --color-ink: #121214;
+  --color-ink-hover: #3A3A40;
+  --color-text: #4C4C52;
+  --color-soft: #636368;
+  --color-dim: #77777C;
+  --color-edge: #8B8B90;
+  --color-ground: #F9F9F7;
+  --color-card: #EFEFEC;
+  --color-bubble: #F1F1EE;
+  --color-side: #F6F6F4;
+  --color-picked: #E7E7E3;
+  --color-rail: #D3D3D0;
+
+  /* Marcel: his own colour, and one for each kind of work. */
+  --color-you: #FF7F92;
+  --color-you-soft: #FFF0F2;
+  --color-mail: #FF9F7A;
+  --color-meetings: #6DB8F7;
+  --color-slides: #FFD54A;
+  --color-tasks: #62D3A6;
+  --color-documents: #AFA0FA;
+
+  --radius-card: 2.75rem;
+  --shadow-screen: 0 14px 44px #12121414;
+  --shadow-pill: 0 6px 22px #1212141a;
+  --shadow-window: 0 1px 3px #12121412, 0 24px 70px #12121417;
+
+  --text-display: clamp(2.9rem, 8.1vw, 7rem);
+  --text-display--line-height: 1.01;
+  --text-display--letter-spacing: -0.045em;
+  --text-section: clamp(2.5rem, 5.6vw, 4.75rem);
+  --text-section--line-height: 1.04;
+  --text-section--letter-spacing: -0.04em;
+  --text-film: clamp(1.7rem, 7.4vw, 6rem);
+  --text-film--line-height: 1.08;
+  --text-film--letter-spacing: -0.04em;
+  --text-title: clamp(1.7rem, 2.7vw, 2.25rem);
+  --text-title--line-height: 1.14;
+  --text-title--letter-spacing: -0.028em;
+  --text-lead: clamp(1.3rem, 2vw, 1.7rem);
+  --text-lead--line-height: 1.42;
+  --text-lead--letter-spacing: -0.012em;
+
+  /* Motion. Each use stands behind motion-safe:, and the state without movement is the finished one, so a
+     visitor who asks for less motion, or whose browser runs no script, sees everything complete.
+     A film has a pause button. The movement of a card runs one time and is over in less than five seconds. */
+  --animate-enter: enter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-type: type 0.5s both;
+  --animate-slide: slide 1s cubic-bezier(0.5, 0, 0.2, 1) both;
+  --animate-knob: knob 0.3s both;
+  --animate-track: track 0.4s both;
+  --animate-travel: travel 2.2s ease-in-out both;
+  --animate-nod: nod 0.7s ease-out;
+  --animate-blink: blink 5.6s infinite;
+  --animate-blink-once: blink 2.4s 1;
+  --animate-beat: beat 1.2s ease-in-out infinite;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @keyframes type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes slide {
+    from {
+      right: calc(100% - 1.25rem);
+    }
+  }
+
+  @keyframes knob {
+    from {
+      transform: none;
+    }
+  }
+
+  @keyframes track {
+    from {
+      background: var(--color-rail);
+    }
+  }
+
+  @keyframes travel {
+    from {
+      top: 0.6rem;
+    }
+  }
+
+  @keyframes nod {
+    25% {
+      transform: rotate(-6deg);
+    }
+    55% {
+      transform: rotate(5deg);
+    }
+    80% {
+      transform: rotate(-2deg);
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    94%,
+    100% {
+      transform: none;
+    }
+    97% {
+      transform: scaleY(0.1);
+    }
+  }
+
+  @keyframes beat {
+    50% {
+      transform: scale(1.5);
+    }
+  }
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  background: var(--color-ground);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
