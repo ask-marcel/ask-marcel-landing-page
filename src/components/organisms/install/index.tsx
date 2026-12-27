@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { LinkButton } from '../../atoms/link-button';
 import { DownloadCard } from '../../molecules/download-card';
 import { SectionHeader } from '../../molecules/section-header';
 import type { Step } from '../../molecules/step-list';
@@ -12,6 +13,8 @@ export type InstallProps = {
   steps: Step[];
   downloads: {
     note: string;
+    /** Where a visitor compares the file with the published one. Absent while there is no file. */
+    fingerprint?: { name: string; href: string };
     targets: { name: string; detail: string; label: string; href?: string }[];
   };
 };
@@ -30,7 +33,12 @@ export const Install: FC<InstallProps> = ({ createLink, title, description, step
                 <DownloadCard key={target.name} createLink={createLink} {...target} />
               ))}
             </ul>
-            <p className="mt-3 text-sm text-primary-700">{downloads.note}</p>
+            <p className="mt-3 text-sm font-medium text-primary-950">{downloads.note}</p>
+            {downloads.fingerprint && (
+              <LinkButton Link={createLink(downloads.fingerprint.href)} variant="secondary" size="sm" className="mt-3">
+                {downloads.fingerprint.name}
+              </LinkButton>
+            )}
           </>
         }
       />
