@@ -46,7 +46,7 @@ Header.displayName = 'Header';
 const HomePage = ({ year }: HomePageProps): ReactElement => (
   <>
     <Header />
-    <main>
+    <main id="content">
       <Hero createLink={createLinkWrapper} {...config.hero}>
         <LiveAppWindow />
       </Hero>

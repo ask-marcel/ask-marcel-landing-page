@@ -61,7 +61,7 @@ const navBarOf = ({ navBar, seo }: PageCopy): PageConfig['navBar'] => ({
   brandName: navBar.brandName,
   brandHref: '/',
   label: navBar.label,
-  skip: { name: navBar.skip, href: '#how' },
+  skip: { name: navBar.skip, href: '#content' },
   navLinkProps: [
     { name: navBar.links.work, href: '#features' },
     { name: navBar.links.limits, href: '#limits' },
