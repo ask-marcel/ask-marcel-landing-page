@@ -15,7 +15,7 @@ const withPlatformStatus = (status: string): PageCopy => ({
 
 describe('a visitor who wants to install before the first release', () => {
   it('can do something today from the main button, and finds no link to a file that does not exist', () => {
-    const config = getPageConfig();
+    const config = getPageConfig(withPlatformStatus('coming'));
 
     expect([config.hero.cta1.href, config.navBar.ctaProps.href, config.hero.cta2.href]).toEqual(['#try', '#try', '#install']);
     expect(allHrefs(config).filter((href) => href.includes('/releases'))).toEqual([]);
@@ -31,7 +31,7 @@ describe('a visitor who comes after the release', () => {
   it('gets one file for each platform that the build makes', () => {
     const hrefs = getPageConfig(withPlatformStatus('ready')).install.downloads.targets.map((target) => target.href);
 
-    expect(hrefs).toEqual(['win-x64', 'macos-arm64', 'linux-x64'].map((id) => `https://github.com/ask-marcel/ask-marcel/releases/latest/download/ask-marcel-${id}.zip`));
+    expect(hrefs).toEqual(['win-x64', 'macos-arm64', 'linux-x64'].map((id) => `https://github.com/ask-marcel/ask-marcel/releases/download/test-1/ask-marcel-${id}.zip`));
   });
 });
 
@@ -41,7 +41,7 @@ describe('finding the way on the page', () => {
   });
 
   it('sends every outside link to the product or its licence', () => {
-    const outside = new Set(allHrefs(getPageConfig()).filter((href) => href.startsWith('https://')));
+    const outside = new Set(allHrefs(getPageConfig(withPlatformStatus('coming'))).filter((href) => href.startsWith('https://')));
     expect([...outside].sort()).toEqual([copy.links.repository, copy.links.license].sort());
   });
 });

@@ -1,8 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    { "source": "/download/win-x64", "destination": "/#install", "permanent": false },
-    { "source": "/download/macos-arm64", "destination": "/#install", "permanent": false },
-    { "source": "/download/linux-x64", "destination": "/#install", "permanent": false }
+    {
+      "source": "/download/win-x64",
+      "destination": "https://github.com/ask-marcel/ask-marcel/releases/download/test-1/ask-marcel-win-x64.zip",
+      "permanent": false
+    },
+    {
+      "source": "/download/macos-arm64",
+      "destination": "https://github.com/ask-marcel/ask-marcel/releases/download/test-1/ask-marcel-macos-arm64.zip",
+      "permanent": false
+    },
+    {
+      "source": "/download/linux-x64",
+      "destination": "https://github.com/ask-marcel/ask-marcel/releases/download/test-1/ask-marcel-linux-x64.zip",
+      "permanent": false
+    }
   ]
 }

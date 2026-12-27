@@ -6,7 +6,7 @@ const ofType = (type: string, source = copy): object | undefined => buildStructu
 
 describe('what a search engine reads about the product', () => {
   it('names the three systems and offers no download before a release', () => {
-    const application = ofType('SoftwareApplication');
+    const application = ofType('SoftwareApplication', { ...copy, install: { ...copy.install, downloads: { ...copy.install.downloads, platforms: [] } } });
 
     expect(application).toMatchObject({ name: 'Ask Marcel', operatingSystem: 'Windows, macOS, Linux' });
     expect(application).not.toHaveProperty('downloadUrl');

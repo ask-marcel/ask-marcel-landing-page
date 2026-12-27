@@ -22,7 +22,7 @@
   "links": {
     "repository": "https://github.com/ask-marcel/ask-marcel",
     "license": "https://github.com/ask-marcel/ask-marcel/blob/main/LICENSE",
-    "releaseFiles": "https://github.com/ask-marcel/ask-marcel/releases/latest/download"
+    "releaseFiles": "https://github.com/ask-marcel/ask-marcel/releases/download/test-1"
   },
   "navBar": {
     "brandName": "Ask Marcel",
@@ -41,7 +41,7 @@
     }
   },
   "hero": {
-    "badge": "First release coming soon",
+    "badge": "Test version available",
     "title": {
       "you": "You own the decisions.",
       "marcel": "Ask Marcel owns the execution."
@@ -177,7 +177,7 @@
   },
   "install": {
     "title": "Install in four steps",
-    "description": "You need a Microsoft 365 work account, the Claude desktop app with a paid plan, and Edge or Chrome.",
+    "description": "You need a Microsoft 365 work account, the Claude desktop app with a paid plan, and Edge or Chrome. With neither, Marcel offers to download his own browser (about 300 MB).",
     "steps": [
       {
         "title": "Download the zip",
@@ -189,7 +189,7 @@
       },
       {
         "title": "Drop in the zip",
-        "desc": "Drop it into the message box and write: install this skill. The installer asks you where to put it. The box does not take the zip? Write where the file is."
+        "desc": "Drop it into the message box and write: \"Install this skill. It is a test zip with no signature.\" The box does not take the zip? Write where the file is."
       },
       {
         "title": "Sign in and start",
@@ -197,27 +197,28 @@
       }
     ],
     "downloads": {
-      "button": "Download for {name}",
+      "button": "{name} zip",
       "coming": "Coming soon",
-      "note": "The buttons open with the first release.",
+      "note": "A test version with no signature: Windows or your Mac can show a warning. Not yet tried with a real sign-in on a real Mac. Ask your IT team first.",
+      "fingerprint": "Check the fingerprint",
       "platforms": [
         {
           "id": "win-x64",
           "name": "Windows",
           "detail": "64-bit",
-          "status": "coming"
+          "status": "ready"
         },
         {
           "id": "macos-arm64",
           "name": "Mac",
           "detail": "Apple chip",
-          "status": "coming"
+          "status": "ready"
         },
         {
           "id": "linux-x64",
           "name": "Linux",
           "detail": "Ubuntu or Debian",
-          "status": "coming"
+          "status": "ready"
         }
       ]
     }
@@ -274,7 +275,7 @@
     "items": [
       {
         "question": "Can I download it today?",
-        "answer": "Not yet. The code is public on GitHub, and the download buttons on this page open with the first release."
+        "answer": "Yes, a test version. It can have faults: check each draft."
       },
       {
         "question": "Why not in a chat or in Cowork?",
@@ -302,13 +303,13 @@
       },
       {
         "question": "Which computer do I need?",
-        "answer": "Windows, a Mac with an Apple chip, or Ubuntu or Debian. On a Mac, the installer also asks to allow the program, and this version still needs its test on a real Mac. The computer must be awake, with the app open: Marcel does not work while it is off."
+        "answer": "Windows, a Mac with an Apple chip, or Ubuntu or Debian. On a Mac, the installer also asks to allow the program. The computer must be awake, with the app open."
       }
     ]
   },
   "footerCTA": {
     "title": "Keep the ten decisions. Hand over the rest.",
-    "description": "Be there for the first release: on GitHub, choose Watch, Custom, Releases.",
+    "description": "For the next version: on GitHub, choose Watch, Custom, Releases.",
     "button": "Follow on GitHub"
   },
   "footer": {

@@ -14,6 +14,7 @@ import type { LocalReasonProps } from '../components/organisms/local-reason';
 import type { PluginsProps } from '../components/organisms/plugins';
 import type { PrivacyProps } from '../components/organisms/privacy';
 import { toDownloadTarget } from '../lib/release/download-target';
+import { releasePageOf } from '../lib/release/release-page';
 import type { PageCopy } from '../types/page-copy';
 
 export type PageConfig = {
@@ -58,9 +59,15 @@ const navBarOf = ({ navBar, seo }: PageCopy): PageConfig['navBar'] => ({
 });
 
 const installOf = ({ install, links }: PageCopy): PageConfig['install'] => {
-  const { note, button, coming, platforms } = install.downloads;
+  const { note, fingerprint, button, coming, platforms } = install.downloads;
   const targets = platforms.map((platform) => toDownloadTarget(platform, { button, coming, releaseFiles: links.releaseFiles }));
-  return { title: install.title, description: install.description, steps: install.steps, downloads: { note, targets } };
+  const hasFile = targets.some(({ href }) => href !== undefined);
+  return {
+    title: install.title,
+    description: install.description,
+    steps: install.steps,
+    downloads: { note, targets, ...(hasFile && { fingerprint: { name: fingerprint, href: releasePageOf(links.releaseFiles) } }) },
+  };
 };
 
 const footerOf = ({ footer, links }: PageCopy): PageConfig['footer'] => ({
