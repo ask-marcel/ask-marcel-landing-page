@@ -4,9 +4,7 @@ import type { ReactElement } from 'react';
 import Features from '../components/organisms/features';
 import { Footer } from '../components/organisms/footer';
 import { Hero } from '../components/organisms/hero';
-import { LocalReason } from '../components/organisms/local-reason';
 import { NavBar } from '../components/organisms/nav-bar';
-import { Plugins } from '../components/organisms/plugins';
 import { Questions } from '../components/organisms/questions';
 import { copyrightOf, getPageConfig } from '../config/page-config';
 import { useNavState } from '../lib/hooks/use-nav-state';
@@ -53,8 +51,6 @@ const HomePage = ({ year }: HomePageProps): ReactElement => (
       <Hero createLink={createLinkWrapper} {...config.hero} chatSlot={<LiveChatWindow {...config.chat} />} demoSlot={<LiveDecisionDemo {...config.demo} />} />
       <LiveInstallShow />
       <Features {...config.work} />
-      <LocalReason {...config.local} />
-      <Plugins {...config.plugins} />
       <SafetySection />
       <Questions {...config.faq} />
       <LiveGetMarcel />

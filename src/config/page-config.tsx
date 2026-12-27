@@ -11,9 +11,7 @@ import type { FooterProps } from '../components/organisms/footer';
 import type { GetMarcelProps } from '../components/organisms/get-marcel';
 import type { HeroProps } from '../components/organisms/hero';
 import type { InstallShowProps } from '../components/organisms/install-show';
-import type { LocalReasonProps } from '../components/organisms/local-reason';
 import type { NavBarProps } from '../components/organisms/nav-bar';
-import type { PluginsProps } from '../components/organisms/plugins';
 import type { QuestionsProps } from '../components/organisms/questions';
 import { toDownloadTarget } from '../lib/release/download-target';
 import { releasePageOf } from '../lib/release/release-page';
@@ -34,8 +32,6 @@ export type PageConfig = {
   work: FeaturesProps;
   safety: { section: Section; items: Record<keyof PageCopy['safety']['items'], Card>; screens: PageCopy['safety']['screens'] };
   install: Pick<GetMarcelProps, 'title' | 'phone' | 'downloads'> & Pick<InstallShowProps, 'steps' | 'allSteps'> & { description: string };
-  local: LocalReasonProps;
-  plugins: PluginsProps;
   faq: QuestionsProps;
   footer: Omit<FooterProps, 'createLink' | 'copyright'>;
 };
@@ -76,7 +72,7 @@ const installOf = ({ install, links }: PageCopy): PageConfig['install'] => {
 
 /** The page text as component props. The published page passes nothing; a test passes a catalogue of its own. */
 export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
-  const { hero, chat, demo, work, local, plugins, safety, faq, footer, links } = pageCopy;
+  const { hero, chat, demo, work, safety, faq, footer, links } = pageCopy;
   return {
     navBar: navBarOf(pageCopy),
     hero: {
@@ -98,8 +94,6 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
       screens: safety.screens,
     },
     install: installOf(pageCopy),
-    local,
-    plugins,
     faq: { title: faq.title, faqs: faq.items },
     footer: {
       navigation: [
