@@ -28,7 +28,7 @@ jobs:
       # The left side of the pushed range for the two commit gates. Empty on a pull request.
       GITHUB_EVENT_BEFORE: ${{ github.event.before }}
       # The gzipped JavaScript of the exported site, in KB. The standard's CI for
-      # Next.js allows 250. The site is at 191, nearly all of it the framework, so this holds it there.
+      # Next.js allows 250. The site is at 197, nearly all of it the framework, so this holds it there.
       # A higher number is a reviewed change.
       BUDGET_KB: 200
     steps:
