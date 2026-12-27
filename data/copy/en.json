@@ -27,11 +27,12 @@
   "navBar": {
     "brandName": "Ask Marcel",
     "logoAlt": "Ask Marcel logo",
+    "skip": "Skip to the content",
+    "label": "Page",
     "links": {
-      "work": "What he does",
-      "install": "Install",
-      "local": "Why your computer",
-      "plugins": "Plugins",
+      "work": "What he prepares",
+      "limits": "Clear limits",
+      "how": "Install",
       "questions": "Questions"
     },
     "cta": "Try one decision",

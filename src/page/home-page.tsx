@@ -10,6 +10,7 @@ import { Plugins } from '../components/organisms/plugins';
 import { Questions } from '../components/organisms/questions';
 import { copyrightOf, getPageConfig } from '../config/page-config';
 import { useNavState } from '../lib/hooks/use-nav-state';
+import { useScrolled } from '../lib/hooks/use-scrolled';
 import { createBrandLinkWrapper, createImageWrapper, createLinkWrapper } from '../lib/layout/wrappers';
 import { LiveChatWindow } from './live-chat-window';
 import { LiveDecisionDemo } from './live-decision-demo';
@@ -18,43 +19,49 @@ import { LiveInstallShow } from './live-install-show';
 import { SafetySection } from './safety-section';
 
 const config = getPageConfig();
-const BrandImage = createImageWrapper(config.navBar.brandImage);
-const BrandLink = createBrandLinkWrapper(config.navBar.brandHref);
+const { brandImage, brandHref, ...navBar } = config.navBar;
+const BrandImage = createImageWrapper(brandImage);
+const BrandLink = createBrandLinkWrapper(brandHref);
 
 export type HomePageProps = { year: number };
 
-const HomePage = ({ year }: HomePageProps): ReactElement => {
-  const { mobileMenuOpen, handleMobileMenuToggle, closeMobileMenu } = useNavState();
-  const { navBar } = config;
+const Header = (): ReactElement => {
+  const { mobileMenuOpen, menuButton, handleMobileMenuToggle, closeMobileMenu } = useNavState();
+  const scrolled = useScrolled();
 
   return (
-    <>
-      <NavBar
-        createLink={createLinkWrapper}
-        brandImage={BrandImage}
-        brandLink={BrandLink}
-        brandName={navBar.brandName}
-        navLinkProps={navBar.navLinkProps}
-        ctaProps={navBar.ctaProps}
-        mobileMenuButtonLabels={navBar.mobileMenuButtonLabels}
-        mobileMenuOpen={mobileMenuOpen}
-        onMobileMenuToggle={handleMobileMenuToggle}
-        onNavigate={closeMobileMenu}
-      />
-      <main>
-        <Hero createLink={createLinkWrapper} {...config.hero} chatSlot={<LiveChatWindow {...config.chat} />} demoSlot={<LiveDecisionDemo {...config.demo} />} />
-        <LiveInstallShow />
-        <Features {...config.work} />
-        <LocalReason {...config.local} />
-        <Plugins {...config.plugins} />
-        <SafetySection />
-        <Questions {...config.faq} />
-        <LiveGetMarcel />
-      </main>
-      <Footer createLink={createLinkWrapper} {...config.footer} copyright={copyrightOf(year)} />
-    </>
+    <NavBar
+      {...navBar}
+      createLink={createLinkWrapper}
+      brandImage={BrandImage}
+      brandLink={BrandLink}
+      mobileMenuOpen={mobileMenuOpen}
+      menuButton={menuButton}
+      scrolled={scrolled}
+      onMobileMenuToggle={handleMobileMenuToggle}
+      onNavigate={closeMobileMenu}
+    />
   );
 };
+
+Header.displayName = 'Header';
+
+const HomePage = ({ year }: HomePageProps): ReactElement => (
+  <>
+    <Header />
+    <main>
+      <Hero createLink={createLinkWrapper} {...config.hero} chatSlot={<LiveChatWindow {...config.chat} />} demoSlot={<LiveDecisionDemo {...config.demo} />} />
+      <LiveInstallShow />
+      <Features {...config.work} />
+      <LocalReason {...config.local} />
+      <Plugins {...config.plugins} />
+      <SafetySection />
+      <Questions {...config.faq} />
+      <LiveGetMarcel />
+    </main>
+    <Footer createLink={createLinkWrapper} {...config.footer} copyright={copyrightOf(year)} />
+  </>
+);
 
 HomePage.displayName = 'HomePage';
 
