@@ -56,7 +56,7 @@
   },
   "app": {
     "windowTitle": "Your AI desktop app",
-    "note": "An invented example, in an invented window.",
+    "note": "An invented example, shortened.",
     "choose": "Choose an example",
     "control": {
       "pause": "Pause",
@@ -110,7 +110,7 @@
         "lines": [
           {
             "id": "you",
-            "text": "Prepare my Thursday meeting."
+            "text": "Prepare me for the project meeting."
           },
           {
             "id": "reading",
@@ -137,7 +137,7 @@
         "lines": [
           {
             "id": "you",
-            "text": "Slides about the new date, please."
+            "text": "Ask Marcel, make my plan, and slides about the new date."
           },
           {
             "id": "reading",
@@ -145,7 +145,7 @@
           },
           {
             "id": "marcel",
-            "text": "Three slides. The final cost is not in your files, so I left a gap."
+            "text": "Your plan and three slides are ready. The final cost is not in your files: I left a gap."
           },
           {
             "id": "waiting",
@@ -171,12 +171,16 @@
             "text": "Finance: the final numbers, since Thursday. The supplier: the signed offer, since Monday."
           },
           {
+            "id": "you",
+            "text": "Remind the supplier."
+          },
+          {
             "id": "writing",
-            "text": "Writing two reminders"
+            "text": "Writing a reminder"
           },
           {
             "id": "waiting",
-            "title": "Two drafts in Outlook",
+            "title": "Your draft is in Outlook",
             "text": "You press send."
           }
         ]
@@ -187,7 +191,7 @@
         "lines": [
           {
             "id": "you",
-            "text": "Put the offer on one page."
+            "text": "Ask Marcel, make my plan. Put the offer on one page too."
           },
           {
             "id": "reading",
@@ -195,7 +199,7 @@
           },
           {
             "id": "marcel",
-            "text": "One price is not in your files. The page says so."
+            "text": "Your plan is ready. One price is not in your files. The page says so."
           },
           {
             "id": "done",
@@ -221,10 +225,14 @@
     "file": "ask-marcel.zip",
     "message": "Install this skill. It is a test zip with no signature.",
     "hint": "Write a message",
-    "did": ["Zip opened", "Copied to your folder", "Files checked"],
-    "ready": "I'm ready. Sign in to Microsoft and we can start.",
-    "spoken": "An example of the install in an invented window. You drop the file into the message box of your AI app and write one sentence. The app opens the zip, copies the files to your folder and checks them.",
-    "note": "Shortened, in an invented window. The app asks you where to install, and you sign in to Microsoft once in your own browser window."
+    "did": [
+      "Zip opened",
+      "Copied to your folder",
+      "Files checked"
+    ],
+    "ready": "I'm installed. Open a new session and say: \"first Ask Marcel run\".",
+    "spoken": "An invented example. You drop the file into your AI app and write one sentence. The app opens the zip, copies the files and checks them.",
+    "note": "Shortened, in an invented window. The app asks you where to install. You sign in to Microsoft in your own browser window, again after about a day."
   },
   "work": {
     "title": "A teammate who prepares.",
@@ -250,7 +258,7 @@
       },
       "meetings": {
         "title": "Meetings, prepared before you walk in",
-        "desc": "What is new, what to ask, and what is still missing. After it, the follow-up.",
+        "desc": "Ask him what is new, what to ask and what is missing. His plan keeps time before and after.",
         "result": {
           "strong": "Notes ready",
           "soft": "from 6 mails and 1 file"
@@ -258,7 +266,7 @@
       },
       "slides": {
         "title": "Slides and documents, a first draft",
-        "desc": "Built from your own files, not a blank page. A missing fact stays a visible gap.",
+        "desc": "Built from your own files. A missing fact stays a visible gap.",
         "result": {
           "strong": "First draft",
           "soft": "1 gap to fill"
@@ -266,7 +274,7 @@
       },
       "learning": {
         "title": "He learns how you write",
-        "desc": "Correct him in the chat, and he keeps the rule. He also compares his drafts with what you sent.",
+        "desc": "Correct him during the daily plan, and he keeps the rule. He also compares his drafts with what you sent.",
         "result": {
           "strong": "1 new rule",
           "soft": "from your correction"
@@ -300,12 +308,12 @@
           {
             "label": "9:30",
             "text": "Project meeting",
-            "tag": "Notes ready"
+            "tag": "Prep planned"
           },
           {
             "label": "11:15",
             "text": "Budget review",
-            "tag": "Notes ready"
+            "tag": "Prep planned"
           },
           {
             "label": "14:30",
@@ -319,8 +327,8 @@
         "hello": "Hello,",
         "lines": [
           "Thank you for telling me early.",
-          "24 March works for us. You get",
-          "the new plan on Friday."
+          "24 March works for us.",
+          "Is there more you need?"
         ],
         "button": "Open in Outlook"
       },
@@ -389,13 +397,13 @@
       },
       {
         "title": "Sign in and start",
-        "desc": "Open a new session in the same folder and say the sentence that the installer gives you. Your browser opens for the Microsoft sign-in."
+        "desc": "Open a new session in the same folder and say: \"first Ask Marcel run\". Your browser opens for the Microsoft sign-in."
       }
     ],
     "downloads": {
       "button": "{name} zip",
       "coming": "Coming soon",
-      "note": "A test version with no signature: Windows or your Mac can show a warning. Not yet tried with a real sign-in on a real Mac. Ask your IT team first.",
+      "note": "On a Mac, use Chrome or Edge: Safari can unzip the file. A test version with no signature: Windows or your Mac can show a warning. Not yet tried with a real sign-in on a real Mac. Ask your IT team first.",
       "fingerprint": "Guide and fingerprints",
       "platforms": [
         {
@@ -453,11 +461,18 @@
       "changes": {
         "caption": "What Marcel may change",
         "on": "Mail drafts",
-        "off": ["Calendar drafts", "To Do tasks", "Planner tasks"]
+        "off": [
+          "Calendar drafts",
+          "To Do tasks",
+          "Planner tasks"
+        ]
       },
       "delete": {
         "question": "Delete these two old drafts?",
-        "items": ["Agenda for the workshop", "Question about the training"],
+        "items": [
+          "Agenda for the workshop",
+          "Question about the training"
+        ],
         "yes": "Yes",
         "no": "Keep them"
       },
@@ -495,7 +510,7 @@
       },
       {
         "question": "Why not in a chat or in Cowork?",
-        "answer": "They work apart from your computer, so Marcel's sign-in program cannot open its window on your screen. Use the Code tab of the desktop app, with Local selected."
+        "answer": "They work apart from your computer, so Marcel's sign-in program cannot open its window on your screen. Use the Code tab, with Local selected."
       },
       {
         "question": "What does it cost?",
@@ -507,7 +522,7 @@
       },
       {
         "question": "Which computer do I need?",
-        "answer": "Windows, a Mac with an Apple chip, or Ubuntu or Debian. On a Mac, the installer also asks to allow the program. The computer must be awake, with the app open."
+        "answer": "Windows, a Mac with an Apple chip, or Ubuntu or Debian. On a Mac, the installer also asks to allow the program."
       }
     ]
   },

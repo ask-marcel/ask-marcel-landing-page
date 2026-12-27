@@ -65,7 +65,7 @@ export const InstallWindow: FC<InstallWindowProps> = ({ windowTitle, file, messa
         <span aria-hidden="true">{windowTitle}</span>
         <div className="flex justify-end">{control}</div>
       </div>
-      <div aria-hidden="true" className={`relative h-86 text-base/snug @max-[17rem]:h-96 @md:h-76 ${still && !sent ? 'h-50!' : ''}`}>
+      <div aria-hidden="true" className={`relative h-91 text-base/snug @max-[17rem]:h-110 @md:h-76 ${still && !sent ? 'h-50!' : ''}`}>
         <div className="absolute inset-x-4 top-1 flex flex-col gap-3">
           <div className={`grid max-w-[92%] gap-2 self-end rounded-3xl rounded-br-lg bg-ink py-2.5 pr-4.5 pl-3 text-white ${come} ${seenIf(sent)}`}>
             <FileChip file={file} />
