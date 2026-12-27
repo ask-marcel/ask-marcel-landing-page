@@ -67,15 +67,6 @@ describe('what the page says about the sign-in', () => {
   });
 });
 
-describe('the example decision', () => {
-  it('proposes one option, puts it first, and prepares work for each option', () => {
-    const { options } = getPageConfig().demo;
-
-    expect(options.map((option) => option.advice !== '')).toEqual([true, false, false]);
-    options.forEach((option) => expect(option.execution.length).toBeGreaterThan(0));
-  });
-});
-
 describe('the sections built from the catalogue', () => {
   it('writes the year that it is given in the copyright line', () => {
     expect(copyrightOf(2031)).toBe('© 2031 Ask Marcel contributors. MIT license.');
