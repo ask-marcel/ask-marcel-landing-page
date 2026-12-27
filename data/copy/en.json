@@ -249,30 +249,6 @@
       ]
     }
   },
-  "local": {
-    "title": "Marcel works where you work",
-    "description": "He starts the day like you do: a browser window opens on your screen, and you sign in to Microsoft 365.",
-    "away": {
-      "title": "In a normal chat or in Cowork",
-      "items": [
-        "The AI works apart from your computer",
-        "Marcel's sign-in window cannot open on your screen from there"
-      ]
-    },
-    "here": {
-      "title": "On your computer",
-      "items": [
-        "You sign in yourself, in a window that you see",
-        "Your password stays between you and Microsoft, not in the chat"
-      ]
-    }
-  },
-  "plugins": {
-    "title": "Teach Marcel a new job",
-    "description": "A plugin is one small text file: a new source to read, or a rule of your own. Drop it into your Marcel session and say: add this plugin. Changed your mind? Say: turn it off.",
-    "planned": "Planned first: meeting notes, today's plan on your phone, your tasks in Planner.",
-    "caution": "Take plugins only from people you trust: a plugin can start a program."
-  },
   "safety": {
     "title": "He asks. You decide.",
     "description": "Marcel's own commands cannot send a mail, post in Teams or invite a person.",
