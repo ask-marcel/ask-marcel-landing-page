@@ -8,7 +8,6 @@ import type { DecisionDemoProps } from '../components/organisms/decision-demo';
 import type { FrequentlyAskedQuestionsProps } from '../components/organisms/faq';
 import type { FeaturesProps } from '../components/organisms/features';
 import type { FooterProps } from '../components/organisms/footer';
-import type { FooterCTAProps } from '../components/organisms/footer-cta';
 import type { HeroProps } from '../components/organisms/hero';
 import type { InstallProps } from '../components/organisms/install';
 import type { InstallShowProps } from '../components/organisms/install-show';
@@ -38,7 +37,6 @@ export type PageConfig = {
   local: LocalReasonProps;
   plugins: PluginsProps;
   faq: FrequentlyAskedQuestionsProps;
-  footerCTA: Omit<FooterCTAProps, 'createLink'>;
   footer: Omit<FooterProps, 'createLink' | 'copyright'>;
 };
 
@@ -79,17 +77,9 @@ const installOf = ({ install, links }: PageCopy): PageConfig['install'] => {
   };
 };
 
-const footerOf = ({ footer, links }: PageCopy): PageConfig['footer'] => ({
-  navigation: [
-    { name: footer.home, href: '/' },
-    { name: footer.github, href: links.repository },
-    { name: footer.license, href: links.license },
-  ],
-});
-
 /** The page text as component props. The published page passes nothing; a test passes a catalogue of its own. */
 export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
-  const { hero, chat, demo, work, local, plugins, safety, faq, footerCTA, links } = pageCopy;
+  const { hero, chat, demo, work, local, plugins, safety, faq, footer, links } = pageCopy;
   return {
     navBar: navBarOf(pageCopy),
     hero: {
@@ -110,8 +100,13 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
     local,
     plugins,
     faq: { title: faq.title, description: faq.description, faqs: faq.items },
-    footerCTA: { title: footerCTA.title, description: footerCTA.description, ctaButton: { name: footerCTA.button, href: links.repository } },
-    footer: footerOf(pageCopy),
+    footer: {
+      navigation: [
+        { name: footer.follow, href: links.repository },
+        { name: footer.license, href: links.license },
+        { name: footer.top, href: '/' },
+      ],
+    },
   };
 };
 

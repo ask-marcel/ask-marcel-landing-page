@@ -328,15 +328,10 @@
       }
     ]
   },
-  "footerCTA": {
-    "title": "Keep the ten decisions. Hand over the rest.",
-    "description": "Next version: on GitHub, choose Watch, Custom, Releases.",
-    "button": "Follow on GitHub"
-  },
   "footer": {
-    "home": "Home",
-    "github": "GitHub",
-    "license": "MIT license",
+    "follow": "Follow on GitHub",
+    "license": "License",
+    "top": "Back to the top",
     "copyright": "© {year} Ask Marcel contributors. MIT license."
   }
 }

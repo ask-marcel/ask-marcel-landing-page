@@ -3,8 +3,7 @@
 import type { ReactElement } from 'react';
 import { FrequentlyAskedQuestions } from '../components/organisms/faq';
 import Features from '../components/organisms/features';
-import Footer from '../components/organisms/footer';
-import FooterCTA from '../components/organisms/footer-cta';
+import { Footer } from '../components/organisms/footer';
 import { Hero } from '../components/organisms/hero';
 import { Install } from '../components/organisms/install';
 import { LocalReason } from '../components/organisms/local-reason';
@@ -51,7 +50,6 @@ const HomePage = ({ year }: HomePageProps): ReactElement => {
         <Plugins {...config.plugins} />
         <Privacy {...config.safety} />
         <FrequentlyAskedQuestions {...config.faq} />
-        <FooterCTA createLink={createLinkWrapper} {...config.footerCTA} />
       </main>
       <Footer createLink={createLinkWrapper} {...config.footer} copyright={copyrightOf(year)} />
     </>
