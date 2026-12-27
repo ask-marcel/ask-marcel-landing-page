@@ -165,9 +165,6 @@ const eslintConfig = defineConfig([
       },
     },
     rules: {
-      // Typography utilities are declared as plain CSS classes in globals.css and the
-      // plugin only discovers @theme tokens, so it cannot see them.
-      'tailwindcss/no-custom-classname': ['warn', { whitelist: ['text-heading-xl', 'text-heading-lg', 'text-body-lg', 'text-body-md'] }],
       // Off at project level: the rule claims bare decimals like `scale-1.02` replace
       // `scale-[1.02]`, but Tailwind v4 emits no CSS for the bare form (verified by
       // compiling both), so following it would silently delete the effect.
