@@ -10,7 +10,7 @@ import { copyrightOf, getPageConfig } from '../config/page-config';
 import { useNavState } from '../lib/hooks/use-nav-state';
 import { useScrolled } from '../lib/hooks/use-scrolled';
 import { createBrandLinkWrapper, createImageWrapper, createLinkWrapper } from '../lib/layout/wrappers';
-import { LiveChatWindow } from './live-chat-window';
+import { LiveAppWindow } from './live-app-window';
 import { LiveDecisionDemo } from './live-decision-demo';
 import { LiveGetMarcel } from './live-get-marcel';
 import { LiveInstallShow } from './live-install-show';
@@ -48,7 +48,7 @@ const HomePage = ({ year }: HomePageProps): ReactElement => (
   <>
     <Header />
     <main>
-      <Hero createLink={createLinkWrapper} {...config.hero} chatSlot={<LiveChatWindow {...config.chat} />} demoSlot={<LiveDecisionDemo {...config.demo} />} />
+      <Hero createLink={createLinkWrapper} {...config.hero} chatSlot={<LiveAppWindow />} demoSlot={<LiveDecisionDemo {...config.demo} />} />
       <LiveInstallShow />
       <Features {...config.work} />
       <SafetySection />
