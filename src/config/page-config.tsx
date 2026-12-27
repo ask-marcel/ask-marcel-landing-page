@@ -6,7 +6,6 @@ import type { InstallWindowProps } from '../components/molecules/install-window'
 import type { TalkLineKind } from '../components/molecules/talk-line';
 import type { AppWindowProps, Talk } from '../components/organisms/app-window';
 import type { CardSectionProps } from '../components/organisms/card-section';
-import type { ChatWindowProps } from '../components/organisms/chat-window';
 import type { DecisionDemoProps } from '../components/organisms/decision-demo';
 import type { FeaturesProps } from '../components/organisms/features';
 import type { FooterProps } from '../components/organisms/footer';
@@ -29,7 +28,6 @@ export type PageConfig = {
     brandHref: string;
   };
   hero: Omit<HeroProps, 'createLink' | 'chatSlot' | 'demoSlot'>;
-  chat: Omit<ChatWindowProps, 'paused' | 'onTogglePause'>;
   demo: Omit<DecisionDemoProps, 'selected' | 'onSelect'>;
   app: Pick<AppWindowProps, 'windowTitle' | 'note' | 'choose' | 'control' | 'speakers' | 'composer' | 'talks'>;
   film: Pick<InstallShowProps, 'words' | 'spoken' | 'note' | 'control'> & { screen: Omit<InstallWindowProps, 'frame' | 'control'> };
@@ -88,7 +86,7 @@ const installOf = ({ install, links }: PageCopy): PageConfig['install'] => {
 
 /** The page text as component props. The published page passes nothing; a test passes a catalogue of its own. */
 export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
-  const { hero, chat, demo, app, work, safety, faq, footer, links } = pageCopy;
+  const { hero, demo, app, work, safety, faq, footer, links } = pageCopy;
   return {
     navBar: navBarOf(pageCopy),
     hero: {
@@ -100,7 +98,6 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
       cta2: { name: hero.cta.secondary, href: '#install' },
       guarantees: hero.guarantees,
     },
-    chat,
     demo,
     app: { ...app, talks: app.talks.map(talkOf) },
     film: filmOf(pageCopy),
