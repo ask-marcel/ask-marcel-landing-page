@@ -16,6 +16,9 @@ export const nextScene =
 /** A talk that nobody plays shows all its lines at once. */
 export const chooseTalk = (talks: Talks, talk: number, plays: boolean): TalkScene => ({ talk, line: plays ? 0 : lastLineOf(talks, talk), chosen: true });
 
+/** What the window shows: with less motion no line comes later, so the talk is there complete. */
+export const shownScene = (talks: Talks, scene: TalkScene, calm: boolean): TalkScene => (calm ? { ...scene, line: lastLineOf(talks, scene.talk) } : scene);
+
 /** How long a scene stays, in milliseconds: the time before the next line, or the time to read the end. */
 export const waitOf =
   (talks: Talks) =>
