@@ -1,75 +1,38 @@
 import type { FC, ReactNode } from 'react';
-import { Badge } from '../../atoms/badge';
-import { CheckIcon } from '../../atoms/icons/check-icon';
 import { LinkButton } from '../../atoms/link-button';
 import type { CreateLink } from '../../types';
 
 export type HeroProps = {
   createLink: CreateLink;
-  badge: string;
   title: { you: string; marcel: string };
-  description: string;
-  /** For whom it is and where it runs. */
+  /** For whom it is. */
   audience: string;
-  cta1: {
-    name: string;
-    href: string;
-  };
-  cta2: {
-    name: string;
-    href: string;
-  };
-  guarantees: string[];
-  /** The chat that plays itself, the first thing that moves. */
-  chatSlot?: ReactNode;
-  demoSlot?: ReactNode;
+  description: string;
+  cta1: { name: string; href: string };
+  cta2: { name: string; href: string };
+  /** What is not finished yet, and where it runs. */
+  state: string;
+  /** The app window that plays. */
+  children: ReactNode;
 };
 
-export const Hero: FC<HeroProps> = ({ badge, title, description, audience, cta1, cta2, guarantees, createLink, chatSlot, demoSlot }) => (
-  <section className="bg-white">
-    <div className="mx-auto max-w-7xl px-4 pt-4 pb-6 sm:px-6 sm:py-20 lg:px-8">
-      <div className="mx-auto max-w-4xl text-center">
-        <Badge variant="neutral">{badge}</Badge>
-
-        {/* Two sentences, two owners: the space keeps them apart in the accessible name too. */}
-        <h1 className="my-5 text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-          <span className="block text-primary-950">{title.you}</span> <span className="mt-1 block text-accent-600">{title.marcel}</span>
-        </h1>
-
-        <p className="text-body-lg mx-auto max-w-2xl text-pretty text-primary-700">{description}</p>
-        <p className="mx-auto mt-4 mb-7 max-w-2xl text-base font-medium text-balance text-primary-950">{audience}</p>
-
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <LinkButton Link={createLink(cta1.href)} variant="primary" size="lg">
-            {cta1.name}
-          </LinkButton>
-          <LinkButton Link={createLink(cta2.href)} variant="secondary" size="lg">
-            {cta2.name}
-          </LinkButton>
-        </div>
-
-        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          {guarantees.map((guarantee) => (
-            <li key={guarantee} className="flex items-center gap-2 text-sm font-medium text-primary-700">
-              <span aria-hidden="true" className="text-accent-700">
-                <CheckIcon className="size-4" />
-              </span>
-              {guarantee}
-            </li>
-          ))}
-        </ul>
-      </div>
-      {chatSlot && (
-        <div id="chat" className="mt-8 sm:mt-14">
-          {chatSlot}
-        </div>
-      )}
-      {demoSlot && (
-        <div id="try" className="mt-8 scroll-mt-20 sm:mt-14">
-          {demoSlot}
-        </div>
-      )}
+export const Hero: FC<HeroProps> = ({ createLink, title, audience, description, cta1, cta2, state, children }) => (
+  <section className="mx-auto max-w-310 px-5 pt-7.5 md:px-6 md:pt-[clamp(1.75rem,5vw,4.5rem)]">
+    {/* Two sentences, two owners: the space keeps them apart in the accessible name too. */}
+    <h1 className="text-display font-medium text-balance">
+      <span className="block">{title.you}</span> <span className="block">{title.marcel}</span>
+    </h1>
+    <p className="mt-[clamp(1.4rem,2.6vw,2.25rem)] max-w-160 text-lead text-pretty">
+      {audience} <span className="text-soft">{description}</span>
+    </p>
+    <div className="mt-7 flex flex-wrap gap-2.5">
+      <LinkButton Link={createLink(cta1.href)}>{cta1.name}</LinkButton>
+      <LinkButton Link={createLink(cta2.href)} variant="secondary">
+        {cta2.name}
+      </LinkButton>
     </div>
+    <p className="mt-4 text-soft">{state}</p>
+    <div className="mt-22 max-md:-mx-1.5 md:mt-13">{children}</div>
   </section>
 );
 

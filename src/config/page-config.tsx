@@ -27,7 +27,7 @@ export type PageConfig = {
     brandImage: { src: string; alt: string; width: number; height: number };
     brandHref: string;
   };
-  hero: Omit<HeroProps, 'createLink' | 'chatSlot' | 'demoSlot'>;
+  hero: Omit<HeroProps, 'createLink' | 'children'>;
   demo: Omit<DecisionDemoProps, 'selected' | 'onSelect'>;
   app: Pick<AppWindowProps, 'windowTitle' | 'note' | 'choose' | 'control' | 'speakers' | 'composer' | 'talks'>;
   film: Pick<InstallShowProps, 'words' | 'spoken' | 'note' | 'control'> & { screen: Omit<InstallWindowProps, 'frame' | 'control'> };
@@ -65,7 +65,7 @@ const navBarOf = ({ navBar, seo }: PageCopy): PageConfig['navBar'] => ({
     { name: navBar.links.how, href: '#how' },
     { name: navBar.links.questions, href: '#faq' },
   ],
-  ctaProps: { name: navBar.cta, href: '#try' },
+  ctaProps: { name: navBar.cta, href: '#install' },
   mobileMenuButtonLabels: navBar.menuButton,
 });
 
@@ -90,13 +90,12 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
   return {
     navBar: navBarOf(pageCopy),
     hero: {
-      badge: hero.badge,
       title: hero.title,
-      description: hero.description,
       audience: hero.audience,
-      cta1: { name: hero.cta.primary, href: '#try' },
-      cta2: { name: hero.cta.secondary, href: '#install' },
-      guarantees: hero.guarantees,
+      description: hero.description,
+      cta1: { name: hero.cta.primary, href: '#install' },
+      cta2: { name: hero.cta.secondary, href: '#how' },
+      state: hero.state,
     },
     demo,
     app: { ...app, talks: app.talks.map(talkOf) },

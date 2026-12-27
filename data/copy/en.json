@@ -35,29 +35,24 @@
       "how": "Install",
       "questions": "Questions"
     },
-    "cta": "Try one decision",
+    "cta": "Download",
     "menuButton": {
       "open": "Open navigation menu",
       "close": "Close navigation menu"
     }
   },
   "hero": {
-    "badge": "Test version available",
     "title": {
       "you": "You own the decisions.",
-      "marcel": "Ask Marcel owns the execution."
+      "marcel": "Marcel owns the execution."
     },
-    "description": "Your job is to take the ten decisions with the most impact each day. Marcel prepares the rest: the mail, the slides, the meeting preparation and the documents.",
-    "audience": "For people who work in Outlook, Teams and Office. Runs in the Claude desktop app.",
+    "audience": "Marcel prepares your work in Outlook, Teams and Office.",
+    "description": "Replies, meetings, slides and documents. Then he brings each decision to you.",
     "cta": {
-      "primary": "Try one decision",
-      "secondary": "See how to install"
+      "primary": "Download",
+      "secondary": "See how it works"
     },
-    "guarantees": [
-      "You press send",
-      "No server of ours",
-      "Free and open source"
-    ]
+    "state": "Test version. Not signed yet. Runs in the Claude desktop app."
   },
   "demo": {
     "title": "One of your ten",

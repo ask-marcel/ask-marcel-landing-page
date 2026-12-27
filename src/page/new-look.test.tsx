@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import copy from '../../data/copy/en.json';
+import { getPageConfig } from '../config/page-config';
 import HomePage from './home-page';
 
 const page = renderToStaticMarkup(<HomePage year={2031} />)
@@ -12,6 +13,18 @@ const readable = (markup: string): string =>
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+
+describe('the first screen', () => {
+  it('leads the main button to the files, and the second one to the film of the install', () => {
+    const { hero, navBar } = getPageConfig();
+
+    expect([hero.cta1.href, navBar.ctaProps.href, hero.cta2.href]).toEqual(['#install', '#install', '#how']);
+  });
+
+  it('says beside the buttons that it is a test version with no signature', () => {
+    expect(page.slice(page.indexOf(copy.hero.cta.secondary), page.indexOf('<figure'))).toContain('Test version. Not signed yet.');
+  });
+});
 
 describe('the film of the install', () => {
   it('writes the same sentence as the third step, so a visitor can copy what he saw', () => {
