@@ -2,6 +2,7 @@ import copy from '../../data/copy/en.json';
 import { FeatureIcon1 as MailIcon } from '../components/atoms/icons/feature-icons';
 import { PrivacyIcon2 as ShieldIcon, PrivacyIcon3 as LockIcon, PrivacyIcon4 as ComputerIcon } from '../components/atoms/icons/privacy-icons';
 import { CalendarIcon, DocumentIcon, ListIcon, NoEntryIcon, PresentationIcon, TrendIcon } from '../components/atoms/icons/work-icons';
+import type { InstallWindowProps } from '../components/molecules/install-window';
 import type { ChatWindowProps } from '../components/organisms/chat-window';
 import type { DecisionDemoProps } from '../components/organisms/decision-demo';
 import type { FrequentlyAskedQuestionsProps } from '../components/organisms/faq';
@@ -10,6 +11,7 @@ import type { FooterProps } from '../components/organisms/footer';
 import type { FooterCTAProps } from '../components/organisms/footer-cta';
 import type { HeroProps } from '../components/organisms/hero';
 import type { InstallProps } from '../components/organisms/install';
+import type { InstallShowProps } from '../components/organisms/install-show';
 import type { LocalReasonProps } from '../components/organisms/local-reason';
 import type { PluginsProps } from '../components/organisms/plugins';
 import type { PrivacyProps } from '../components/organisms/privacy';
@@ -29,11 +31,12 @@ export type PageConfig = {
   hero: Omit<HeroProps, 'createLink' | 'chatSlot' | 'demoSlot'>;
   chat: Omit<ChatWindowProps, 'paused' | 'onTogglePause'>;
   demo: Omit<DecisionDemoProps, 'selected' | 'onSelect'>;
+  film: Pick<InstallShowProps, 'words' | 'spoken' | 'note' | 'control'> & { screen: Omit<InstallWindowProps, 'frame' | 'control'> };
   work: FeaturesProps;
-  install: Omit<InstallProps, 'createLink'>;
+  safety: PrivacyProps;
+  install: Omit<InstallProps, 'createLink'> & Pick<InstallShowProps, 'allSteps'>;
   local: LocalReasonProps;
   plugins: PluginsProps;
-  safety: PrivacyProps;
   faq: FrequentlyAskedQuestionsProps;
   footerCTA: Omit<FooterCTAProps, 'createLink'>;
   footer: Omit<FooterProps, 'createLink' | 'copyright'>;
@@ -58,6 +61,11 @@ const navBarOf = ({ navBar, seo }: PageCopy): PageConfig['navBar'] => ({
   mobileMenuButtonLabels: navBar.menuButton,
 });
 
+const filmOf = ({ film }: PageCopy): PageConfig['film'] => {
+  const { words, spoken, note, control, windowTitle, file, message, hint, did, ready } = film;
+  return { words, spoken, note, control, screen: { windowTitle, file, message, hint, did, ready } };
+};
+
 const installOf = ({ install, links }: PageCopy): PageConfig['install'] => {
   const { note, fingerprint, button, coming, platforms } = install.downloads;
   const targets = platforms.map((platform) => toDownloadTarget(platform, { button, coming, releaseFiles: links.releaseFiles }));
@@ -66,6 +74,7 @@ const installOf = ({ install, links }: PageCopy): PageConfig['install'] => {
     title: install.title,
     description: install.description,
     steps: install.steps,
+    allSteps: install.allSteps,
     downloads: { note, targets, ...(hasFile && { fingerprint: { name: fingerprint, href: releasePageOf(links.releaseFiles) } }) },
   };
 };
@@ -94,11 +103,12 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
     },
     chat,
     demo,
+    film: filmOf(pageCopy),
     work: { sectionTitle: work.title, introText: work.description, features: work.items.map((item, index) => ({ ...item, icon: workIcons.at(index) ?? MailIcon })) },
+    safety: { title: safety.title, description: safety.description, items: safety.items.map((item, index) => ({ ...item, icon: safetyIcons.at(index) ?? ShieldIcon })) },
     install: installOf(pageCopy),
     local,
     plugins,
-    safety: { title: safety.title, description: safety.description, items: safety.items.map((item, index) => ({ ...item, icon: safetyIcons.at(index) ?? ShieldIcon })) },
     faq: { title: faq.title, description: faq.description, faqs: faq.items },
     footerCTA: { title: footerCTA.title, description: footerCTA.description, ctaButton: { name: footerCTA.button, href: links.repository } },
     footer: footerOf(pageCopy),

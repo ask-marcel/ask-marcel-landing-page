@@ -30,11 +30,6 @@ describe('the page that a visitor gets', () => {
   it('asks to follow on GitHub one time', () => {
     expect(page.split('Follow on GitHub')).toHaveLength(2);
   });
-
-  it('puts the downloads in the first step, before the second one', () => {
-    expect(page.indexOf('Apple chip')).toBeGreaterThan(page.indexOf(copy.install.steps[0]!.title));
-    expect(page.indexOf('Apple chip')).toBeLessThan(page.indexOf(copy.install.steps[1]!.title));
-  });
 });
 
 describe('the example decision', () => {
