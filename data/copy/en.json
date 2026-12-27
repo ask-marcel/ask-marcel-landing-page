@@ -54,47 +54,6 @@
     },
     "state": "Test version. Not signed yet. Runs in the Claude desktop app."
   },
-  "demo": {
-    "title": "One of your ten",
-    "note": "An invented example.",
-    "decisionLabel": "You decide",
-    "executionLabel": "Marcel prepares",
-    "question": "A client asks to move the launch from 3 March to 24 March. What do you answer?",
-    "context": "Their project lead wrote this morning.",
-    "options": [
-      {
-        "label": "Accept 24 March",
-        "advice": "Recommended",
-        "risk": "Your team is free until 28 March.",
-        "execution": [
-          "A reply that accepts 24 March, in your Outlook drafts",
-          "The project slides with the new date, for you to check",
-          "Your preparation for Thursday's project meeting"
-        ]
-      },
-      {
-        "label": "Keep 3 March",
-        "advice": "",
-        "risk": "The client can be unhappy.",
-        "execution": [
-          "A polite reply that explains why 3 March stays, in your drafts",
-          "The list of what the client must deliver before 3 March",
-          "A reminder to check their progress next week"
-        ]
-      },
-      {
-        "label": "Propose 17 March",
-        "advice": "",
-        "risk": "One more round of mail.",
-        "execution": [
-          "A reply that offers 17 March, in your drafts",
-          "A short note on what 17 March changes for your team",
-          "A reminder if the client does not answer in two days"
-        ]
-      }
-    ],
-    "footnote": "No reply goes out before you press send."
-  },
   "app": {
     "windowTitle": "Your AI desktop app",
     "note": "An invented example, in an invented window.",
