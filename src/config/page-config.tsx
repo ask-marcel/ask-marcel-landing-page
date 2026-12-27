@@ -5,7 +5,6 @@ import { CalendarIcon, DocumentIcon, ListIcon, NoEntryIcon, PresentationIcon, Tr
 import type { InstallWindowProps } from '../components/molecules/install-window';
 import type { ChatWindowProps } from '../components/organisms/chat-window';
 import type { DecisionDemoProps } from '../components/organisms/decision-demo';
-import type { FrequentlyAskedQuestionsProps } from '../components/organisms/faq';
 import type { FeaturesProps } from '../components/organisms/features';
 import type { FooterProps } from '../components/organisms/footer';
 import type { GetMarcelProps } from '../components/organisms/get-marcel';
@@ -14,6 +13,7 @@ import type { InstallShowProps } from '../components/organisms/install-show';
 import type { LocalReasonProps } from '../components/organisms/local-reason';
 import type { PluginsProps } from '../components/organisms/plugins';
 import type { PrivacyProps } from '../components/organisms/privacy';
+import type { QuestionsProps } from '../components/organisms/questions';
 import { toDownloadTarget } from '../lib/release/download-target';
 import { releasePageOf } from '../lib/release/release-page';
 import type { PageCopy } from '../types/page-copy';
@@ -36,7 +36,7 @@ export type PageConfig = {
   install: Pick<GetMarcelProps, 'title' | 'phone' | 'downloads'> & Pick<InstallShowProps, 'steps' | 'allSteps'> & { description: string };
   local: LocalReasonProps;
   plugins: PluginsProps;
-  faq: FrequentlyAskedQuestionsProps;
+  faq: QuestionsProps;
   footer: Omit<FooterProps, 'createLink' | 'copyright'>;
 };
 
@@ -96,7 +96,7 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
     install: installOf(pageCopy),
     local,
     plugins,
-    faq: { title: faq.title, description: faq.description, faqs: faq.items },
+    faq: { title: faq.title, faqs: faq.items },
     footer: {
       navigation: [
         { name: footer.follow, href: links.repository },

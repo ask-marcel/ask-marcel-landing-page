@@ -296,15 +296,10 @@
   },
   "faq": {
     "title": "Questions",
-    "description": "The honest answers, before you decide.",
     "items": [
       {
         "question": "Can I download it today?",
         "answer": "Yes, a test version. It can have faults: check each draft."
-      },
-      {
-        "question": "Why not in a chat or in Cowork?",
-        "answer": "They work apart from your computer, so Marcel's sign-in program cannot open its window on your screen. Use the Code tab of the desktop app, with Local selected."
       },
       {
         "question": "Where does my mail go?",
@@ -317,6 +312,10 @@
       {
         "question": "Does he read private events?",
         "answer": "Yes, like all your other events. What he reads goes to the company behind your AI app, like your mail. If he puts a block in your calendar for one, its title says only that it is a draft preparation, never the subject."
+      },
+      {
+        "question": "Why not in a chat or in Cowork?",
+        "answer": "They work apart from your computer, so Marcel's sign-in program cannot open its window on your screen. Use the Code tab of the desktop app, with Local selected."
       },
       {
         "question": "What does it cost?",
