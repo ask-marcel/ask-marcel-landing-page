@@ -12,6 +12,7 @@ import type { GetMarcelProps } from '../components/organisms/get-marcel';
 import type { HeroProps } from '../components/organisms/hero';
 import type { InstallShowProps } from '../components/organisms/install-show';
 import type { LocalReasonProps } from '../components/organisms/local-reason';
+import type { NavBarProps } from '../components/organisms/nav-bar';
 import type { PluginsProps } from '../components/organisms/plugins';
 import type { QuestionsProps } from '../components/organisms/questions';
 import { toDownloadTarget } from '../lib/release/download-target';
@@ -22,13 +23,9 @@ type Card = Pick<FeatureCardProps, 'title' | 'desc' | 'result' | 'marcel'>;
 type Section = Omit<CardSectionProps, 'children'>;
 
 export type PageConfig = {
-  navBar: {
+  navBar: Pick<NavBarProps, 'brandName' | 'label' | 'skip' | 'navLinkProps' | 'ctaProps' | 'mobileMenuButtonLabels'> & {
     brandImage: { src: string; alt: string; width: number; height: number };
-    brandName: string;
     brandHref: string;
-    navLinkProps: { name: string; href: string }[];
-    ctaProps: { name: string; href: string };
-    mobileMenuButtonLabels: { open: string; close: string };
   };
   hero: Omit<HeroProps, 'createLink' | 'chatSlot' | 'demoSlot'>;
   chat: Omit<ChatWindowProps, 'paused' | 'onTogglePause'>;
@@ -50,11 +47,12 @@ const navBarOf = ({ navBar, seo }: PageCopy): PageConfig['navBar'] => ({
   brandImage: { src: seo.images.brandLogo, alt: navBar.logoAlt, width: 32, height: 32 },
   brandName: navBar.brandName,
   brandHref: '/',
+  label: navBar.label,
+  skip: { name: navBar.skip, href: '#how' },
   navLinkProps: [
     { name: navBar.links.work, href: '#features' },
-    { name: navBar.links.install, href: '#install' },
-    { name: navBar.links.local, href: '#local' },
-    { name: navBar.links.plugins, href: '#plugins' },
+    { name: navBar.links.limits, href: '#limits' },
+    { name: navBar.links.how, href: '#how' },
     { name: navBar.links.questions, href: '#faq' },
   ],
   ctaProps: { name: navBar.cta, href: '#try' },
