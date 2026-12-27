@@ -25,7 +25,7 @@ export const DecisionScreen: FC<DecisionScreenProps> = ({ question, context, yes
     <div style={after(200)} className={`mb-5 ${enters}`}>
       <p className="text-xl/snug font-semibold tracking-tight">{question}</p>
       <p className="mt-0.5 pr-5 text-[0.95rem] text-soft">{context}</p>
-      <div className="mt-3.5 flex gap-2">
+      <div className="mt-3.5 flex gap-2 noscript:hidden">
         <button type="button" onClick={() => onAnswer(yes)} className={`${button} bg-ink text-white hover:bg-ink-hover`}>
           {yes.label}
         </button>

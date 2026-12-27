@@ -54,7 +54,7 @@ export const NavBar: FC<NavBarProps> = ({
         <nav
           id="mobile-menu"
           aria-label={label}
-          className={`max-md:absolute max-md:inset-x-0 max-md:top-full max-md:bg-ground max-md:px-5 max-md:pt-1.5 max-md:pb-6 max-md:shadow-window md:mr-5 md:block ${mobileMenuOpen ? '' : 'max-md:hidden'}`}
+          className={`max-md:absolute max-md:inset-x-0 max-md:top-full max-md:max-h-[calc(100dvh-4.25rem)] max-md:overflow-y-auto max-md:bg-ground max-md:px-5 max-md:pt-1.5 max-md:pb-6 max-md:shadow-window md:mr-5 md:block ${mobileMenuOpen ? '' : 'max-md:hidden'}`}
         >
           <ul className="md:flex md:gap-7">
             {navLinkProps.map(({ name, href }) => {
@@ -82,7 +82,7 @@ export const NavBar: FC<NavBarProps> = ({
           aria-label={mobileMenuOpen ? mobileMenuButtonLabels.close : mobileMenuButtonLabels.open}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-menu"
-          className={`-mr-2 grid size-11.5 cursor-pointer place-items-center md:hidden ${focus}`}
+          className={`-mr-2 grid size-11.5 cursor-pointer place-items-center md:hidden noscript:hidden ${focus}`}
         >
           {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
         </button>

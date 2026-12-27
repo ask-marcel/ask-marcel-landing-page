@@ -70,7 +70,7 @@ export const AppWindow: FC<AppWindowProps> = ({ windowTitle, note, choose, contr
                 type="button"
                 aria-pressed={index === talk}
                 onClick={() => onChoose(index)}
-                className="grid min-h-11 cursor-pointer justify-items-center rounded-2xl pt-2 pb-1.5 text-xs font-medium text-soft transition-colors hover:bg-card focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-ink aria-pressed:bg-picked aria-pressed:text-ink md:text-[0.81rem]"
+                className="grid min-h-11 cursor-pointer justify-items-center rounded-2xl pt-2 pb-1.5 text-xs font-medium text-soft transition-colors hover:bg-card focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-ink aria-pressed:bg-picked aria-pressed:text-ink md:text-[0.81rem] not-aria-pressed:noscript:hidden"
               >
                 <Marcel tone={id} life="always" className="size-10 md:size-11.5" />
                 {name}

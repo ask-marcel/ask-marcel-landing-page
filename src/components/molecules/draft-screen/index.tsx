@@ -4,7 +4,7 @@ import { after, enters } from '../../motion';
 
 export type DraftScreenProps = { caption: string; hello: string; lines: string[]; button: string };
 
-const typed = 'whitespace-nowrap group-data-[stage=playing]/card:motion-safe:animate-type group-data-[stage=waiting]/card:motion-safe:opacity-0';
+const typed = 'whitespace-nowrap group-data-[stage=playing]/card:motion-safe:not-print:animate-type group-data-[stage=waiting]/card:motion-safe:not-print:opacity-0';
 
 export const DraftScreen: FC<DraftScreenProps> = ({ caption, hello, lines, button }) => (
   <div className="rounded-l-3xl bg-white py-5 pl-6 text-[1.06rem]/normal shadow-screen">
