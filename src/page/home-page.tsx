@@ -11,7 +11,6 @@ import { useNavState } from '../lib/hooks/use-nav-state';
 import { useScrolled } from '../lib/hooks/use-scrolled';
 import { createBrandLinkWrapper, createImageWrapper, createLinkWrapper } from '../lib/layout/wrappers';
 import { LiveAppWindow } from './live-app-window';
-import { LiveDecisionDemo } from './live-decision-demo';
 import { LiveGetMarcel } from './live-get-marcel';
 import { LiveInstallShow } from './live-install-show';
 import { SafetySection } from './safety-section';
@@ -48,7 +47,9 @@ const HomePage = ({ year }: HomePageProps): ReactElement => (
   <>
     <Header />
     <main>
-      <Hero createLink={createLinkWrapper} {...config.hero} chatSlot={<LiveAppWindow />} demoSlot={<LiveDecisionDemo {...config.demo} />} />
+      <Hero createLink={createLinkWrapper} {...config.hero}>
+        <LiveAppWindow />
+      </Hero>
       <LiveInstallShow />
       <Features {...config.work} />
       <SafetySection />

@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
-import copy from '../../data/copy/en.json';
-import { DecisionDemo } from '../components/organisms/decision-demo';
 import HomePage from './home-page';
 
 const page = renderToStaticMarkup(<HomePage year={2031} />);
-const noChange = (): void => undefined;
 
 describe('the page that a visitor gets', () => {
   it('shows the year of the server, so a page built last year does not break in the browser', () => {
@@ -15,27 +12,19 @@ describe('the page that a visitor gets', () => {
   it('has a place on the page for every link that points inside it', () => {
     const targets = [...page.matchAll(/href="\/?#([\w-]+)"/g)].map((match) => match[1]);
 
-    expect(targets).toContain('try');
+    expect(targets).toContain('how');
     expect(targets).toContain('install');
     expect(targets.filter((target) => !page.includes(`id="${target}"`))).toEqual([]);
   });
 
-  it('says for whom it is and where it runs before the first button', () => {
-    const beforeButton = page.slice(page.indexOf('<main'), page.indexOf(copy.hero.cta.primary, page.indexOf('<main')));
+  it('says for whom it is and where it runs on the first screen, before the app window', () => {
+    const firstScreen = page.slice(page.indexOf('<main'), page.indexOf('<figure'));
 
-    expect(beforeButton).toContain('Outlook, Teams and Office');
-    expect(beforeButton).toContain('Claude desktop app');
+    expect(firstScreen).toContain('Outlook, Teams and Office');
+    expect(firstScreen).toContain('Claude desktop app');
   });
 
   it('asks to follow on GitHub one time', () => {
     expect(page.split('Follow on GitHub')).toHaveLength(2);
-  });
-});
-
-describe('the example decision', () => {
-  it.each([0, 1, 2])('shows the work of the option that the visitor chose, option %i', (selected) => {
-    const demo = renderToStaticMarkup(<DecisionDemo {...copy.demo} selected={selected} onSelect={noChange} />).replaceAll('&#x27;', "'");
-
-    copy.demo.options.forEach(({ execution }, index) => execution.forEach((item) => expect(demo.includes(item)).toBe(index === selected)));
   });
 });

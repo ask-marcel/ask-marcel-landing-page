@@ -17,7 +17,7 @@ describe('a visitor who wants to install before the first release', () => {
   it('can do something today from the main button, and finds no link to a file that does not exist', () => {
     const config = getPageConfig(withPlatformStatus('coming'));
 
-    expect([config.hero.cta1.href, config.navBar.ctaProps.href, config.hero.cta2.href]).toEqual(['#try', '#try', '#install']);
+    expect([config.hero.cta1.href, config.navBar.ctaProps.href, config.hero.cta2.href]).toEqual(['#install', '#install', '#how']);
     expect(allHrefs(config).filter((href) => href.includes('/releases'))).toEqual([]);
     expect(config.install.downloads.targets.map((target) => target.label)).toEqual(['Coming soon', 'Coming soon', 'Coming soon']);
   });
