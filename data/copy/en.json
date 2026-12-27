@@ -146,6 +146,158 @@
     ],
     "footnote": "No reply goes out before you press send."
   },
+  "app": {
+    "windowTitle": "Your AI desktop app",
+    "note": "An invented example, in an invented window.",
+    "choose": "Choose an example",
+    "control": {
+      "pause": "Pause",
+      "play": "Play",
+      "what": "the example talk"
+    },
+    "speakers": {
+      "you": "You",
+      "marcel": "Marcel"
+    },
+    "composer": "Ask Marcel",
+    "talks": [
+      {
+        "id": "mail",
+        "name": "Mail",
+        "lines": [
+          {
+            "id": "you",
+            "text": "What did I miss from Anna this week?"
+          },
+          {
+            "id": "reading",
+            "text": "Reading her last 5 mails"
+          },
+          {
+            "id": "marcel",
+            "text": "Two updates on the Q3 budget. The deadline moved to Friday, and your Thursday is free."
+          },
+          {
+            "id": "you",
+            "text": "Ask her for the final numbers."
+          },
+          {
+            "id": "writing",
+            "text": "Writing a reply"
+          },
+          {
+            "id": "marcel",
+            "text": "I wrote her a short reply asking for the final numbers, in your style."
+          },
+          {
+            "id": "waiting",
+            "title": "Your draft is in Outlook",
+            "text": "You press send."
+          }
+        ]
+      },
+      {
+        "id": "meetings",
+        "name": "Meetings",
+        "lines": [
+          {
+            "id": "you",
+            "text": "Prepare my Thursday meeting."
+          },
+          {
+            "id": "reading",
+            "text": "Reading the invitation and the last mails"
+          },
+          {
+            "id": "marcel",
+            "text": "The client wants a new launch date. Two of five deliveries are open."
+          },
+          {
+            "id": "writing",
+            "text": "Writing your notes"
+          },
+          {
+            "id": "done",
+            "title": "Your notes are ready",
+            "text": "Three questions to ask them."
+          }
+        ]
+      },
+      {
+        "id": "slides",
+        "name": "Slides",
+        "lines": [
+          {
+            "id": "you",
+            "text": "Slides about the new date, please."
+          },
+          {
+            "id": "reading",
+            "text": "Reading the project files"
+          },
+          {
+            "id": "marcel",
+            "text": "Three slides. The final cost is not in your files, so I left a gap."
+          },
+          {
+            "id": "waiting",
+            "title": "A first draft",
+            "text": "You check it."
+          }
+        ]
+      },
+      {
+        "id": "tasks",
+        "name": "Tasks",
+        "lines": [
+          {
+            "id": "you",
+            "text": "Who owes me an answer?"
+          },
+          {
+            "id": "reading",
+            "text": "Comparing your mails and chats"
+          },
+          {
+            "id": "marcel",
+            "text": "Finance: the final numbers, since Thursday. The supplier: the signed offer, since Monday."
+          },
+          {
+            "id": "writing",
+            "text": "Writing two reminders"
+          },
+          {
+            "id": "waiting",
+            "title": "Two drafts in Outlook",
+            "text": "You press send."
+          }
+        ]
+      },
+      {
+        "id": "documents",
+        "name": "Files",
+        "lines": [
+          {
+            "id": "you",
+            "text": "Put the offer on one page."
+          },
+          {
+            "id": "reading",
+            "text": "Reading two files"
+          },
+          {
+            "id": "marcel",
+            "text": "One price is not in your files. The page says so."
+          },
+          {
+            "id": "done",
+            "title": "One page, first draft",
+            "text": "You check it."
+          }
+        ]
+      }
+    ]
+  },
   "film": {
     "words": {
       "drop": "Drop it.",

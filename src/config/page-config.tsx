@@ -3,6 +3,8 @@ import { FeatureIcon1 as MailIcon } from '../components/atoms/icons/feature-icon
 import { CalendarIcon, DocumentIcon, ListIcon, PresentationIcon, TrendIcon } from '../components/atoms/icons/work-icons';
 import type { FeatureCardProps } from '../components/molecules/feature-card';
 import type { InstallWindowProps } from '../components/molecules/install-window';
+import type { TalkLineKind } from '../components/molecules/talk-line';
+import type { AppWindowProps, Talk } from '../components/organisms/app-window';
 import type { CardSectionProps } from '../components/organisms/card-section';
 import type { ChatWindowProps } from '../components/organisms/chat-window';
 import type { DecisionDemoProps } from '../components/organisms/decision-demo';
@@ -13,6 +15,7 @@ import type { HeroProps } from '../components/organisms/hero';
 import type { InstallShowProps } from '../components/organisms/install-show';
 import type { NavBarProps } from '../components/organisms/nav-bar';
 import type { QuestionsProps } from '../components/organisms/questions';
+import type { Tone } from '../components/types';
 import { toDownloadTarget } from '../lib/release/download-target';
 import { releasePageOf } from '../lib/release/release-page';
 import type { PageCopy } from '../types/page-copy';
@@ -28,6 +31,7 @@ export type PageConfig = {
   hero: Omit<HeroProps, 'createLink' | 'chatSlot' | 'demoSlot'>;
   chat: Omit<ChatWindowProps, 'paused' | 'onTogglePause'>;
   demo: Omit<DecisionDemoProps, 'selected' | 'onSelect'>;
+  app: Pick<AppWindowProps, 'windowTitle' | 'note' | 'choose' | 'control' | 'speakers' | 'composer' | 'talks'>;
   film: Pick<InstallShowProps, 'words' | 'spoken' | 'note' | 'control'> & { screen: Omit<InstallWindowProps, 'frame' | 'control'> };
   work: FeaturesProps;
   safety: { section: Section; items: Record<keyof PageCopy['safety']['items'], Card>; screens: PageCopy['safety']['screens'] };
@@ -35,6 +39,18 @@ export type PageConfig = {
   faq: QuestionsProps;
   footer: Omit<FooterProps, 'createLink' | 'copyright'>;
 };
+
+const lineKinds = new Set<string>(['you', 'marcel', 'reading', 'writing', 'waiting', 'done'] satisfies TalkLineKind[]);
+const tones = new Set<string>(['mail', 'meetings', 'slides', 'tasks', 'documents'] satisfies Tone[]);
+const isLineKind = (id: string): id is TalkLineKind => lineKinds.has(id);
+const isTone = (id: string): id is Tone => tones.has(id);
+
+/** The colour of a talk and the kind of a line come from the ids in the catalogue. An id that nobody knows gets the plain look. */
+const talkOf = ({ id, name, lines }: { id: string; name: string; lines: { id: string; text: string; title?: string }[] }): Talk => ({
+  id: isTone(id) ? id : 'you',
+  name,
+  lines: lines.map((line) => ({ ...line, id: isLineKind(line.id) ? line.id : 'marcel' })),
+});
 
 // Icons are paired with catalogue entries by position: the text stays in the catalogue, the drawing in the design system.
 const workIcons = [MailIcon, PresentationIcon, CalendarIcon, DocumentIcon, ListIcon, TrendIcon];
@@ -72,7 +88,7 @@ const installOf = ({ install, links }: PageCopy): PageConfig['install'] => {
 
 /** The page text as component props. The published page passes nothing; a test passes a catalogue of its own. */
 export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
-  const { hero, chat, demo, work, safety, faq, footer, links } = pageCopy;
+  const { hero, chat, demo, app, work, safety, faq, footer, links } = pageCopy;
   return {
     navBar: navBarOf(pageCopy),
     hero: {
@@ -86,6 +102,7 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
     },
     chat,
     demo,
+    app: { ...app, talks: app.talks.map(talkOf) },
     film: filmOf(pageCopy),
     work: { sectionTitle: work.title, introText: work.description, features: work.items.map((item, index) => ({ ...item, icon: workIcons.at(index) ?? MailIcon })) },
     safety: {
