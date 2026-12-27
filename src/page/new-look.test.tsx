@@ -7,6 +7,11 @@ const page = renderToStaticMarkup(<HomePage year={2031} />)
   .replaceAll('&#x27;', "'")
   .replaceAll('&quot;', '"');
 const part = (id: string): string => page.slice(page.indexOf(`id="${id}"`), page.indexOf('</section>', page.indexOf(`id="${id}"`)));
+const readable = (markup: string): string =>
+  markup
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 describe('the film of the install', () => {
   it('writes the same sentence as the third step, so a visitor can copy what he saw', () => {
@@ -32,6 +37,21 @@ describe('the film of the install', () => {
     const steps = part('how').split('<details')[1] ?? '';
 
     [copy.install.description, ...copy.install.steps.map(({ desc }) => desc)].forEach((text) => expect(steps).toContain(text));
+  });
+});
+
+describe('the limits of Marcel', () => {
+  it.each([
+    ['what his own commands cannot do', "Marcel's own commands cannot send a mail, post in Teams or invite a person."],
+    ['that Planner tells a colleague', 'If he gives a colleague a Planner task, Planner tells them.'],
+    ['that changes start switched off', 'Changes start switched off'],
+    ['that each kind of change needs a yes', 'You say yes to each kind of change.'],
+    ['the temporary copy in OneDrive', 'To read an attached file, he can put a temporary copy in your OneDrive, then remove it.'],
+    ['his rule before a delete', 'Before a delete, his rule: name each item, then wait for your answer.'],
+    ['that we receive nothing', 'We receive nothing, not even usage data.'],
+    ['what goes to the company of the AI app', 'your AI app sends what a task needs to its own company, under your plan with them.'],
+  ])('say %s', (_, sentence) => {
+    expect(readable(part('limits'))).toContain(sentence);
   });
 });
 
