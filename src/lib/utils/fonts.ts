@@ -1,10 +1,11 @@
-import { Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 
-// Only load font weights that are actually used: 400 (normal), 500 (medium), 600 (semibold), 700 (bold)
-export const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-family-sans',
+/** Figtree, from this repository. Its licence is beside the file. The page asks no other server for a font. */
+export const figtree = localFont({
+  src: '../fonts/figtree-latin-wght-normal.woff2',
+  weight: '300 900',
+  style: 'normal',
+  variable: '--font-figtree',
   display: 'swap',
-  adjustFontFallback: true, // Reduces CLS by matching fallback font metrics
+  adjustFontFallback: 'Arial',
 });
