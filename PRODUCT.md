@@ -18,7 +18,7 @@ Developers who read the repository are a second group. The GitHub link serves th
 
 Ask Marcel is a skill for a desktop AI agent. The agent becomes Marcel: he reads the visitor's Microsoft 365 work on the visitor's computer, prepares mail, slides, meetings and documents, and brings each decision ready to take.
 
-The page makes a visitor understand this, shows how to install it, and says why it runs on their computer. Before the first release, success is a visitor who understood and follows the work on GitHub. After it, success is an install by a visitor who knew what they installed.
+The page makes a visitor understand this, shows how to install it, and says why it runs on their computer. Before the first full release, success is a visitor who understood and follows the work on GitHub. After it, success is an install by a visitor who knew what they installed.
 
 ## Positioning
 
@@ -36,7 +36,10 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | If he gives a colleague a Planner task, Planner tells them | Command line: the option `--notify-others` | Code |
 | Each kind of change starts switched off | Command line: ADR 0006 | Code and tests, with one exception that the page names: to read an attached file, he can put a temporary copy in the visitor's OneDrive, then remove it |
 | He asks before a delete | Skill: `references/permissions.md` | A written rule for the agent. No code stops a delete once deletes are on, so the page calls it "his rule" |
-| The visitor signs in, in a window of Edge or Chrome | Command line: `auth/README.md`, `browser-auth.ts` | Code. With neither browser, for example a Mac with only Safari, the sign-in probably fails: the page asks for Edge or Chrome |
+| The visitor signs in, in a window of Edge or Chrome | Command line: `auth/README.md`, `browser-auth.ts` | Code |
+| With neither Edge nor Chrome, he offers to download a browser of his own, about 300 MB | Skill: `references/browser.md` | Text. Nothing downloads before a yes |
+| The files are a test version with no signature, and Windows or a Mac can show a warning | `VERSION.json` in each zip has no signer. Skill: `INSTALL.md` | The page says it beside the buttons, with "Not yet tried with a real sign-in on a real Mac" |
+| The visitor can check the fingerprint of the file | The page of the test release on GitHub, with `SHA256SUMS` | The link goes there |
 | It signs in through the sign-in of Microsoft's own Teams and Microsoft 365 websites, so no new app is registered in the company | Command line: `auth/README.md`, `browser-auth.ts` | Code. The page says to ask the IT team first. Not tried with a company that blocks it |
 | No server of ours, no usage data | The code of the three programs calls Microsoft only | Read in the code |
 | The AI app sends what a task needs to its own company | Skill: `INSTRUCTIONS.md`, the agent reads the mail | Text |
@@ -47,7 +50,7 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | Meetings are prepared before and followed up after | Skill: `references/plan.md` | Text |
 | He reads and prepares private events like all others, and the title of a calendar block for one says only that it is a draft preparation, never the subject | Decision of the owner, 22 December 2026. Skill: `references/plan.md`, `agents/drafter.md`; its plan program: `plan-view.ts` | On the main branch of the skill since 22 December 2026. Code and tests for the plan. The title of the block is a written rule for the agent: no code holds it |
 | He learns from what the visitor really sent | Skill: `references/learn-loop.md` | Text |
-| The four install steps | Skill: `INSTALL.md`, case A | **Not tried:** a zip dropped into the Code tab of the Claude desktop app |
+| The four install steps, with the sentence for a zip with no signature | Skill: `INSTALL.md`, case A | **Not tried:** a zip dropped into the Code tab of the Claude desktop app |
 | A plugin is added, checked and turned off in the chat | Skill: `references/plugins.md` | **Not tried** by a sentence in the chat |
 | From a normal chat or Cowork, Marcel's sign-in program cannot open its window on the visitor's screen | The Claude help page: Cowork runs on the servers of Anthropic | **Not tried.** Cowork can use a browser of its own in the desktop app, so the page never says that "no browser can open" |
 | One mailbox, no shared mailbox | Command line: `docs/COMMANDS.md` | Documented |
@@ -67,10 +70,10 @@ A row that says "not tried" needs one real try before the first release.
 
 ## Platform truth
 
-- No release exists yet. Each platform is "coming" in `data/copy/en.json`.
-- Three builds are planned: Windows x64, Mac with an Apple chip, Linux x64. There is none for an Intel Mac.
-- Their files must be named `ask-marcel-win-x64.zip`, `ask-marcel-macos-arm64.zip` and `ask-marcel-linux-x64.zip`, with no version, because the page links to the newest release.
-- Only the Windows programs are planned with a signature. The Mac build has had no test on a real Mac.
+- The first files are a test version: the pre-release `test-1` on GitHub. There is no full release yet, so the page never says "release" for it.
+- There are three builds: Windows x64, Mac with an Apple chip, Linux x64. There is none for an Intel Mac.
+- Their files must be named `ask-marcel-win-x64.zip`, `ask-marcel-macos-arm64.zip` and `ask-marcel-linux-x64.zip`, with no version, because each release has the same file names. The address of the release is in one place, `links.releaseFiles` in `data/copy/en.json`.
+- No file has a signature today. Only the Windows programs are planned with one. The Mac build has had no test on a real Mac.
 - The steps are written for the Claude desktop app: Code tab, Local. That tab needs a paid plan, and a planned run starts only while the app is open and the computer is awake. Checked in the Claude documentation on 2026-12-22.
 
 ## Brand Commitments
