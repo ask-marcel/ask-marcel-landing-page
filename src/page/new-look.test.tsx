@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import copy from '../../data/copy/en.json';
+import { FeatureCard } from '../components/molecules/feature-card';
 import { getPageConfig } from '../config/page-config';
 import HomePage from './home-page';
 
@@ -50,6 +51,39 @@ describe('the film of the install', () => {
     const steps = part('how').split('<details')[1] ?? '';
 
     [copy.install.description, ...copy.install.steps.map(({ desc }) => desc)].forEach((text) => expect(steps).toContain(text));
+  });
+});
+
+describe('the work that Marcel prepares', () => {
+  it('has one card with one screen for each kind of work', () => {
+    expect(part('features').split('<article')).toHaveLength(Object.keys(copy.work.items).length + 1);
+    Object.values(copy.work.screens).forEach((screen) => expect(part('features')).toContain(Object.values(screen)[0] as string));
+  });
+
+  it('shows and reads out the result of the answer that a visitor gives', () => {
+    const { title, desc } = copy.work.items.day;
+    const { yes, no } = copy.work.screens.day;
+
+    [yes, no].forEach((answer) => {
+      const card = renderToStaticMarkup(
+        <FeatureCard title={title} desc={desc} result={answer} live>
+          {null}
+        </FeatureCard>
+      );
+      const [, result = ''] = card.split('aria-live="polite"');
+
+      expect(result).toContain(answer.strong);
+      expect(result).toContain(answer.soft);
+    });
+  });
+
+  it('says that the answer yes gives a draft and sends nothing', () => {
+    expect(copy.work.screens.day.yes).toMatchObject({ strong: 'Reply drafted', soft: 'you press send' });
+  });
+
+  it('is complete with no script: no card waits for a movement in the page that the server makes', () => {
+    expect(page).toContain('data-stage="still"');
+    expect(page).not.toMatch(/data-stage="(waiting|playing)"/);
   });
 });
 
