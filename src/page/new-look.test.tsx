@@ -35,6 +35,13 @@ describe('the film of the install', () => {
   });
 });
 
+describe('a visitor on a phone', () => {
+  it('reads beside the files that Marcel needs a computer', () => {
+    expect(part('install')).toContain(copy.install.phone);
+    expect(part('install').indexOf(copy.install.phone)).toBeLessThan(part('install').indexOf('.zip"'));
+  });
+});
+
 describe('the font of the page', () => {
   it('is in this repository together with its licence', async () => {
     const licence = await Bun.file(`${import.meta.dir}/../lib/fonts/figtree-OFL.txt`).text();

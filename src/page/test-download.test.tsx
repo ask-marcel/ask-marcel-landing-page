@@ -6,7 +6,7 @@ import { getPageConfig } from '../config/page-config';
 import HomePage from './home-page';
 
 const page = renderToStaticMarkup(<HomePage year={2031} />);
-const install = page.slice(page.indexOf('id="install"'), page.indexOf('id="local"'));
+const install = page.slice(page.indexOf('id="install"'), page.indexOf('</main>'));
 const downloads = copy.install.downloads;
 const testRelease = 'https://github.com/ask-marcel/ask-marcel/releases/download/test-1';
 
@@ -35,7 +35,7 @@ describe('a visitor who downloads the test version', () => {
   });
 
   it('reads beside the buttons what is not finished, and whom to ask', () => {
-    const beside = install.slice(install.lastIndexOf('.zip"'), install.indexOf(copy.install.steps[1]!.title));
+    const beside = install.slice(install.lastIndexOf('.zip"'), install.indexOf('</section>'));
 
     ['test version', 'no signature', 'warning', 'real Mac', 'Ask your IT team first'].forEach((words) => expect(beside).toContain(words));
   });

@@ -196,7 +196,12 @@
     ]
   },
   "install": {
-    "title": "Install in four steps",
+    "title": {
+      "keep": "Keep the ten decisions.",
+      "rest": "Hand over the rest."
+    },
+    "phone": "Marcel runs on a computer. Open this page there to download.",
+    "allSteps": "All steps",
     "description": "You need a Microsoft 365 work account, the Claude desktop app with a paid plan, and Edge or Chrome. With neither, Marcel offers to download his own browser (about 300 MB).",
     "steps": [
       {
@@ -241,8 +246,7 @@
           "status": "ready"
         }
       ]
-    },
-    "allSteps": "All steps"
+    }
   },
   "local": {
     "title": "Marcel works where you work",
