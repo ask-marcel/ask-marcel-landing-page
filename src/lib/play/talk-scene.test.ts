@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { chooseTalk, nextScene, waitOf } from './talk-scene';
+import { chooseTalk, nextScene, shownScene, waitOf } from './talk-scene';
 
 const talks = [{ lines: [{ id: 'you' }, { id: 'reading' }, { id: 'waiting' }] }, { lines: [{ id: 'you' }, { id: 'done' }] }];
 const next = nextScene(talks);
@@ -30,6 +30,11 @@ describe('the example talks that play in the app window', () => {
 
   it('show the whole chosen talk when nothing plays, because no later line comes', () => {
     expect(chooseTalk(talks, 1, false)).toEqual({ talk: 1, line: 1, chosen: true });
+  });
+
+  it('are complete for a visitor who asks for less motion, and go line by line for all others', () => {
+    expect(shownScene(talks, start, true)).toEqual({ talk: 0, line: 2, chosen: false });
+    expect(shownScene(talks, start, false)).toEqual(start);
   });
 
   it('leave the finished talk on the screen for longer than one line, so there is time to read it', () => {

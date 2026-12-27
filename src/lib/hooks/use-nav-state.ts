@@ -1,6 +1,13 @@
 import type { RefObject } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+/** Escape closes the open menu and gives the focus back to its button. Another key does nothing. */
+export const leaveMenu = (key: string, { close, focusButton }: { close: () => void; focusButton: () => void }): void => {
+  if (key !== 'Escape') return;
+  close();
+  focusButton();
+};
+
 /**
  * Navigation state for the page shell. The site is English only, so the mobile menu
  * is the only navigation state there is.
@@ -36,10 +43,7 @@ export const useNavState = (): {
     }
 
     const handleKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') {
-        setMobileMenuOpen(false);
-        menuButton.current?.focus();
-      }
+      leaveMenu(event.key, { close: () => setMobileMenuOpen(false), focusButton: () => menuButton.current?.focus() });
     };
 
     document.addEventListener('keydown', handleKeyDown);
