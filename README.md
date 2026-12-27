@@ -50,7 +50,7 @@ The gate scripts run from the vendored standard (`.agents/skills/atelier/assets/
 
 To go back, promote the last good deployment in Vercel, then revert the change on `main`.
 
-`vercel.json` holds the short download addresses, for example `/download/win-x64`. They go to the install steps until a file is released, and `src/lib/release/vercel-config.test.ts` keeps them equal to the buttons on the page.
+`vercel.json` holds the short download addresses, for example `/download/win-x64`. They go to the downloads part of the page until a file is released, and `src/lib/release/vercel-config.test.ts` keeps them equal to the buttons on the page.
 
 ### The address of the site
 
@@ -75,7 +75,9 @@ public/               logo-mark.svg, og-image.png
 src/components/       design system: atoms, molecules, organisms (all styling lives here)
 src/config/           page-config.tsx, from the text to the props of the components
 src/lib/              text check, release state, layout wrappers, seo, hooks, utils
-src/page/             home-page.tsx, the one 'use client' shell
+src/lib/play/         what the two films and the cards show, and when
+src/lib/fonts/        Figtree and its licence
+src/page/             home-page.tsx, the one 'use client' shell, and the parts that hold a state
 ```
 
 ## How a change is made
@@ -86,9 +88,9 @@ src/page/             home-page.tsx, the one 'use client' shell
 - **A release**: `links.releaseFiles` in the text file is the one address of the files. The three buttons and the link to the fingerprints follow it. Today it is the test release: `https://github.com/ask-marcel/ask-marcel/releases/download/test-1`. A pre-release is never the "latest" one on GitHub, so its address needs the tag.
   - **For the first full release**, set it to `https://github.com/ask-marcel/ask-marcel/releases/latest/download`. `src/lib/release/vercel-config.test.ts` then fails until the three addresses in `vercel.json` are the same: Vercel reads that file before the build, so it cannot take them from the text file.
   - On GitHub, do not mark the full release as a pre-release: `latest` does not find one.
-  - In the same pull request, change the texts that speak of a test version with no signature: the badge, the note beside the buttons, install step 3, "Can I download it today?" and the closing text. Also the claims in `PRODUCT.md`, the date in `src/lib/utils/get-all-pages.ts`, and the tests that hold all this.
+  - In the same pull request, change the texts that speak of a test version with no signature: the line below the first buttons, the sentence in the install film, the note beside the downloads, install step 3, and "Can I download it today?". Also the claims in `PRODUCT.md`, the date in `src/lib/utils/get-all-pages.ts`, and the tests that hold all this.
   - A platform with a `status` other than `ready` shows "Coming soon" and has no button. Set `ready` only after the file is on the release: a visitor finds a broken link before that.
-- **A new section**: add the text to the catalogue, add an organism in `src/components/organisms/`, map it in `src/config/page-config.tsx`, and render it in `src/page/home-page.tsx`.
+- **A new section**: add the text to the catalogue, add an organism in `src/components/organisms/` or a card in `src/page/work-section.tsx`, map it in `src/config/page-config.tsx`, and render it in `src/page/home-page.tsx`.
 - **Visual change**: only in `src/components/**` and the `@theme` tokens in `app/globals.css`. Routes, the page shell, `src/lib/**` and `src/config/**` never carry a class string.
 - **A new route**: add it in `app/`, then add its path to `src/lib/utils/get-all-pages.ts` so the sitemap has it.
 - **The date in the sitemap**: `lastModified` in `src/lib/utils/get-all-pages.ts`. Change it when the text changes.

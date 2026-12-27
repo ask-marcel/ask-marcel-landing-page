@@ -22,7 +22,7 @@ The page makes a visitor understand this, shows how to install it, and says why 
 
 ## Positioning
 
-**You own the decisions. Ask Marcel owns the execution.**
+**You own the decisions. Marcel owns the execution.**
 
 The job of the visitor is to take the ten decisions with the most impact each day. Marcel prepares the rest: he does not send. "Ten" is a view of the working day, not a measurement: never write it as a statistic.
 
@@ -37,7 +37,7 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | Each kind of change starts switched off | Command line: ADR 0006 | Code and tests, with one exception that the page names: to read an attached file, he can put a temporary copy in the visitor's OneDrive, then remove it |
 | He asks before a delete | Skill: `references/permissions.md` | A written rule for the agent. No code stops a delete once deletes are on, so the page calls it "his rule" |
 | The visitor signs in, in a window of Edge or Chrome | Command line: `auth/README.md`, `browser-auth.ts` | Code |
-| With neither Edge nor Chrome, he offers to download a browser of his own, about 300 MB | Skill: `references/browser.md` | Text. Nothing downloads before a yes |
+| With neither Edge nor Chrome, he offers to download a browser of his own, about 300 MB | Skill: `references/browser.md` | Text. Nothing downloads before a yes. The page says it in "All steps" |
 | The files are a test version with no signature, and Windows or a Mac can show a warning | `VERSION.json` in each zip has no signer. Skill: `INSTALL.md` | The page says it beside the buttons, with "Not yet tried with a real sign-in on a real Mac" |
 | There is a guide, and the visitor can check the fingerprint of the file | The page of the test release on GitHub, with `READ-ME-FIRST.md` and `SHA256SUMS` | The link goes there. The files must be on it before this page is online |
 | The folder for Marcel must not be in OneDrive | Skill: the store in `.marcel/` is a copy of the mail with no encryption | Text |
@@ -47,16 +47,16 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | Replies wait in the Outlook drafts, in the visitor's style | Skill: `references/drafts.md` | Text. Quality not measured |
 | A first draft of slides | Skill: `agents/document-builder.md` | Text. Without a deck tool in the agent the result is an outline. Quality not measured |
 | Documents show a missing fact as a gap | Skill: `references/drafts.md` | Text |
-| In the drawn chat, he reads mail, sees that a day in the calendar is free, and leaves a reply in the Outlook drafts that asks a question | Command line: the mail and calendar commands. Skill: `references/drafts.md` | Code and text. The names, the dates and the budget are invented, and a note below the chat says so. The reply only asks: it agrees to nothing, because the decision is the visitor's |
+| In the app window, he does five pieces of work: mail, a meeting, slides, open answers and one page from two files | Command line: the mail, calendar, chat and file commands. Skill: `references/drafts.md`, `references/plan.md`, `agents/document-builder.md` | Code and text. The names, the dates and the numbers are invented, and a note below the window says so. The reply only asks: it agrees to nothing, because the decision is the visitor's. Each talk ends with something that the visitor sends or checks |
+| In the install film, the app opens the zip, copies it to a folder and checks the files | Skill: `INSTALL.md`, case A, steps 6 and 7 | Text, shortened. The note below the film names what is left out: the question where to install, and the sign-in |
 | Meetings are prepared before and followed up after | Skill: `references/plan.md` | Text |
 | He reads and prepares private events like all others, and the title of a calendar block for one says only that it is a draft preparation, never the subject | Decision of the owner, 22 December 2026. Skill: `references/plan.md`, `agents/drafter.md`; its plan program: `plan-view.ts` | On the main branch of the skill since 22 December 2026. Code and tests for the plan. The title of the block is a written rule for the agent: no code holds it |
-| He learns from what the visitor really sent | Skill: `references/learn-loop.md` | Text |
+| He keeps a correction as a rule, and compares his drafts with what the visitor sent | Skill: `references/learn-loop.md` | Text |
 | The four install steps, with the sentence for a zip with no signature | Skill: `INSTALL.md`, case A | **Not tried:** a zip dropped into the Code tab of the Claude desktop app |
-| A plugin is added, checked and turned off in the chat | Skill: `references/plugins.md` | **Not tried** by a sentence in the chat |
+| A plugin is one text file, off until the visitor says yes, and it can start a program | Skill: `references/plugins.md` | Text. **Not tried** by a sentence in the chat |
 | From a normal chat or Cowork, Marcel's sign-in program cannot open its window on the visitor's screen | The Claude help page: Cowork runs on the servers of Anthropic | **Not tried.** Cowork can use a browser of its own in the desktop app, so the page never says that "no browser can open" |
 | One mailbox, no shared mailbox | Command line: `docs/COMMANDS.md` | Documented |
 | The three systems: Windows, a Mac with an Apple chip, Ubuntu or Debian | The three builds, and the Claude desktop app for Linux | On a Mac, the system blocks the program until the visitor allows it (skill: `INSTALL.md`) |
-| The three planned plugins | None: they are plans | The page says "Planned first" |
 
 A row that says "not tried" needs one real try before the first full release. The test version is out before that.
 
@@ -82,15 +82,23 @@ A row that says "not tried" needs one real try before the first full release. Th
 - Name: **Ask Marcel**. The agent is **Marcel**, "he", always.
 - Author and copyright holder: the Ask Marcel contributors. MIT licensed.
 - Existing assets: `public/logo-mark.svg`, `public/og-image.png`.
-- Voice: short and warm, plain and candid. It is a marketing page and not a manual: 9 phone screens at most, the chat included.
+- Voice: short and warm, plain and candid. It is a marketing page and not a manual: 12 phone screens (390 by 844) at most, 13 for a visitor who asks for less motion, and 1,520 words with the closed answers.
 - The names that the product had before are never used, also not in a link. `src/lib/copy/check-copy.ts` refuses them.
 - English only, one page.
 
 ## Pictures
 
-Two examples are the pictures, and both are invented. The chat that plays under the headline comes from the owner's decision of 22 December 2026: it stands for any desktop AI app, because Marcel has no app of its own. So its title names no product. The example decision below it names no client, and says that it is invented.
+**Marcel is the only character.** He has one round head, the raised drop of the logo and a moustache. The owner chose him on 27 December 2026. He has six colours, one of his own and one for each kind of work, and five moods: awake, reading, writing, waiting for an answer, and done. All of this is one component, `src/components/atoms/marcel`. Do not add a second character.
 
-The chat repeats without an end, so it has a pause control. A visitor who asks for less motion sees the finished chat.
+All other pictures are drawn screens, and all are invented:
+
+- The app window under the headline. It stands for any desktop AI app, because Marcel has no app of his own, so its title names no product. The visitor can choose one of five kinds of work.
+- The install film: drop the zip, say one sentence, done. A note says that it is shortened.
+- One piece of a screen on each card. The visitor can answer the decision in the first card.
+
+The two films play only while they are on the screen, and each has a pause button. A card moves one time when it comes on the screen. A visitor who asks for less motion, or whose browser runs no script, sees the finished pictures.
+
+The font is Figtree. Its file and its licence are in `src/lib/fonts/`, so the page asks no other server for a font.
 
 Real screenshots need a demo mailbox with invented content. Until the owner supplies one, the page has none.
 
