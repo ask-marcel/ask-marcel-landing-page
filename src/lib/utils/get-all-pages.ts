@@ -13,7 +13,7 @@ export type PageInfo = {
 export const getAllPages = async (): Promise<PageInfo[]> => [
   {
     path: '/',
-    lastModified: new Date('2026-12-22'),
+    lastModified: new Date('2026-12-27'),
     changeFrequency: 'monthly',
     priority: 1,
   },
