@@ -254,7 +254,91 @@
         "title": "Better each time",
         "desc": "He learns from what you really sent."
       }
-    ]
+    ],
+    "screens": {
+      "day": {
+        "question": "Move the launch to 24 March?",
+        "context": "The client asked. Your team is free until 28 March.",
+        "yes": {
+          "label": "Yes",
+          "strong": "Reply drafted",
+          "soft": "you press send"
+        },
+        "no": {
+          "label": "Not now",
+          "strong": "Back tomorrow",
+          "soft": "in your next plan"
+        },
+        "caption": "Tuesday",
+        "rows": [
+          {
+            "label": "9:30",
+            "text": "Project meeting",
+            "tag": "Notes ready"
+          },
+          {
+            "label": "11:15",
+            "text": "Budget review",
+            "tag": "Notes ready"
+          },
+          {
+            "label": "14:30",
+            "text": "Two meetings overlap",
+            "tag": "You decide"
+          }
+        ]
+      },
+      "replies": {
+        "caption": "Draft to the project lead",
+        "hello": "Hello,",
+        "lines": [
+          "Thank you for telling me early.",
+          "24 March works for us. You get",
+          "the new plan on Friday."
+        ],
+        "button": "Open in Outlook"
+      },
+      "meetings": {
+        "caption": "Project meeting, Thursday 10:30",
+        "rows": [
+          {
+            "label": "New",
+            "text": "The client asked for 24 March"
+          },
+          {
+            "label": "Ask",
+            "text": "When does the legal review end?"
+          },
+          {
+            "label": "Open",
+            "text": "Two of five deliveries"
+          },
+          {
+            "label": "Missing",
+            "text": "The final cost"
+          }
+        ]
+      },
+      "slides": {
+        "title": "New launch date",
+        "from": "3 March",
+        "to": "24 March",
+        "next": "What it costs",
+        "gap": "Not in your files"
+      },
+      "learning": {
+        "correction": "Shorter, please. And no \"Dear\".",
+        "noted": "Noted",
+        "rule": "Short mails that start with \"Hello\"."
+      },
+      "plugin": {
+        "caption": "New plugin",
+        "file": "meeting-notes.md",
+        "text": "Reads your meeting notes each morning.",
+        "yes": "Add it",
+        "no": "Not now"
+      }
+    }
   },
   "install": {
     "title": {
