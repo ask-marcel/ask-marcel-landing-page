@@ -227,34 +227,60 @@
     "note": "Shortened, in an invented window. The app asks you where to install, and you sign in to Microsoft once in your own browser window."
   },
   "work": {
-    "title": "He prepares the rest",
-    "description": "Marcel reads your mail, calendar, Teams chats and files, and prepares. You choose.",
-    "items": [
-      {
-        "title": "Mail",
-        "desc": "Sorted, with replies in your drafts, written the way you write."
+    "title": "A teammate who prepares.",
+    "description": "He reads your mail, calendar, Teams chats and files.",
+    "more": "You get work that is ready to check, not advice.",
+    "note": "All examples are invented.",
+    "items": {
+      "day": {
+        "title": "Your day, ready to decide",
+        "desc": "One plan each day, with your decisions on top and the people who owe you an answer.",
+        "result": {
+          "strong": "3 drafts wait",
+          "soft": "2 people owe you an answer"
+        }
       },
-      {
-        "title": "Slides",
-        "desc": "A first draft, not a blank page."
+      "replies": {
+        "title": "Replies, ready in your drafts",
+        "desc": "Written the way you write. They wait in Outlook until you press send.",
+        "result": {
+          "strong": "Not sent",
+          "soft": "it waits for you"
+        }
       },
-      {
-        "title": "Meetings",
-        "desc": "Prepared before, followed up after."
+      "meetings": {
+        "title": "Meetings, prepared before you walk in",
+        "desc": "What is new, what to ask, and what is still missing. After it, the follow-up.",
+        "result": {
+          "strong": "Notes ready",
+          "soft": "from 6 mails and 1 file"
+        }
       },
-      {
-        "title": "Documents",
-        "desc": "Built from your own sources. A missing fact stays a visible gap."
+      "slides": {
+        "title": "Slides and documents, a first draft",
+        "desc": "Built from your own files, not a blank page. A missing fact stays a visible gap.",
+        "result": {
+          "strong": "First draft",
+          "soft": "1 gap to fill"
+        }
       },
-      {
-        "title": "One plan",
-        "desc": "What to do today, and who owes you an answer."
+      "learning": {
+        "title": "He learns how you write",
+        "desc": "Correct him in the chat, and he keeps the rule. He also compares his drafts with what you sent.",
+        "result": {
+          "strong": "1 new rule",
+          "soft": "from your correction"
+        }
       },
-      {
-        "title": "Better each time",
-        "desc": "He learns from what you really sent."
+      "plugin": {
+        "title": "Teach him a new job",
+        "desc": "A plugin is one small text file: a new source, or a rule of your own. Take plugins only from people you trust, because a plugin can start a program.",
+        "result": {
+          "strong": "Off until you say yes",
+          "soft": ""
+        }
       }
-    ],
+    },
     "screens": {
       "day": {
         "question": "Move the launch to 24 March?",

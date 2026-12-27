@@ -1,12 +1,9 @@
 import copy from '../../data/copy/en.json';
-import { FeatureIcon1 as MailIcon } from '../components/atoms/icons/feature-icons';
-import { CalendarIcon, DocumentIcon, ListIcon, PresentationIcon, TrendIcon } from '../components/atoms/icons/work-icons';
 import type { FeatureCardProps } from '../components/molecules/feature-card';
 import type { InstallWindowProps } from '../components/molecules/install-window';
 import type { TalkLineKind } from '../components/molecules/talk-line';
 import type { AppWindowProps, Talk } from '../components/organisms/app-window';
 import type { CardSectionProps } from '../components/organisms/card-section';
-import type { FeaturesProps } from '../components/organisms/features';
 import type { FooterProps } from '../components/organisms/footer';
 import type { GetMarcelProps } from '../components/organisms/get-marcel';
 import type { HeroProps } from '../components/organisms/hero';
@@ -17,6 +14,8 @@ import type { Tone } from '../components/types';
 import { toDownloadTarget } from '../lib/release/download-target';
 import { releasePageOf } from '../lib/release/release-page';
 import type { PageCopy } from '../types/page-copy';
+
+export type WorkId = keyof PageCopy['work']['items'];
 
 type Card = Pick<FeatureCardProps, 'title' | 'desc' | 'result' | 'marcel'>;
 type Section = Omit<CardSectionProps, 'children'>;
@@ -29,7 +28,7 @@ export type PageConfig = {
   hero: Omit<HeroProps, 'createLink' | 'children'>;
   app: Pick<AppWindowProps, 'windowTitle' | 'note' | 'choose' | 'control' | 'speakers' | 'composer' | 'talks'>;
   film: Pick<InstallShowProps, 'words' | 'spoken' | 'note' | 'control'> & { screen: Omit<InstallWindowProps, 'frame' | 'control'> };
-  work: FeaturesProps;
+  work: { section: Section; features: (Card & { id: WorkId })[]; screens: PageCopy['work']['screens'] };
   safety: { section: Section; items: Record<keyof PageCopy['safety']['items'], Card>; screens: PageCopy['safety']['screens'] };
   install: Pick<GetMarcelProps, 'title' | 'phone' | 'downloads'> & Pick<InstallShowProps, 'steps' | 'allSteps'> & { description: string };
   faq: QuestionsProps;
@@ -48,8 +47,14 @@ const talkOf = ({ id, name, lines }: { id: string; name: string; lines: { id: st
   lines: lines.map((line) => ({ ...line, id: isLineKind(line.id) ? line.id : 'marcel' })),
 });
 
-// Icons are paired with catalogue entries by position: the text stays in the catalogue, the drawing in the design system.
-const workIcons = [MailIcon, PresentationIcon, CalendarIcon, DocumentIcon, ListIcon, TrendIcon];
+const featuresOf = ({ work: { items } }: PageCopy): PageConfig['work']['features'] => [
+  { id: 'day', ...items.day, marcel: { tone: 'tasks', mood: 'waiting' } },
+  { id: 'replies', ...items.replies, marcel: { tone: 'mail', mood: 'writing' } },
+  { id: 'meetings', ...items.meetings, marcel: { tone: 'meetings', mood: 'reading' } },
+  { id: 'slides', ...items.slides, marcel: { tone: 'slides', mood: 'done' } },
+  { id: 'learning', ...items.learning, marcel: { tone: 'documents', mood: 'reading' } },
+  { id: 'plugin', ...items.plugin, marcel: { tone: 'you', mood: 'awake' } },
+];
 
 const navBarOf = ({ navBar, seo }: PageCopy): PageConfig['navBar'] => ({
   brandImage: { src: seo.images.brandLogo, alt: navBar.logoAlt, width: 32, height: 32 },
@@ -97,7 +102,11 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
     },
     app: { ...app, talks: app.talks.map(talkOf) },
     film: filmOf(pageCopy),
-    work: { sectionTitle: work.title, introText: work.description, features: work.items.map((item, index) => ({ ...item, icon: workIcons.at(index) ?? MailIcon })) },
+    work: {
+      section: { id: 'features', title: work.title, description: work.description, more: work.more, note: work.note },
+      features: featuresOf(pageCopy),
+      screens: work.screens,
+    },
     safety: {
       section: { id: 'limits', title: safety.title, description: safety.description, more: safety.more },
       items: safety.items,

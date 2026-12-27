@@ -1,7 +1,6 @@
 'use client';
 
 import type { ReactElement } from 'react';
-import Features from '../components/organisms/features';
 import { Footer } from '../components/organisms/footer';
 import { Hero } from '../components/organisms/hero';
 import { NavBar } from '../components/organisms/nav-bar';
@@ -14,6 +13,7 @@ import { LiveAppWindow } from './live-app-window';
 import { LiveGetMarcel } from './live-get-marcel';
 import { LiveInstallShow } from './live-install-show';
 import { SafetySection } from './safety-section';
+import { WorkSection } from './work-section';
 
 const config = getPageConfig();
 const { brandImage, brandHref, ...navBar } = config.navBar;
@@ -51,7 +51,7 @@ const HomePage = ({ year }: HomePageProps): ReactElement => (
         <LiveAppWindow />
       </Hero>
       <LiveInstallShow />
-      <Features {...config.work} />
+      <WorkSection />
       <SafetySection />
       <Questions {...config.faq} />
       <LiveGetMarcel />
