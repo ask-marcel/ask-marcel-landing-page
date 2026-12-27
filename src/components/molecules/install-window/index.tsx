@@ -65,7 +65,7 @@ export const InstallWindow: FC<InstallWindowProps> = ({ windowTitle, file, messa
         <span aria-hidden="true">{windowTitle}</span>
         <div className="flex justify-end">{control}</div>
       </div>
-      <div aria-hidden="true" className={`relative h-91 text-base/snug @max-[17rem]:h-110 @md:h-76 ${still && !sent ? 'h-50!' : ''}`}>
+      <div aria-hidden="true" className={`relative h-91 text-base/snug @max-[18.5rem]:h-110 @md:h-76 ${still && !sent ? 'h-50!' : ''}`}>
         <div className="absolute inset-x-4 top-1 flex flex-col gap-3">
           <div className={`grid max-w-[92%] gap-2 self-end rounded-3xl rounded-br-lg bg-ink py-2.5 pr-4.5 pl-3 text-white ${come} ${seenIf(sent)}`}>
             <FileChip file={file} />
@@ -85,7 +85,7 @@ export const InstallWindow: FC<InstallWindowProps> = ({ windowTitle, file, messa
         </div>
 
         <div
-          className={`absolute inset-x-4 flex items-end gap-3 rounded-3xl p-3 transition-[bottom,height,background-color,box-shadow] duration-500 motion-reduce:transition-none ${sent ? 'bottom-4 h-17' : 'bottom-[calc(50%-3.5rem)] h-31 @max-[17rem]:h-37'} ${zip === 'near' ? 'bg-you-soft inset-ring-3 inset-ring-you' : 'bg-bubble'}`}
+          className={`absolute inset-x-4 flex items-end gap-3 rounded-3xl p-3 transition-[bottom,height,background-color,box-shadow] duration-500 motion-reduce:transition-none ${sent ? 'bottom-4 h-17' : 'bottom-[calc(50%-3.5rem)] h-31 @max-[18.5rem]:h-37'} ${zip === 'near' ? 'bg-you-soft inset-ring-3 inset-ring-you' : 'bg-bubble'}`}
         >
           <div className="grid min-h-11 flex-1 content-end gap-2 pb-2">
             {zip === 'dropped' && <FileChip file={file} />}
