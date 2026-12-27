@@ -79,8 +79,6 @@ export const viewportConfig: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#000000' },
-  ],
+  // The paper colour of the page. It has one look, for a light and for a dark system.
+  themeColor: '#F9F9F7',
 };
