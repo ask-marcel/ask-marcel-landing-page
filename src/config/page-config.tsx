@@ -8,8 +8,8 @@ import type { DecisionDemoProps } from '../components/organisms/decision-demo';
 import type { FrequentlyAskedQuestionsProps } from '../components/organisms/faq';
 import type { FeaturesProps } from '../components/organisms/features';
 import type { FooterProps } from '../components/organisms/footer';
+import type { GetMarcelProps } from '../components/organisms/get-marcel';
 import type { HeroProps } from '../components/organisms/hero';
-import type { InstallProps } from '../components/organisms/install';
 import type { InstallShowProps } from '../components/organisms/install-show';
 import type { LocalReasonProps } from '../components/organisms/local-reason';
 import type { PluginsProps } from '../components/organisms/plugins';
@@ -33,7 +33,7 @@ export type PageConfig = {
   film: Pick<InstallShowProps, 'words' | 'spoken' | 'note' | 'control'> & { screen: Omit<InstallWindowProps, 'frame' | 'control'> };
   work: FeaturesProps;
   safety: PrivacyProps;
-  install: Omit<InstallProps, 'createLink'> & Pick<InstallShowProps, 'allSteps'>;
+  install: Pick<GetMarcelProps, 'title' | 'phone' | 'downloads'> & Pick<InstallShowProps, 'steps' | 'allSteps'> & { description: string };
   local: LocalReasonProps;
   plugins: PluginsProps;
   faq: FrequentlyAskedQuestionsProps;
@@ -69,10 +69,7 @@ const installOf = ({ install, links }: PageCopy): PageConfig['install'] => {
   const targets = platforms.map((platform) => toDownloadTarget(platform, { button, coming, releaseFiles: links.releaseFiles }));
   const hasFile = targets.some(({ href }) => href !== undefined);
   return {
-    title: install.title,
-    description: install.description,
-    steps: install.steps,
-    allSteps: install.allSteps,
+    ...install,
     downloads: { note, targets, ...(hasFile && { fingerprint: { name: fingerprint, href: releasePageOf(links.releaseFiles) } }) },
   };
 };
