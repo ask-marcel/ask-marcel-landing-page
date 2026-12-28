@@ -54,7 +54,7 @@ To go back, promote the last good deployment in Vercel, then revert the change o
 
 ### The address of the site
 
-The canonical address, the sitemap and the picture for shared links use `https://www.ask-marcel.com`. Today (22 December 2026) that domain and `ask-marcel.com` still go to the domain registrar, and its certificate does not match the name. The page works at the Vercel address, but a shared link shows no picture. To repair it, add both domains to the Vercel project, the second with a 308 redirect to the first, and change the DNS records to those that Vercel gives.
+The canonical address, the sitemap and the picture for shared links use `https://www.ask-marcel.com`. That address shows this site since 28 December 2026. `https://ask-marcel.com` goes to it with a 308 redirect. Both domains are in the Vercel project, and their DNS records are those that Vercel gives. The name servers changed on that day, so some networks can still reach the old page of the domain registrar for up to two days.
 
 ### The spare way: CI deploys after the gates
 
