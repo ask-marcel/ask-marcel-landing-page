@@ -31,7 +31,7 @@ describe('a visitor who comes after the release', () => {
   it('gets one file for each platform that the build makes', () => {
     const hrefs = getPageConfig(withPlatformStatus('ready')).install.downloads.targets.map((target) => target.href);
 
-    expect(hrefs).toEqual(['win-x64', 'macos-arm64', 'linux-x64'].map((id) => `https://github.com/ask-marcel/ask-marcel/releases/download/test-1/ask-marcel-${id}.zip`));
+    expect(hrefs).toEqual(['win-x64', 'macos-arm64', 'linux-x64'].map((id) => `https://github.com/ask-marcel/ask-marcel/releases/download/test-2/ask-marcel-${id}.zip`));
   });
 });
 

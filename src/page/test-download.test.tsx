@@ -8,7 +8,7 @@ import HomePage from './home-page';
 const page = renderToStaticMarkup(<HomePage year={2031} />);
 const install = page.slice(page.indexOf('id="install"'), page.indexOf('</main>'));
 const downloads = copy.install.downloads;
-const testRelease = 'https://github.com/ask-marcel/ask-marcel/releases/download/test-1';
+const testRelease = 'https://github.com/ask-marcel/ask-marcel/releases/download/test-2';
 
 const withStatus = (status: string): PageCopy => ({
   ...copy,
@@ -28,7 +28,7 @@ describe('a visitor who downloads the test version', () => {
       [
         copy.links.repository,
         copy.links.license,
-        `${copy.links.repository}/releases/tag/test-1`,
+        `${copy.links.repository}/releases/tag/test-2`,
         ...downloads.platforms.map(({ id }) => `${testRelease}/ask-marcel-${id}.zip`),
       ].sort()
     );
@@ -41,7 +41,7 @@ describe('a visitor who downloads the test version', () => {
   });
 
   it('finds the fingerprints of the files from there', () => {
-    expect(install).toContain('href="https://github.com/ask-marcel/ask-marcel/releases/tag/test-1"');
+    expect(install).toContain('href="https://github.com/ask-marcel/ask-marcel/releases/tag/test-2"');
     expect(install).toContain(downloads.fingerprint);
   });
 
@@ -68,7 +68,7 @@ describe('the link to the fingerprints', () => {
     expect(getPageConfig(withStatus('coming')).install.downloads.fingerprint).toBeUndefined();
     expect(getPageConfig(withStatus('ready')).install.downloads.fingerprint).toEqual({
       name: downloads.fingerprint,
-      href: 'https://github.com/ask-marcel/ask-marcel/releases/tag/test-1',
+      href: 'https://github.com/ask-marcel/ask-marcel/releases/tag/test-2',
     });
   });
 });

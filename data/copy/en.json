@@ -6,12 +6,7 @@
     "title": "Ask Marcel: you own the decisions, he owns the execution",
     "description": "Marcel reads your Microsoft 365 mail, calendar and files on your own computer. He prepares replies, slides, meetings and documents, and brings you the decisions. You press send. Free and open source.",
     "keywords": [
-      "Microsoft 365 AI assistant",
-      "Outlook AI drafts",
-      "daily plan from email",
-      "meeting preparation",
-      "AI skill for the Claude desktop app",
-      "open source AI agent"
+      "Microsoft 365 AI assistant"
     ],
     "author": "Ask Marcel contributors",
     "images": {
@@ -22,7 +17,7 @@
   "links": {
     "repository": "https://github.com/ask-marcel/ask-marcel",
     "license": "https://github.com/ask-marcel/ask-marcel/blob/main/LICENSE",
-    "releaseFiles": "https://github.com/ask-marcel/ask-marcel/releases/download/test-1"
+    "releaseFiles": "https://github.com/ask-marcel/ask-marcel/releases/download/test-2"
   },
   "navBar": {
     "brandName": "Ask Marcel",
@@ -498,7 +493,7 @@
       },
       {
         "question": "Where does my mail go?",
-        "answer": "Marcel keeps a working copy in a folder on your computer. Your AI app reads the parts that a task needs and sends them to the company behind that app, under your plan with them. Nothing goes to us."
+        "answer": "Marcel keeps a working copy in a folder on your computer. Your AI app reads the parts that a task needs and sends them to the company behind that app."
       },
       {
         "question": "Can he send by mistake?",
@@ -506,7 +501,7 @@
       },
       {
         "question": "Does he read private events?",
-        "answer": "Yes, like all your other events. What he reads goes to the company behind your AI app, like your mail. If he puts a block in your calendar for one, its title says only that it is a draft preparation, never the subject."
+        "answer": "Yes, like all your other events. What he reads goes to the company behind your AI app. If he puts a block in your calendar for one, its title says only that it is a draft preparation, never the subject."
       },
       {
         "question": "Why not in a chat or in Cowork?",
@@ -522,7 +517,11 @@
       },
       {
         "question": "Which computer do I need?",
-        "answer": "Windows, a Mac with an Apple chip, or Ubuntu or Debian. On a Mac, the installer also asks to allow the program."
+        "answer": "Windows, a Mac with an Apple chip, or Ubuntu or Debian."
+      },
+      {
+        "question": "What about updates?",
+        "answer": "When you use it, at most once a day, Ask Marcel asks GitHub if there is a newer version. GitHub sees the internet address of your computer, as at a download. We receive nothing, and you can switch it off."
       }
     ]
   },

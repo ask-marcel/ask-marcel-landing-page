@@ -39,10 +39,11 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | The visitor signs in, in a window of Edge or Chrome | Command line: `auth/README.md`, `browser-auth.ts` | Code |
 | With neither Edge nor Chrome, he offers to download a browser of his own, about 300 MB | Skill: `references/browser.md` | Text. Nothing downloads before a yes. The page says it in "All steps" |
 | The files are a test version with no signature, and Windows or a Mac can show a warning | `VERSION.json` in each zip has no signer. Skill: `INSTALL.md` | The page says it beside the buttons, with "Not yet tried with a real sign-in on a real Mac" |
-| There is a guide, and the visitor can check the fingerprint of the file | The page of the test release on GitHub, with `READ-ME-FIRST.md` and `SHA256SUMS` | The link goes there. Public since 27 December 2026, and each link of the page answered on that day |
+| There is a guide, and the visitor can check the fingerprint of the file | The page of the test release on GitHub, with `READ-ME-FIRST.md` and `SHA256SUMS` | The link goes there. `test-2` is public since 28 December 2026 |
 | The folder for Marcel must not be in OneDrive | Skill: the store in `.marcel/` is a copy of the mail with no encryption | Text |
 | It signs in through the sign-in of Microsoft's own Teams and Microsoft 365 websites, so no new app is registered in the company | Command line: `auth/README.md`, `browser-auth.ts` | Code. The page says to ask the IT team first. Not tried with a company that blocks it |
-| No server of ours, no usage data | The code of the three programs calls Microsoft only | Read in the code |
+| No server of ours, no usage data | The code of the tools calls Microsoft only. The update check reads one public file on GitHub. After a yes, his own browser is downloaded too | Read in the code |
+| At most once a day, when he is used, he asks GitHub if there is a newer version. GitHub sees the internet address. The visitor can switch it off | Skill: `references/update.md`, the command `update` | Code and tests. The answer in the questions has the same words as the page of the test release |
 | The AI app sends what a task needs to its own company | Skill: `INSTRUCTIONS.md`, the agent reads the mail | Text |
 | Replies wait in the Outlook drafts, in the visitor's style | Skill: `references/drafts.md` | Text. Quality not measured |
 | A first draft of slides | Skill: `agents/document-builder.md` | Text. Without a deck tool in the agent the result is an outline. Quality not measured |
@@ -71,7 +72,7 @@ A row that says "not tried" needs one real try before the first full release. Th
 
 ## Platform truth
 
-- The first files are a test version: the pre-release `test-1` on GitHub. There is no full release yet, so the page never says "release" for it.
+- The first files are a test version: the pre-release `test-2` on GitHub. There is no full release yet, so the page never says "release" for it.
 - There are three builds: Windows x64, Mac with an Apple chip, Linux x64. There is none for an Intel Mac.
 - Their files must be named `ask-marcel-win-x64.zip`, `ask-marcel-macos-arm64.zip` and `ask-marcel-linux-x64.zip`, with no version, because each release has the same file names. The address of the release is in one place, `links.releaseFiles` in `data/copy/en.json`.
 - No file has a signature today. Only the Windows programs are planned with one. The Mac build has had no test on a real Mac.
