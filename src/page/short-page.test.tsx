@@ -114,7 +114,7 @@ describe('the AI agents that Marcel works with', () => {
   });
 
   it('are named as tried only when somebody tried them', () => {
-    expect(copy.install.downloads.needs.join(' ')).toContain('Tried with Claude (paid plan); Hermes and Kimi Code should work too');
+    expect(copy.install.downloads.needs.join(' ')).toContain('Tried with Claude (paid plan), Hermes and Kimi Code');
     expect(texts.filter((text) => /\btested\b/i.test(text))).toEqual([]);
     expect(texts.filter((text) => /\bruns? in\b.*\b(Hermes|Kimi)\b/i.test(text))).toEqual([]);
   });
