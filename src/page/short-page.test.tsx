@@ -77,6 +77,26 @@ describe('the download and the install', () => {
   });
 });
 
+describe('the way back up', () => {
+  it('is a place on the page, so it also works when the address does not change', () => {
+    const link = page.slice(page.lastIndexOf('<a ', page.indexOf(`${copy.footer.top}</a>`)));
+
+    expect(link).toStartWith('<a href="#top"');
+    expect(page.indexOf('id="top"')).toBeGreaterThan(page.indexOf('</header>'));
+    expect(page.indexOf('id="top"')).toBeLessThan(page.indexOf('<h1'));
+  });
+});
+
+describe('the install as it really goes', () => {
+  it('checks the files before it copies them', () => {
+    expect(copy.film.did).toEqual(['Zip opened', 'Files checked', 'Copied to your folder']);
+  });
+
+  it('starts the first run in the folder of the install', () => {
+    expect(copy.install.steps[3]!.desc).toContain('Open a new session in the same folder and say: "first Ask Marcel run".');
+  });
+});
+
 describe('the temporary copy in OneDrive', () => {
   it('is something that he tries to remove, because a removal can fail', () => {
     expect(copy.safety.items.changes.desc).toEndWith('he can put a temporary copy in your OneDrive, then tries to remove it.');
