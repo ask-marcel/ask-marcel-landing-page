@@ -332,7 +332,7 @@
       ],
       "note": "On a Mac, use Chrome or Edge: Safari can unzip the file. Not yet tried with a real sign-in on a real Mac.",
       "bun": {
-        "status": "coming",
+        "status": "ready",
         "question": "Do you have Bun?",
         "name": "Take the Bun zip"
       },
