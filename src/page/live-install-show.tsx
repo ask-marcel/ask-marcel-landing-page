@@ -1,14 +1,18 @@
 import type { FC } from 'react';
+import { DownloadPanel } from '../components/molecules/download-panel';
 import { InstallShow } from '../components/organisms/install-show';
 import { getPageConfig } from '../config/page-config';
 import { useCalm } from '../lib/hooks/use-calm';
 import { useInView } from '../lib/hooks/use-in-view';
 import { usePause } from '../lib/hooks/use-pause';
 import { usePlay } from '../lib/hooks/use-play';
+import { createLinkWrapper } from '../lib/layout/wrappers';
 import { filmStills, installFilm } from '../lib/play/install-film';
 import { plays } from '../lib/play/plays';
 
 const { film: show, install } = getPageConfig();
+const { needs, note, targets, fingerprint } = install.downloads;
+const help = fingerprint && { name: fingerprint.name, Link: createLinkWrapper(fingerprint.href) };
 const { message, did } = show.screen;
 const film = installFilm(message, did.length);
 const stills = filmStills(message, did.length);
@@ -34,7 +38,11 @@ export const LiveInstallShow: FC = () => {
       paused={paused}
       onTogglePause={toggle}
       place={place}
-    />
+      filesNote={note}
+      help={help}
+    >
+      <DownloadPanel createLink={createLinkWrapper} needs={needs} phone={install.phone} targets={targets} />
+    </InstallShow>
   );
 };
 

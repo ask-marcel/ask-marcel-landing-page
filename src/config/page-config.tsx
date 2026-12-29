@@ -1,4 +1,5 @@
 import copy from '../../data/copy/en.json';
+import type { DownloadPanelProps } from '../components/molecules/download-panel';
 import type { FeatureCardProps } from '../components/molecules/feature-card';
 import type { InstallWindowProps } from '../components/molecules/install-window';
 import type { TalkLineKind } from '../components/molecules/talk-line';
@@ -30,7 +31,13 @@ export type PageConfig = {
   film: Pick<InstallShowProps, 'words' | 'spoken' | 'note' | 'control'> & { screen: Omit<InstallWindowProps, 'frame' | 'control'> };
   work: { section: Section; features: (Card & { id: WorkId })[]; screens: PageCopy['work']['screens'] };
   safety: { section: Section; items: Record<keyof PageCopy['safety']['items'], Card>; screens: PageCopy['safety']['screens'] };
-  install: Pick<GetMarcelProps, 'title' | 'phone' | 'downloads'> & Pick<InstallShowProps, 'steps' | 'allSteps'> & { description: string };
+  install: Pick<GetMarcelProps, 'title' | 'cta'> &
+    Pick<InstallShowProps, 'steps' | 'allSteps'> &
+    Pick<DownloadPanelProps, 'phone'> & {
+      description: string;
+      /** The page of the release holds the guide and the fingerprints of the files. */
+      downloads: Pick<DownloadPanelProps, 'needs' | 'targets'> & { note: string; fingerprint?: { name: string; href: string } };
+    };
   faq: QuestionsProps;
   footer: Omit<FooterProps, 'createLink' | 'copyright'>;
 };
@@ -63,7 +70,6 @@ const navBarOf = ({ navBar, seo }: PageCopy): PageConfig['navBar'] => ({
   navLinkProps: [
     { name: navBar.links.work, href: '#features' },
     { name: navBar.links.limits, href: '#limits' },
-    { name: navBar.links.how, href: '#how' },
     { name: navBar.links.questions, href: '#faq' },
   ],
   ctaProps: { name: navBar.cta, href: '#install' },
@@ -75,12 +81,13 @@ const filmOf = ({ film }: PageCopy): PageConfig['film'] => {
   return { words, spoken, note, control, screen: { windowTitle, file, message, hint, did, ready } };
 };
 
-const installOf = ({ install, links }: PageCopy): PageConfig['install'] => {
+const installOf = ({ hero, install, links }: PageCopy): PageConfig['install'] => {
   const { needs, note, fingerprint, button, coming, platforms } = install.downloads;
   const targets = platforms.map((platform) => toDownloadTarget(platform, { button, coming, releaseFiles: links.releaseFiles }));
   const hasFile = targets.some(({ href }) => href !== undefined);
   return {
     ...install,
+    cta: { name: hero.cta.primary, href: '#install' },
     downloads: { needs, note, targets, ...(hasFile && { fingerprint: { name: fingerprint, href: releasePageOf(links.releaseFiles) } }) },
   };
 };

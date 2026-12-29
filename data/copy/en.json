@@ -27,7 +27,6 @@
     "links": {
       "work": "What he prepares",
       "limits": "Clear limits",
-      "how": "Install",
       "questions": "Questions"
     },
     "cta": "Download",
@@ -202,7 +201,7 @@
     "items": {
       "day": {
         "title": "Your day",
-        "desc": "One plan each day, your decisions on top.",
+        "desc": "One daily plan, your decisions on top.",
         "result": {
           "strong": "3 drafts wait",
           "soft": "2 people owe you an answer"
@@ -210,7 +209,7 @@
       },
       "replies": {
         "title": "Your replies",
-        "desc": "Written the way you write. They wait in Outlook until you press send.",
+        "desc": "Written your way. They wait in Outlook until you press send.",
         "result": {
           "strong": "Not sent",
           "soft": "it waits for you"
@@ -319,7 +318,7 @@
       },
       {
         "title": "Sign in and start",
-        "desc": "Open a new session there and say: \"first Ask Marcel run\". Sign in to Microsoft in your browser."
+        "desc": "Open a new session and say: \"first Ask Marcel run\". Sign in to Microsoft in your browser."
       }
     ],
     "downloads": {
@@ -332,7 +331,7 @@
         "It is new: check each draft"
       ],
       "note": "On a Mac, use Chrome or Edge: Safari can unzip the file. Not yet tried with a real sign-in on a real Mac.",
-      "fingerprint": "Guide and fingerprints",
+      "fingerprint": "More help: read the guide",
       "platforms": [
         {
           "id": "win-x64",
@@ -362,7 +361,7 @@
     "items": {
       "changes": {
         "title": "Changes start switched off",
-        "desc": "You say yes to each kind of change. To read an attached file, he can put a temporary copy in your OneDrive, then remove it.",
+        "desc": "You say yes to each kind of change. To read an attached file, he can put a temporary copy in your OneDrive, then tries to remove it.",
         "result": {
           "strong": "You said yes",
           "soft": "to mail drafts"

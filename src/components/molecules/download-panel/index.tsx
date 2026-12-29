@@ -1,0 +1,35 @@
+import type { FC } from 'react';
+import type { CreateLink } from '../../types';
+import type { DownloadLinkProps } from '../download-link';
+import { DownloadLink } from '../download-link';
+
+export type DownloadPanelProps = {
+  createLink: CreateLink;
+  /** What the visitor must have, and must know, before a download. */
+  needs: string[];
+  /** For a visitor on a phone or a tablet, which cannot run Marcel. */
+  phone: string;
+  targets: Omit<DownloadLinkProps, 'createLink'>[];
+};
+
+/** The facts, then the files. The files stand in one column where the film is beside them, else in a row. */
+export const DownloadPanel: FC<DownloadPanelProps> = ({ createLink, needs, phone, targets }) => (
+  <div className="max-md:px-1.5">
+    <ul className="grid gap-x-10 gap-y-2 text-lg/snug md:max-lg:grid-cols-2">
+      {needs.map((need) => (
+        <li key={need} className="flex items-baseline gap-3">
+          <i aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-you" />
+          {need}
+        </li>
+      ))}
+    </ul>
+    <p className="mt-5 hidden text-lg/snug font-medium pointer-coarse:block">{phone}</p>
+    <ul className="mt-6 grid gap-2.5 max-md:-mx-1.5 md:motion-reduce:grid-cols-3 md:max-lg:grid-cols-3 md:noscript:grid-cols-3">
+      {targets.map((target) => (
+        <DownloadLink key={target.name} createLink={createLink} {...target} />
+      ))}
+    </ul>
+  </div>
+);
+
+DownloadPanel.displayName = 'DownloadPanel';

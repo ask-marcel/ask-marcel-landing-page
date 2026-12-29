@@ -37,7 +37,7 @@ describe('a visitor who comes after the release', () => {
 
 describe('finding the way on the page', () => {
   it('points the navigation at the sections of the page', () => {
-    expect(getPageConfig().navBar.navLinkProps.map((link) => link.href)).toEqual(['#features', '#limits', '#how', '#faq']);
+    expect(getPageConfig().navBar.navLinkProps.map((link) => link.href)).toEqual(['#features', '#limits', '#faq']);
   });
 
   it('sends every outside link to the product or its licence', () => {
