@@ -2,8 +2,8 @@
 
 **This is the code of [www.ask-marcel.com](https://www.ask-marcel.com).** Ask Marcel is a skill for
 AI agents that can start programs on your computer, like Claude, Hermes or Kimi Code (tried with
-Claude only). He reads your Outlook, Teams and files, and prepares your replies, meetings and daily
-plan. You press send.
+all three; in Hermes and Kimi Code only a first short use by one person). He reads your Outlook,
+Teams and files, and prepares your replies, meetings and daily plan. You press send.
 
 [Website](https://www.ask-marcel.com) · [Get Ask Marcel](https://github.com/ask-marcel/ask-marcel) · [Change the site](docs/HOW-TO-CHANGE.md)
 
