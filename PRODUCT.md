@@ -34,11 +34,11 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 |:---|:---|:---|
 | Marcel's own commands cannot send a mail, post in Teams or invite a person | Command line: `mail-send-guard.ts` and the no-send tests | Code and tests. The agent itself is held by a written rule (skill: `references/writes.md`), and a plugin can start another program, so the page never says that he "cannot send" |
 | If he gives a colleague a Planner task, Planner tells them | Command line: the option `--notify-others` | Code |
-| Each kind of change starts switched off | Command line: ADR 0006 | Code and tests, with one exception that the page names: to read an attached file, he can put a temporary copy in the visitor's OneDrive, then remove it |
+| Each kind of change starts switched off | Command line: ADR 0006 | Code and tests, with one exception that the page names: to read an attached file, he can put a temporary copy in the visitor's OneDrive, then tries to remove it. A removal can fail |
 | The visitor signs in, in a window of Edge or Chrome | Command line: `auth/README.md`, `browser-auth.ts` | Code. The page says it in "All steps" |
 | With neither Edge nor Chrome, he offers to download a browser of his own, about 300 MB | Skill: `references/browser.md` | Text. Nothing downloads before a yes. The page says it in "All steps" |
 | Marcel is new: check each draft. The Mac file was not tried with a real sign-in on a real Mac | Version 1.0.0 is the first full release. Skill: `INSTALL.md` ("Mac: Not tested") | The page says both beside the buttons |
-| There is a guide, and the visitor can check the fingerprint of the file | The page of the newest full release on GitHub, with `READ-ME-FIRST.md` and `SHA256SUMS` | The link goes there. It works only after 1.0.0 is public |
+| There is a guide | The page of the newest full release on GitHub, with `READ-ME-FIRST.md` | The link at the end of "All steps" goes there. It works only after 1.0.0 is public. The page does not speak of the fingerprints (decision of the owner, 29 December 2026): the page of the release has them, and `INSTALL.md` of the skill compares them |
 | The folder for Marcel must not be in OneDrive | Skill: the store in `.marcel/` is a copy of the mail with no encryption | Text |
 | It signs in through the sign-in of Microsoft's own Teams and Microsoft 365 websites, so no new app is registered in the company | Command line: `auth/README.md`, `browser-auth.ts` | Code. The page says to ask the IT team first. Not tried with a company that blocks it |
 | No server of ours. From Marcel we receive nothing, not even usage data | The code of the tools calls Microsoft only. The update check reads one public file on GitHub. After a yes, his own browser is downloaded too | Read in the code |
@@ -92,8 +92,8 @@ A row that says "not tried" still needs one real try.
 
 All other pictures are drawn screens, and all are invented:
 
-- The app window under the headline. It stands for any desktop AI app, because Marcel has no app of his own, so its title names no product. The visitor can choose one of five kinds of work.
-- The install film: drop the zip, say one sentence, done. A note says that it is shortened.
+- The app window under the headline. It stands for any desktop AI app, because Marcel has no app of his own, so its title names no product. The visitor can choose one of four kinds of work.
+- The install film: drop the zip, say one sentence, done. A note says that it is shortened. It stands with the files and the steps in one section, right after the app window: beside the buttons on a computer, directly below them on a phone. The end of the page has one button that goes up to this section.
 - One piece of a screen on each card: four cards for the work, two for the limits. The visitor can answer the decision in the first card.
 
 The two films play only while they are on the screen, and each has a pause button. A card moves one time when it comes on the screen. A visitor who asks for less motion, or whose browser runs no script, sees the finished pictures.
