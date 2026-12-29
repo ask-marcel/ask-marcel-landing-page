@@ -6,7 +6,7 @@ and daily plan. You press send.
 
 [Website](https://www.ask-marcel.com) · [Get Ask Marcel](https://github.com/ask-marcel/ask-marcel) · [Change the site](docs/HOW-TO-CHANGE.md)
 
-[![Ask Marcel: you own the decisions, Marcel owns the execution](public/og-image.png)](https://www.ask-marcel.com)
+[![The website of Ask Marcel, for contributors. A yellow Marcel with a moustache.](docs/preview.png)](https://www.ask-marcel.com)
 
 Do you want to use Ask Marcel? You do not need this repository: go to
 [the website](https://www.ask-marcel.com). This one is for a person who wants to correct or improve
