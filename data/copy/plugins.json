@@ -117,13 +117,16 @@
   "end": {
     "title": "Nothing fits?",
     "desc": "Tell Marcel what you need every week. He can write a plugin for you.",
-    "cta": "Or tell us your idea",
-    "public": "A public form on GitHub: no names, no company data.",
+    "idea": {
+      "status": "coming",
+      "name": "Or tell us your idea",
+      "public": "A public form on GitHub: no names, no company data."
+    },
     "know": "Good to know",
     "facts": [
       "A plugin works in the daily plan, not for a single question.",
       "It is a rule, not a lock: Marcel can miss it. So check what he prepares.",
-      "Say \"Switch off\" and its name, and it is off.",
+      "Say \"Ask Marcel, switch off week-ahead\", and it is off.",
       "Take other plugins only from people you trust: some can start a program."
     ]
   }
