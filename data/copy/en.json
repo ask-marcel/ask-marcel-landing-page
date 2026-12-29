@@ -17,7 +17,8 @@
   "links": {
     "repository": "https://github.com/ask-marcel/ask-marcel",
     "license": "https://github.com/ask-marcel/ask-marcel/blob/main/LICENSE",
-    "releaseFiles": "https://github.com/ask-marcel/ask-marcel/releases/latest/download"
+    "releaseFiles": "https://github.com/ask-marcel/ask-marcel/releases/latest/download",
+    "pluginIdea": "https://github.com/ask-marcel/ask-marcel/issues/new/choose"
   },
   "navBar": {
     "brandName": "Ask Marcel",
@@ -27,7 +28,8 @@
     "links": {
       "work": "What he prepares",
       "limits": "Clear limits",
-      "questions": "Questions"
+      "questions": "Questions",
+      "plugins": "Plugins"
     },
     "cta": "Download",
     "menuButton": {
@@ -198,6 +200,7 @@
     "description": "He reads your mail, calendar, Teams chats and files.",
     "more": "You check the result.",
     "note": "All examples are invented.",
+    "plugins": "Teach him a new habit with a plugin.",
     "items": {
       "day": {
         "title": "Your day",

@@ -1,0 +1,130 @@
+{
+  "seo": {
+    "title": "{plugins} for Ask Marcel: teach him a new habit",
+    "description": "A plugin is a short text with a rule that Marcel follows when he makes your daily plan. Copy one sentence, read the text, say yes. Free."
+  },
+  "hero": {
+    "title": "Teach Marcel a new habit.",
+    "what": "A plugin is a short text with a rule that Marcel follows when he makes your daily plan.",
+    "more": "Free. You read all of it before it is on.",
+    "cta": "Choose a plugin"
+  },
+  "example": {
+    "title": "One rule. A calmer Monday.",
+    "rule": "In the first plan of each week, add a section \"Week ahead\".",
+    "before": {
+      "caption": "Monday without it",
+      "rows": [
+        {
+          "label": "Mon 9:00",
+          "text": "Team call"
+        },
+        {
+          "label": "Mon 11:00",
+          "text": "Budget"
+        },
+        {
+          "label": "Mon 15:00",
+          "text": "Design review"
+        },
+        {
+          "label": "Tue 10:00",
+          "text": "Client call"
+        },
+        {
+          "label": "Tue 10:00",
+          "text": "Job interview"
+        },
+        {
+          "label": "Wed 9:00",
+          "text": "Workshop"
+        },
+        {
+          "label": "Wed 14:00",
+          "text": "Workshop, part two"
+        },
+        {
+          "label": "Thu 14:00",
+          "text": "Offer review"
+        },
+        {
+          "label": "Fri 11:00",
+          "text": "Team lunch"
+        }
+      ]
+    },
+    "after": {
+      "caption": "Monday with the plugin \"Week ahead\"",
+      "rows": [
+        {
+          "label": "Clash",
+          "text": "Tuesday 10:00, two meetings",
+          "tag": "You decide"
+        },
+        {
+          "label": "Prepare",
+          "text": "The offer review on Thursday"
+        },
+        {
+          "label": "Due",
+          "text": "The offer, on Thursday"
+        },
+        {
+          "label": "Full",
+          "text": "Wednesday, one free hour"
+        }
+      ]
+    }
+  },
+  "steps": {
+    "title": "One sentence. One yes.",
+    "items": [
+      {
+        "title": "Copy it",
+        "desc": "Each card has its own sentence."
+      },
+      {
+        "title": "Say it",
+        "desc": "To your AI agent, in the folder where Marcel makes your plan."
+      },
+      {
+        "title": "Read it",
+        "desc": "Marcel shows the whole text. It is on only after your yes."
+      }
+    ],
+    "note": "Marcel does not know the sentence? First say: \"Update Ask Marcel\"."
+  },
+  "list": {
+    "title": "Pick your first one.",
+    "description": "Start with two or three.",
+    "more": "Each one is only a rule: it starts no program.",
+    "note": "All examples are invented.",
+    "jump": "Kinds of plugins",
+    "card": {
+      "before": "Before",
+      "after": "After",
+      "reads": "Reads",
+      "changes": "May change",
+      "copy": "Copy",
+      "copied": "Copied",
+      "failed": "Mark it and copy",
+      "what": "the sentence for {title}",
+      "whole": "Read the whole text",
+      "exact": "This is exactly what Marcel reads.",
+      "table": "Marcel asks for your list first."
+    }
+  },
+  "end": {
+    "title": "Nothing fits?",
+    "desc": "Tell Marcel what you need every week. He can write a plugin for you.",
+    "cta": "Or tell us your idea",
+    "public": "A public form on GitHub: no names, no company data.",
+    "know": "Good to know",
+    "facts": [
+      "A plugin works in the daily plan, not for a single question.",
+      "It is a rule, not a lock: Marcel can miss it. So check what he prepares.",
+      "Say \"Switch off\" and its name, and it is off.",
+      "Take other plugins only from people you trust: some can start a program."
+    ]
+  }
+}
