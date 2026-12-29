@@ -7,7 +7,10 @@ import { generateMetadataFromSEO } from '../../src/lib/seo/generate-metadata';
 import PluginsPage from '../../src/page/plugins-page';
 import { VisitCount } from '../../src/page/visit-count';
 
-export const metadata: Metadata = generateMetadataFromSEO({ seo: { ...copy.seo, ...getPluginsConfig().seo }, canonicalPath: '/plugins' });
+const { seo } = getPluginsConfig();
+
+/** The title names the product already, so the site does not add its name one more time. */
+export const metadata: Metadata = { ...generateMetadataFromSEO({ seo: { ...copy.seo, ...seo }, canonicalPath: '/plugins' }), title: { absolute: seo.title } };
 
 const Plugins = (): ReactElement => (
   <>
