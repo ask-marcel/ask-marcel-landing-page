@@ -11,7 +11,7 @@ import { filmStills, installFilm } from '../lib/play/install-film';
 import { plays } from '../lib/play/plays';
 
 const { film: show, install } = getPageConfig();
-const { needs, note, targets, fingerprint } = install.downloads;
+const { needs, note, targets, bun, fingerprint } = install.downloads;
 const help = fingerprint && { name: fingerprint.name, Link: createLinkWrapper(fingerprint.href) };
 const { message, did } = show.screen;
 const film = installFilm(message, did.length);
@@ -41,7 +41,7 @@ export const LiveInstallShow: FC = () => {
       filesNote={note}
       help={help}
     >
-      <DownloadPanel createLink={createLinkWrapper} needs={needs} phone={install.phone} targets={targets} />
+      <DownloadPanel createLink={createLinkWrapper} needs={needs} phone={install.phone} targets={targets} {...(bun && { bun })} />
     </InstallShow>
   );
 };

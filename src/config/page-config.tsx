@@ -36,7 +36,7 @@ export type PageConfig = {
     Pick<DownloadPanelProps, 'phone'> & {
       description: string;
       /** The page of the release holds the guide and the fingerprints of the files. */
-      downloads: Pick<DownloadPanelProps, 'needs' | 'targets'> & { note: string; fingerprint?: { name: string; href: string } };
+      downloads: Pick<DownloadPanelProps, 'needs' | 'targets' | 'bun'> & { note: string; fingerprint?: { name: string; href: string } };
     };
   faq: QuestionsProps;
   footer: Omit<FooterProps, 'createLink' | 'copyright'>;
@@ -82,13 +82,19 @@ const filmOf = ({ film }: PageCopy): PageConfig['film'] => {
 };
 
 const installOf = ({ hero, install, links }: PageCopy): PageConfig['install'] => {
-  const { needs, note, fingerprint, button, coming, platforms } = install.downloads;
+  const { needs, note, fingerprint, button, coming, platforms, bun } = install.downloads;
   const targets = platforms.map((platform) => toDownloadTarget(platform, { button, coming, releaseFiles: links.releaseFiles }));
   const hasFile = targets.some(({ href }) => href !== undefined);
   return {
     ...install,
     cta: { name: hero.cta.primary, href: '#install' },
-    downloads: { needs, note, targets, ...(hasFile && { fingerprint: { name: fingerprint, href: releasePageOf(links.releaseFiles) } }) },
+    downloads: {
+      needs,
+      note,
+      targets,
+      ...(hasFile && bun.status === 'ready' && { bun: { question: bun.question, name: bun.name, href: `${links.releaseFiles}/ask-marcel-bun.zip` } }),
+      ...(hasFile && { fingerprint: { name: fingerprint, href: releasePageOf(links.releaseFiles) } }),
+    },
   };
 };
 
