@@ -19,6 +19,15 @@ export const createLinkWrapper = (href: string): ComponentType<AnchorHTMLAttribu
       );
     }
 
+    // A place on this page: the browser scrolls there on each press, the router only when the address changes
+    if (href.startsWith('#')) {
+      return (
+        <a href={href} {...props}>
+          {children}
+        </a>
+      );
+    }
+
     // Regular internal links
     return (
       <Link href={href} {...props}>
