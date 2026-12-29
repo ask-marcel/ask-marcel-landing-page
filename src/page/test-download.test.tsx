@@ -8,29 +8,24 @@ import HomePage from './home-page';
 const page = renderToStaticMarkup(<HomePage year={2031} />);
 const install = page.slice(page.indexOf('id="install"'), page.indexOf('</main>'));
 const downloads = copy.install.downloads;
-const testRelease = 'https://github.com/ask-marcel/ask-marcel/releases/download/test-2';
+const testRelease = 'https://github.com/ask-marcel/ask-marcel/releases/latest/download';
 
 const withStatus = (status: string): PageCopy => ({
   ...copy,
   install: { ...copy.install, downloads: { ...downloads, platforms: downloads.platforms.map((platform) => ({ ...platform, status })) } },
 });
 
-describe('a visitor who downloads the test version', () => {
-  it.each(['win-x64', 'macos-arm64', 'linux-x64'])('gets the file for %s from the test release, and not from the newest one', (id) => {
+describe('a visitor who downloads the files', () => {
+  it.each(['win-x64', 'macos-arm64', 'linux-x64'])('gets the file for %s from the newest full release, and not from an old test version', (id) => {
     expect(install).toContain(`href="${testRelease}/ask-marcel-${id}.zip"`);
-    expect(page).not.toContain('/releases/latest');
+    expect(page).not.toContain('/releases/download/');
   });
 
   it('finds no other outside link on the page than the product, its licence, the files and their fingerprints', () => {
     const outside = new Set([...page.matchAll(/href="(https:[^"]+)"/g)].map((match) => match[1]));
 
     expect([...outside].sort()).toEqual(
-      [
-        copy.links.repository,
-        copy.links.license,
-        `${copy.links.repository}/releases/tag/test-2`,
-        ...downloads.platforms.map(({ id }) => `${testRelease}/ask-marcel-${id}.zip`),
-      ].sort()
+      [copy.links.repository, copy.links.license, `${copy.links.repository}/releases/latest`, ...downloads.platforms.map(({ id }) => `${testRelease}/ask-marcel-${id}.zip`)].sort()
     );
   });
 
@@ -41,7 +36,7 @@ describe('a visitor who downloads the test version', () => {
   });
 
   it('finds the fingerprints of the files from there', () => {
-    expect(install).toContain('href="https://github.com/ask-marcel/ask-marcel/releases/tag/test-2"');
+    expect(install).toContain('href="https://github.com/ask-marcel/ask-marcel/releases/latest"');
     expect(install).toContain(downloads.fingerprint);
   });
 
@@ -68,7 +63,7 @@ describe('the link to the fingerprints', () => {
     expect(getPageConfig(withStatus('coming')).install.downloads.fingerprint).toBeUndefined();
     expect(getPageConfig(withStatus('ready')).install.downloads.fingerprint).toEqual({
       name: downloads.fingerprint,
-      href: 'https://github.com/ask-marcel/ask-marcel/releases/tag/test-2',
+      href: 'https://github.com/ask-marcel/ask-marcel/releases/latest',
     });
   });
 });

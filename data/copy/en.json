@@ -17,7 +17,7 @@
   "links": {
     "repository": "https://github.com/ask-marcel/ask-marcel",
     "license": "https://github.com/ask-marcel/ask-marcel/blob/main/LICENSE",
-    "releaseFiles": "https://github.com/ask-marcel/ask-marcel/releases/download/test-2"
+    "releaseFiles": "https://github.com/ask-marcel/ask-marcel/releases/latest/download"
   },
   "navBar": {
     "brandName": "Ask Marcel",
