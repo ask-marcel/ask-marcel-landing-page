@@ -69,7 +69,9 @@ describe('the cards', () => {
 
 describe('what the page says honestly', () => {
   it('warns of plugins from other people, and names the limits', () => {
-    ['only from people you trust', 'a rule, not a lock', 'not for a single question', 'no names, no company data'].forEach((words) => expect(page).toContain(words));
+    ['only from people you trust', 'a rule, not a lock', 'not for a single question', 'Say "Ask Marcel, switch off week-ahead", and it is off.'].forEach((words) =>
+      expect(page).toContain(words)
+    );
     expect(page).toContain('All examples are invented.');
   });
 

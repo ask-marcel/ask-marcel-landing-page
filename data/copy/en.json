@@ -18,7 +18,7 @@
     "repository": "https://github.com/ask-marcel/ask-marcel",
     "license": "https://github.com/ask-marcel/ask-marcel/blob/main/LICENSE",
     "releaseFiles": "https://github.com/ask-marcel/ask-marcel/releases/latest/download",
-    "pluginIdea": "https://github.com/ask-marcel/ask-marcel/issues/new/choose"
+    "pluginIdea": "https://github.com/ask-marcel/ask-marcel/issues/new?template=plugin-idea.yml"
   },
   "navBar": {
     "brandName": "Ask Marcel",

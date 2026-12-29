@@ -27,14 +27,14 @@ export type PluginsConfig = {
 const tones: Tone[] = ['slides', 'meetings', 'mail', 'tasks', 'documents'];
 
 /** The page of the plugins as component props. The name of the page is the word in the menu, and stands nowhere else. */
-export const getPluginsConfig = ({ navBar, links }: PageCopy = pageCopy): PluginsConfig => {
-  const { seo, hero, example, steps, list, end } = pluginsCopy;
-  const { copy, copied, failed, what, table, ...words } = list.card;
+export const getPluginsConfig = ({ navBar, links }: PageCopy = pageCopy, words: typeof pluginsCopy = pluginsCopy): PluginsConfig => {
+  const { seo, hero, example, steps, list, end } = words;
+  const { copy, copied, failed, what, table, ...cardWords } = list.card;
   const cardsOf = (id: string): Card[] =>
     file.plugins
       .filter(({ category }) => category === id)
       .map(({ name, title, gets, before, after, reads, changes, text, say, hasTable }) => ({
-        ...{ name, title, gets, before, after, reads, changes, text, words },
+        ...{ name, title, gets, before, after, reads, changes, text, words: cardWords },
         sentence: say,
         ...(hasTable && { table }),
         what: what.replace('{title}', title),
@@ -45,7 +45,10 @@ export const getPluginsConfig = ({ navBar, links }: PageCopy = pageCopy): Plugin
     example,
     steps,
     list: { ...list, groups: file.categories.map(({ id, title }, index) => ({ id, name: title, tone: tones.at(index % tones.length) ?? 'you', cards: cardsOf(id) })) },
-    end: { title: end.title, desc: end.desc, know: end.know, facts: end.facts, open: end.public, cta: { name: end.cta, href: links.pluginIdea } },
+    end: {
+      ...{ title: end.title, desc: end.desc, know: end.know, facts: end.facts },
+      ...(end.idea.status === 'ready' && { idea: { name: end.idea.name, href: links.pluginIdea, open: end.idea.public } }),
+    },
     copyWords: { copy, copied, failed },
   };
 };
