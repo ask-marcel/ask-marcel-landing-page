@@ -12,6 +12,6 @@ describe('the page on GitHub that shows the fingerprints of the files', () => {
   });
 
   it('follows the one address in the catalogue', () => {
-    expect(releasePageOf(copy.links.releaseFiles)).toBe(`${copy.links.repository}/releases/tag/test-2`);
+    expect(releasePageOf(copy.links.releaseFiles)).toBe(`${copy.links.repository}/releases/latest`);
   });
 });
