@@ -52,8 +52,6 @@ const featuresOf = ({ work: { items } }: PageCopy): PageConfig['work']['features
   { id: 'replies', ...items.replies, marcel: { tone: 'mail', mood: 'writing' } },
   { id: 'meetings', ...items.meetings, marcel: { tone: 'meetings', mood: 'reading' } },
   { id: 'slides', ...items.slides, marcel: { tone: 'slides', mood: 'done' } },
-  { id: 'learning', ...items.learning, marcel: { tone: 'documents', mood: 'reading' } },
-  { id: 'plugin', ...items.plugin, marcel: { tone: 'you', mood: 'awake' } },
 ];
 
 const navBarOf = ({ navBar, seo }: PageCopy): PageConfig['navBar'] => ({

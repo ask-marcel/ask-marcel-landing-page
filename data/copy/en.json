@@ -232,19 +232,19 @@
   "work": {
     "title": "A teammate who prepares.",
     "description": "He reads your mail, calendar, Teams chats and files.",
-    "more": "You get work ready to check, not advice.",
+    "more": "You get work ready to check.",
     "note": "All examples are invented.",
     "items": {
       "day": {
-        "title": "Your day, ready to decide",
-        "desc": "One plan each day, with your decisions on top and the people who owe you an answer.",
+        "title": "Your day",
+        "desc": "One plan each day, your decisions on top.",
         "result": {
           "strong": "3 drafts wait",
           "soft": "2 people owe you an answer"
         }
       },
       "replies": {
-        "title": "Replies, ready in your drafts",
+        "title": "Your replies",
         "desc": "Written the way you write. They wait in Outlook until you press send.",
         "result": {
           "strong": "Not sent",
@@ -252,42 +252,26 @@
         }
       },
       "meetings": {
-        "title": "Meetings, prepared before you walk in",
-        "desc": "Ask him what is new, what to ask and what is missing. His plan keeps time before and after.",
+        "title": "Your meetings",
+        "desc": "Ask him what is new, what to ask and what is missing.",
         "result": {
           "strong": "Notes ready",
-          "soft": "from 6 mails and 1 file"
+          "soft": "from 6 mails"
         }
       },
       "slides": {
-        "title": "Slides and documents, a first draft",
-        "desc": "Built from your own files. A missing fact stays a visible gap.",
+        "title": "Your documents",
+        "desc": "A first draft, from your own files. A missing fact stays a visible gap.",
         "result": {
           "strong": "First draft",
           "soft": "1 gap to fill"
-        }
-      },
-      "learning": {
-        "title": "He learns how you write",
-        "desc": "Correct him during the daily plan, and he keeps the rule. He also compares drafts with what you sent.",
-        "result": {
-          "strong": "1 new rule",
-          "soft": "from your correction"
-        }
-      },
-      "plugin": {
-        "title": "Teach him a new job",
-        "desc": "A plugin is a small text file: a new source, or your own rule. Take plugins only from people you trust: a plugin can start a program.",
-        "result": {
-          "strong": "Off until you say yes",
-          "soft": ""
         }
       }
     },
     "screens": {
       "day": {
         "question": "Move the launch to 24 March?",
-        "context": "The client asked. Your team is free until 28 March.",
+        "context": "The client asked.",
         "yes": {
           "label": "Yes",
           "strong": "Reply drafted",
@@ -306,11 +290,6 @@
             "tag": "Prep planned"
           },
           {
-            "label": "11:15",
-            "text": "Budget review",
-            "tag": "Prep planned"
-          },
-          {
             "label": "14:30",
             "text": "Two meetings overlap",
             "tag": "You decide"
@@ -321,7 +300,6 @@
         "caption": "Draft to the project lead",
         "hello": "Hello,",
         "lines": [
-          "Thank you for telling me early.",
           "24 March works for us.",
           "Is there more you need?"
         ],
@@ -339,10 +317,6 @@
             "text": "When does the legal review end?"
           },
           {
-            "label": "Open",
-            "text": "Two of five deliveries"
-          },
-          {
             "label": "Missing",
             "text": "The final cost"
           }
@@ -354,18 +328,6 @@
         "to": "24 March",
         "next": "What it costs",
         "gap": "Not in your files"
-      },
-      "learning": {
-        "correction": "Shorter, please. And no \"Dear\".",
-        "noted": "Noted",
-        "rule": "Short mails that start with \"Hello\"."
-      },
-      "plugin": {
-        "caption": "New plugin",
-        "file": "meeting-notes.md",
-        "text": "Reads your meeting notes each morning.",
-        "yes": "Add it",
-        "no": "Not now"
       }
     }
   },
@@ -429,7 +391,7 @@
     "items": {
       "changes": {
         "title": "Changes start switched off",
-        "desc": "You say yes to each kind of change. To read an attached file, he can put a temporary copy in your OneDrive, then remove it. Before a delete, his rule: name each item, then wait for your answer.",
+        "desc": "You say yes to each kind of change. To read an attached file, he can put a temporary copy in your OneDrive, then remove it.",
         "result": {
           "strong": "You said yes",
           "soft": "to mail drafts"
@@ -437,18 +399,10 @@
       },
       "server": {
         "title": "No server of ours",
-        "desc": "We receive nothing, not even usage data. But your AI app sends what a task needs to its own company, under your plan with them.",
+        "desc": "From Marcel we receive nothing, not even usage data. But your AI app sends what a task needs to its own company, under your plan with them.",
         "result": {
           "strong": "To us: nothing",
           "soft": ""
-        }
-      },
-      "signIn": {
-        "title": "On your computer, signed in as you",
-        "desc": "A window of Edge or Chrome opens, and you sign in to Microsoft there, not in the chat. The computer must be awake, with the app open.",
-        "result": {
-          "strong": "App closed?",
-          "soft": "Marcel sleeps"
         }
       }
     },
@@ -462,25 +416,11 @@
           "Planner tasks"
         ]
       },
-      "delete": {
-        "question": "Delete these two old drafts?",
-        "items": [
-          "Agenda for the workshop",
-          "Question about the training"
-        ],
-        "yes": "Yes",
-        "no": "Keep them"
-      },
       "server": {
         "from": "Your Microsoft 365",
         "marcel": "Marcel, on your computer",
         "to": "The company of your AI app",
         "what": "What the task needs"
-      },
-      "signIn": {
-        "window": "Your browser",
-        "title": "Sign in to Microsoft",
-        "button": "Next"
       }
     }
   },

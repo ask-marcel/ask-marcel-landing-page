@@ -13,7 +13,7 @@ const track = 'relative h-7.5 w-12.5 shrink-0 rounded-full';
 const knob = 'absolute top-0.75 left-0.75 size-6 rounded-full bg-white';
 
 export const PermissionScreen: FC<PermissionScreenProps> = ({ caption, on, off }) => (
-  <div className="rounded-l-3xl bg-white py-5 pl-6 text-[1.06rem]/snug shadow-screen md:rounded-3xl">
+  <div className="rounded-l-3xl bg-white py-5 pl-6 text-[1.06rem]/snug shadow-screen">
     <p className="mb-1 text-[0.95rem] text-soft">{caption}</p>
     <ul>
       <li style={after(250)} className={`${row} ${enters}`}>
