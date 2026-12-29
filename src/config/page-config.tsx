@@ -29,7 +29,7 @@ export type PageConfig = {
   hero: Omit<HeroProps, 'createLink' | 'children'>;
   app: Pick<AppWindowProps, 'windowTitle' | 'note' | 'choose' | 'control' | 'speakers' | 'composer' | 'talks'>;
   film: Pick<InstallShowProps, 'words' | 'spoken' | 'note' | 'control'> & { screen: Omit<InstallWindowProps, 'frame' | 'control'> };
-  work: { section: Section; features: (Card & { id: WorkId })[]; screens: PageCopy['work']['screens'] };
+  work: { section: Section; features: (Card & { id: WorkId })[]; plugins: { name: string; href: string }; screens: PageCopy['work']['screens'] };
   safety: { section: Section; items: Record<keyof PageCopy['safety']['items'], Card>; screens: PageCopy['safety']['screens'] };
   install: Pick<GetMarcelProps, 'title' | 'cta'> &
     Pick<InstallShowProps, 'steps' | 'allSteps'> &
@@ -116,6 +116,7 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
     work: {
       section: { id: 'features', title: work.title, description: work.description, more: work.more, note: work.note },
       features: featuresOf(pageCopy),
+      plugins: { name: work.plugins, href: '/plugins' },
       screens: work.screens,
     },
     safety: {

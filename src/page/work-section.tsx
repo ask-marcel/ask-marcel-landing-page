@@ -9,9 +9,11 @@ import type { CardResult } from '../components/types';
 import type { WorkId } from '../config/page-config';
 import { getPageConfig } from '../config/page-config';
 import { useAnswer } from '../lib/hooks/use-answer';
+import { createLinkWrapper } from '../lib/layout/wrappers';
 import { LiveCard } from './live-card';
 
-const { section, features, screens } = getPageConfig().work;
+const { section, features, plugins, screens } = getPageConfig().work;
+const link = { name: plugins.name, Link: createLinkWrapper(plugins.href) };
 
 /** The piece of a screen that shows one kind of work. */
 const WorkScreen: FC<{ id: WorkId; onAnswer: (answer: DecisionAnswer) => void }> = ({ id, onAnswer }) => {
@@ -33,7 +35,7 @@ export type WorkCardsProps = { answer?: CardResult | undefined; onAnswer: (answe
 
 /** The four cards. The first one shows the result of the visitor's answer, and a screen reader reads it out. */
 export const WorkCards: FC<WorkCardsProps> = ({ answer, onAnswer }) => (
-  <CardSection {...section}>
+  <CardSection {...section} link={link}>
     {features.map(({ id, result, ...card }) => (
       <LiveCard key={id} {...card} live={id === 'day'} result={(id === 'day' && answer) || result}>
         <WorkScreen id={id} onAnswer={onAnswer} />
