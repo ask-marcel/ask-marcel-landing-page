@@ -11,6 +11,8 @@ export type GetMarcelProps = {
   /** For a visitor on a phone or a tablet, which cannot run Marcel. */
   phone: string;
   downloads: {
+    /** What the visitor must have, and must know, before a download. */
+    needs: string[];
     note: string;
     /** Where a visitor compares the file with the published one. Absent while there is no file. */
     fingerprint?: { name: string; href: string };
@@ -39,6 +41,14 @@ export const GetMarcel: FC<GetMarcelProps> = ({ createLink, title, phone, downlo
       <span className="block">{title.keep}</span> <span className="block">{title.rest}</span>
     </h2>
     <p className="mt-5 hidden text-lead pointer-coarse:block">{phone}</p>
+    <ul className="mt-7 grid gap-x-10 gap-y-2.5 text-lg/snug md:mt-9 md:grid-cols-2 md:text-xl/snug">
+      {downloads.needs.map((need) => (
+        <li key={need} className="flex items-baseline gap-3">
+          <i aria-hidden="true" className="size-2.5 shrink-0 rounded-full bg-you" />
+          {need}
+        </li>
+      ))}
+    </ul>
     <ul className="mt-8 grid gap-3 max-md:-mx-1.5 md:mt-10 md:grid-cols-3">
       {downloads.targets.map((target) => (
         <DownloadLink key={target.name} createLink={createLink} {...target} />

@@ -30,9 +30,9 @@ describe('a visitor who downloads the files', () => {
   });
 
   it('reads beside the buttons what is not finished, and whom to ask', () => {
-    const beside = install.slice(install.lastIndexOf('.zip"'), install.indexOf('</section>'));
+    const beside = install.slice(0, install.indexOf('</section>'));
 
-    ['test version', 'no signature', 'warning', 'real Mac', 'Ask your IT team first'].forEach((words) => expect(beside).toContain(words));
+    ['It is new', 'real Mac', 'Ask your IT team first'].forEach((words) => expect(beside).toContain(words));
   });
 
   it('finds the fingerprints of the files from there', () => {
@@ -48,8 +48,8 @@ describe('a visitor who downloads the files', () => {
     expect(downloads.fingerprint).toMatch(/guide/i);
   });
 
-  it('gets the sentence that tells the installer about the missing signature', () => {
-    expect(copy.install.steps[2]!.desc).toContain('"Install this skill. It is a test zip with no signature."');
+  it('gets the sentence that starts the install', () => {
+    expect(copy.install.steps[2]!.desc).toContain('"Install this skill."');
   });
 
   it('knows that a computer with neither Edge nor Chrome can get a browser, and how large it is', () => {

@@ -4,7 +4,7 @@
     "siteUrl": "https://www.ask-marcel.com",
     "locale": "en_US",
     "title": "Ask Marcel: you own the decisions, he owns the execution",
-    "description": "Marcel reads your Microsoft 365 mail, calendar and files. He prepares replies, slides, meetings and documents, and brings you the decisions. You press send. Free and open source.",
+    "description": "Marcel reads your Outlook, Teams and files, and prepares your day, your replies, your meetings and your documents. You press send. Free and open source.",
     "keywords": [
       "Microsoft 365 AI assistant"
     ],
@@ -42,12 +42,12 @@
       "marcel": "Marcel owns the execution."
     },
     "audience": "Marcel prepares your work in Outlook, Teams and Office.",
-    "description": "Replies, meetings, slides and documents. Then he brings each decision to you.",
+    "description": "Your day, replies, meetings and documents, ready for your decision.",
     "cta": {
       "primary": "Download",
       "secondary": "See how it works"
     },
-    "state": "Test version. Not signed yet. Runs in the Claude desktop app."
+    "state": "Free and open source. Runs in the Claude desktop app."
   },
   "app": {
     "windowTitle": "Your AI desktop app",
@@ -78,7 +78,7 @@
           },
           {
             "id": "marcel",
-            "text": "Two updates on the Q3 budget. The deadline moved to Friday, and your Thursday is free."
+            "text": "The budget deadline moved to Friday."
           },
           {
             "id": "you",
@@ -90,7 +90,7 @@
           },
           {
             "id": "marcel",
-            "text": "I wrote her a short reply asking for the final numbers, in your style."
+            "text": "I wrote a short reply asking for them, in your style."
           },
           {
             "id": "waiting",
@@ -109,15 +109,11 @@
           },
           {
             "id": "reading",
-            "text": "Reading the invitation and the last mails"
+            "text": "Reading the last mails"
           },
           {
             "id": "marcel",
-            "text": "The client wants a new launch date. Two of five deliveries are open."
-          },
-          {
-            "id": "writing",
-            "text": "Writing your notes"
+            "text": "The client wants a new launch date."
           },
           {
             "id": "done",
@@ -140,43 +136,12 @@
           },
           {
             "id": "marcel",
-            "text": "Your plan and three slides are ready. The final cost is not in your files: I left a gap."
+            "text": "Both are ready. The cost is not in your files: I left a gap."
           },
           {
             "id": "waiting",
             "title": "A first draft",
             "text": "You check it."
-          }
-        ]
-      },
-      {
-        "id": "tasks",
-        "name": "Tasks",
-        "lines": [
-          {
-            "id": "you",
-            "text": "Who owes me an answer?"
-          },
-          {
-            "id": "reading",
-            "text": "Comparing your mails and chats"
-          },
-          {
-            "id": "marcel",
-            "text": "Finance: the final numbers, since Thursday. The supplier: the signed offer, since Monday."
-          },
-          {
-            "id": "you",
-            "text": "Remind the supplier."
-          },
-          {
-            "id": "writing",
-            "text": "Writing a reminder"
-          },
-          {
-            "id": "waiting",
-            "title": "Your draft is in Outlook",
-            "text": "You press send."
           }
         ]
       },
@@ -194,7 +159,7 @@
           },
           {
             "id": "marcel",
-            "text": "Your plan is ready. One price is not in your files. The page says so."
+            "text": "Both are ready. One price is missing, and the page says so."
           },
           {
             "id": "done",
@@ -218,7 +183,7 @@
       "what": "the install film"
     },
     "file": "ask-marcel.zip",
-    "message": "Install this skill. It is a test zip with no signature.",
+    "message": "Install this skill.",
     "hint": "Write a message",
     "did": [
       "Zip opened",
@@ -226,8 +191,8 @@
       "Files checked"
     ],
     "ready": "I'm installed. Open a new session and say: \"first Ask Marcel run\".",
-    "spoken": "You drop the file into your AI app and write one sentence. The app opens the zip, copies the files and checks them.",
-    "note": "Shortened, in an invented window. The app asks you where to install. You sign in to Microsoft in your own browser window, again after about a day."
+    "spoken": "You drop the file into your AI app and write one sentence. The app installs Marcel.",
+    "note": "Shortened, in an invented window. The app asks you where to install. You sign in to Microsoft in your browser, again after about a day."
   },
   "work": {
     "title": "A teammate who prepares.",
@@ -336,31 +301,37 @@
       "keep": "Keep the ten decisions.",
       "rest": "Hand over the rest."
     },
-    "phone": "Marcel runs on a computer. Open this page there to download.",
+    "phone": "Marcel runs on a computer. Open this page there.",
     "allSteps": "All steps",
-    "description": "You need a Microsoft 365 work account, the Claude desktop app with a paid plan, and Edge or Chrome. With neither, Marcel offers to download his own browser (about 300 MB).",
+    "description": "You sign in with Edge or Chrome. With neither, Marcel offers his own browser (about 300 MB).",
     "steps": [
       {
         "title": "Download the zip",
-        "desc": "Pick your computer. Leave the file zipped."
+        "desc": "Leave it zipped."
       },
       {
         "title": "Open a folder for Marcel",
-        "desc": "In the Claude desktop app, open the Code tab, choose Local, and open a new folder, not in OneDrive."
+        "desc": "In the Claude desktop app: the Code tab, Local, and a new folder, not in OneDrive."
       },
       {
         "title": "Drop in the zip",
-        "desc": "Drop it into the message box and write: \"Install this skill. It is a test zip with no signature.\" The box does not take the zip? Write where the file is."
+        "desc": "Drop it into the message box and write: \"Install this skill.\""
       },
       {
         "title": "Sign in and start",
-        "desc": "Open a new session in the same folder and say: \"first Ask Marcel run\". Your browser opens for the Microsoft sign-in."
+        "desc": "Open a new session there and say: \"first Ask Marcel run\". Sign in to Microsoft in your browser."
       }
     ],
     "downloads": {
       "button": "{name} zip",
       "coming": "Coming soon",
-      "note": "On a Mac, use Chrome or Edge: Safari can unzip the file. A test version with no signature: Windows or your Mac can show a warning. Not yet tried with a real sign-in on a real Mac. Ask your IT team first.",
+      "needs": [
+        "A Microsoft 365 work account",
+        "The Claude desktop app, with a paid plan",
+        "Ask your IT team first: some companies block it",
+        "It is new: check each draft"
+      ],
+      "note": "On a Mac, use Chrome or Edge: Safari can unzip the file. Not yet tried with a real sign-in on a real Mac.",
       "fingerprint": "Guide and fingerprints",
       "platforms": [
         {
@@ -428,40 +399,28 @@
     "title": "Questions",
     "items": [
       {
-        "question": "Can I download it today?",
-        "answer": "Yes, a test version. It can have faults: check each draft."
-      },
-      {
         "question": "Where does my mail go?",
-        "answer": "Marcel keeps a working copy in a folder on your computer. Your AI app reads the parts that a task needs and sends them to the company behind that app."
-      },
-      {
-        "question": "Can he send by mistake?",
-        "answer": "His own commands cannot send. Replies wait in your Outlook drafts, and texts for Teams wait in a file. A plugin can start another program, so take plugins only from people you trust."
+        "answer": "Marcel keeps a working copy in a folder on your computer. Your AI app sends what a task needs to its own company."
       },
       {
         "question": "Does he read private events?",
-        "answer": "Yes, like all your other events. What he reads goes to the company behind your AI app. If he puts a block in your calendar for one, its title says only that it is a draft preparation, never the subject."
-      },
-      {
-        "question": "Why not in a chat or in Cowork?",
-        "answer": "They work apart from your computer, so Marcel's sign-in program cannot open its window on your screen. Use the Code tab, with Local selected."
-      },
-      {
-        "question": "What does it cost?",
-        "answer": "Ask Marcel is free and open source, under the MIT license. You pay for the plan of your AI app."
+        "answer": "Yes, and they go to the company behind your AI app. If he adds a calendar block for one, its title is never the subject."
       },
       {
         "question": "Will my company allow it?",
-        "answer": "Marcel signs in as you, in your own mailbox, through the sign-in of Microsoft's own Teams and Microsoft 365 websites. So no new app is registered in your company. Some companies block this. Ask your IT team before you install."
+        "answer": "He signs in as you, through the sign-in of Microsoft's own Teams and Microsoft 365 websites. Some companies block this. Ask your IT team before you install."
       },
       {
-        "question": "Which computer do I need?",
-        "answer": "Windows, a Mac with an Apple chip, or Ubuntu or Debian."
+        "question": "What does it cost?",
+        "answer": "Marcel is free. You pay for your AI app."
+      },
+      {
+        "question": "Can he work in the background?",
+        "answer": "After your yes, your computer updates his copy by itself, also with the app closed. A sign-in window can open about once a day. This is new, few people have tried it, and you can switch it off. Plans and drafts need the app open and the computer awake."
       },
       {
         "question": "What about updates?",
-        "answer": "When you use it, at most once a day, Ask Marcel asks GitHub if there is a newer version. GitHub sees the internet address of your computer, as at a download. We receive nothing, and you can switch it off."
+        "answer": "At most once a day, he asks GitHub for a newer version. GitHub sees your internet address, we receive nothing. You can switch it off."
       }
     ]
   },
