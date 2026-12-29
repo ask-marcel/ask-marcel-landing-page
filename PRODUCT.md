@@ -48,6 +48,10 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | After a yes, the computer updates the copy by itself, also with the app closed. A sign-in window can open about once a day. It can be switched off | Skill: `references/background.md`, the command `background` | Code and tests. **Not tried:** the window on a real desktop, a whole day, and the job on a real Linux or Mac desktop. The page says that it is new and that few people have tried it |
 | Plans and drafts need the app open and the computer awake | The Claude documentation, see "Platform truth" | Text |
 | Made for AI agents that can start programs on the computer, like Claude, Hermes or Kimi Code. Tried with all three | The skill asks an agent for skills, files, commands and internet on the visitor's own computer. The documentation of [Hermes Agent](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills) and [Kimi Code](https://www.kimi.com/code/docs/en/kimi-code-cli/customization/skills.html): both read folders with a `SKILL.md` | **Tried:** Claude, Hermes Agent and Kimi Code. Kimi Code on Windows and Hermes Agent on Linux: one person, a first short use, 29 December 2026, with no problem. That is no full test, so the page never says "tested" or "runs in" for them |
+| `/plugins`: a plugin is a short text with a rule for the daily plan. One sentence, the whole text, one yes. Nothing is on before the yes | Skill 1.1.0: the folder `catalog/`, `references/plugins.md`, the command `plugins` | **Goes online only after 1.1.0 is public.** Each text needs its trial first. "It is a rule, not a lock" stands on the page, because an agent can misread a text |
+| `/plugins`: each one is only a rule and starts no program. Take other plugins only from people you trust: some can start a program | Skill: the check of `catalog/` takes only the kind `rule`. A plugin of another person can have a program | Code for the list, text for the warning |
+| `/plugins`: what a plugin reads and may change, the sentence and the whole text | `data/plugins.json`, a copy of `catalog/index.json` of the newest public release. Nobody edits it by hand | The examples "before" and "after" are invented, and the page says so once |
+| `/plugins`: he can write a plugin for you | Skill 1.1.0: "Marcel offers to build a plugin" | Goes online only after 1.1.0 is public |
 | Cowork, web chats and cloud agents do not work | They work apart from the visitor's computer, so the sign-in program cannot open its window there | Text, not tried |
 | The AI agent sends what a task needs to the company behind its AI model. That is not always the maker of the agent | Skill: `INSTRUCTIONS.md`, the agent reads the mail | Text |
 | Replies wait in the Outlook drafts, in the visitor's style | Skill: `references/drafts.md` | Text. Quality not measured |
@@ -88,7 +92,7 @@ A row that says "not tried" still needs one real try.
 - Existing assets: `public/logo-mark.svg`, `public/og-image.png`.
 - Voice: short and warm, plain and candid. It is a marketing page and not a manual: 10 phone screens (390 by 844) at most, 11 for a visitor who asks for less motion, and 700 words with the closed answers, without the words in the drawn pictures. A detail goes to the guide of the skill, not to the page.
 - The names that the product had before are never used, also not in a link. `src/lib/copy/check-copy.ts` refuses them.
-- English only, one page.
+- English only, two pages: the first page and `/plugins`. The name of the second one is one word in `data/copy/en.json`, `navBar.links.plugins`.
 
 ## Pictures
 
