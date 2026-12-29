@@ -23,7 +23,9 @@ describe('the first screen', () => {
   });
 
   it('says beside the buttons what it costs, and where it runs', () => {
-    expect(page.slice(page.indexOf(copy.hero.cta.secondary), page.indexOf('<figure'))).toContain('Free and open source. Runs in the Claude desktop app.');
+    expect(page.slice(page.indexOf(copy.hero.cta.secondary), page.indexOf('<figure'))).toContain(
+      'Free and open source. Made for AI agents that can start programs on your computer, like Claude, Hermes or Kimi Code.'
+    );
   });
 });
 
@@ -95,7 +97,7 @@ describe('the limits of Marcel', () => {
     ['that each kind of change needs a yes', 'You say yes to each kind of change.'],
     ['the temporary copy in OneDrive', 'To read an attached file, he can put a temporary copy in your OneDrive, then tries to remove it.'],
     ['that we receive nothing', 'From Marcel we receive nothing, not even usage data.'],
-    ['what goes to the company of the AI app', 'your AI app sends what a task needs to its own company, under your plan with them.'],
+    ['what goes to the company of the AI app', 'your AI agent sends what a task needs to the company behind its AI model, under your plan with them.'],
   ])('say %s', (_, sentence) => {
     expect(readable(part('limits'))).toContain(sentence);
   });

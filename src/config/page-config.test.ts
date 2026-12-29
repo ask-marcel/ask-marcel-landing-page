@@ -53,7 +53,7 @@ describe('what the page says about events marked private', () => {
 
     expect(answer).toStartWith('Yes');
     expect(answer).toContain('never the subject');
-    expect(answer).toContain('the company behind your AI app');
+    expect(answer).toContain('the company behind your AI model');
     expect(work.features.filter(({ desc }) => /private/i.test(desc))).toEqual([]);
   });
 });

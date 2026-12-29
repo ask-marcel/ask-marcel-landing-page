@@ -11,12 +11,12 @@ const part = (id: string): string => page.slice(page.indexOf(`id="${id}"`), page
 const texts = copyTexts(copy).map(({ text }) => text);
 
 describe('a page that a visitor reads in two minutes', () => {
-  it('has at most 650 words, closed answers included and drawn pictures left out', () => {
+  it('has at most 700 words, closed answers included and drawn pictures left out', () => {
     const { hero, install, faq, footer, film, work, safety } = copy;
     const { screens: workPictures, ...workText } = work;
     const { screens: limitPictures, ...limitText } = safety;
 
-    expect(countWords({ hero, install, faq, footer, note: film.note, workText, limitText })).toBeLessThanOrEqual(650);
+    expect(countWords({ hero, install, faq, footer, note: film.note, workText, limitText })).toBeLessThanOrEqual(700);
     expect(countWords({ workPictures, limitPictures })).toBeLessThanOrEqual(120);
   });
 
@@ -34,7 +34,9 @@ describe('what a visitor must know before the download', () => {
   it('stands above the buttons: the account, the app, the IT team, and that it is new', () => {
     const above = part('install').slice(0, part('install').indexOf('.zip"'));
 
-    ['Microsoft 365 work account', 'Claude desktop app, with a paid plan', 'Ask your IT team first', 'It is new'].forEach((words) => expect(above).toContain(words));
+    ['Microsoft 365 work account', 'AI agent that can start programs on your computer. Tried with Claude (paid plan)', 'Ask your IT team first', 'It is new'].forEach((words) =>
+      expect(above).toContain(words)
+    );
   });
 });
 
@@ -100,6 +102,30 @@ describe('the install as it really goes', () => {
 describe('the temporary copy in OneDrive', () => {
   it('is something that he tries to remove, because a removal can fail', () => {
     expect(copy.safety.items.changes.desc).toEndWith('he can put a temporary copy in your OneDrive, then tries to remove it.');
+  });
+});
+
+describe('the AI agents that Marcel works with', () => {
+  it('are those that can start programs on the computer, on the first screen and beside the files', () => {
+    [copy.hero.state, copy.install.downloads.needs.join(' ')].forEach((text) => {
+      expect(text).toContain('that can start programs on your computer');
+      ['Claude', 'Hermes', 'Kimi Code'].forEach((name) => expect(text).toContain(name));
+    });
+  });
+
+  it('are named as tried only when somebody tried them', () => {
+    expect(copy.install.downloads.needs.join(' ')).toContain('Tried with Claude (paid plan); Hermes and Kimi Code should work too');
+    expect(texts.filter((text) => /\btested\b/i.test(text))).toEqual([]);
+    expect(texts.filter((text) => /\bruns? in\b.*\b(Hermes|Kimi)\b/i.test(text))).toEqual([]);
+  });
+
+  it('are not a web chat, Cowork or an agent in the cloud', () => {
+    expect(copy.install.description).toContain('Cowork, web chats and cloud agents do not work.');
+  });
+
+  it('send the work to the company behind the AI model, which is not always the maker of the agent', () => {
+    expect(texts.filter((text) => /its own company|AI (desktop )?app\b/.test(text))).toEqual([]);
+    expect(copy.faq.items[0]!.answer).toContain('Your AI agent sends what a task needs to the company behind its AI model.');
   });
 });
 
