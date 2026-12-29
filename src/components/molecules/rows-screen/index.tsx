@@ -3,16 +3,16 @@ import { after, enters } from '../../motion';
 
 export type ScreenRow = { label: string; text: string; tag?: string };
 
-export type RowsProps = { caption: string; rows: ScreenRow[] };
+export type RowsProps = { caption: string; rows: ScreenRow[]; /** The words in front are longer, for example a day and a time. */ wide?: boolean };
 
 /** Lines of a calendar or of a note: a word, what it is, and sometimes its state. */
-export const Rows: FC<RowsProps> = ({ caption, rows }) => (
+export const Rows: FC<RowsProps> = ({ caption, rows, wide = false }) => (
   <>
     <p className="mb-1 text-[0.95rem] text-soft">{caption}</p>
     <ul>
       {rows.map(({ label, text, tag }, index) => (
         <li key={text} style={after(250 + index * 260)} className={`flex items-baseline gap-3 py-2 pr-4 md:gap-3.5 ${enters}`}>
-          <span className="min-w-15 shrink-0 text-soft">{label}</span>
+          <span className={`shrink-0 text-soft ${wide ? 'min-w-23' : 'min-w-15'}`}>{label}</span>
           <b className="font-medium">{text}</b>
           {tag && <em className="ml-auto shrink-0 rounded-full bg-card px-3 py-0.5 text-sm/normal font-medium not-italic max-[26rem]:hidden">{tag}</em>}
         </li>
