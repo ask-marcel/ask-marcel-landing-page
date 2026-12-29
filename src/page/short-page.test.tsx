@@ -38,6 +38,51 @@ describe('what a visitor must know before the download', () => {
   });
 });
 
+describe('the download and the install', () => {
+  const install = part('install');
+  const between = install.slice(install.lastIndexOf('.zip"'), install.indexOf('id="how"'));
+
+  it('are one part of the page, right after the first film: the files, the film, then the steps', () => {
+    const places = ['.zip"', 'id="how"', copy.film.note, copy.install.steps[0]!.desc, copy.install.steps[3]!.desc].map((words) => install.indexOf(words));
+
+    expect(places).not.toContain(-1);
+    expect([...places].sort((a, b) => a - b)).toEqual(places);
+    expect(page.indexOf('id="install"')).toBeLessThan(page.indexOf('id="features"'));
+  });
+
+  it('have nothing to read or to press between the last file and the film', () => {
+    expect(between).toContain('</a>');
+    expect(between).not.toMatch(/<(p|a|button)[ >]/);
+  });
+
+  it('stand on the page one time: the end has one button, and it goes up to them', () => {
+    const end = page.slice(page.indexOf(copy.install.title.keep), page.indexOf('</main>'));
+
+    [...copy.install.steps.map(({ desc }) => desc), ...copy.install.downloads.needs].forEach((text) => expect(page.split(text)).toHaveLength(2));
+    expect([...end.matchAll(/href="\/?([^"]+)"/g)].map(([, href]) => href)).toEqual(['#install']);
+    expect(end).toContain(`>${copy.hero.cta.primary}</a>`);
+  });
+
+  it('have one way in from the menu', () => {
+    const menu = page.slice(page.indexOf('<header'), page.indexOf('</header>'));
+
+    expect([...menu.matchAll(/#(install|how)"/g)].map(([, id]) => id)).toEqual(['install']);
+  });
+
+  it('give more help from the end of the closed steps, and never speak of fingerprints', () => {
+    const steps = install.slice(install.indexOf('<details'), install.indexOf('</details>'));
+
+    expect(steps.slice(steps.indexOf(copy.install.steps[3]!.desc))).toMatch(/href="[^"]+\/releases\/latest"[^>]*>More help: read the guide<\/a>/);
+    expect(page).not.toMatch(/fingerprint/i);
+  });
+});
+
+describe('the temporary copy in OneDrive', () => {
+  it('is something that he tries to remove, because a removal can fail', () => {
+    expect(copy.safety.items.changes.desc).toEndWith('he can put a temporary copy in your OneDrive, then tries to remove it.');
+  });
+});
+
 describe('the background work and the app', () => {
   it('needs a yes, can open a window, is new, and can be switched off', () => {
     const answer = copy.faq.items.find(({ question }) => question.includes('background'))?.answer;
