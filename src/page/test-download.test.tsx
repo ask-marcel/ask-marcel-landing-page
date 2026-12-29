@@ -25,7 +25,12 @@ describe('a visitor who downloads the files', () => {
     const outside = new Set([...page.matchAll(/href="(https:[^"]+)"/g)].map((match) => match[1]));
 
     expect([...outside].sort()).toEqual(
-      [copy.links.repository, copy.links.license, `${copy.links.repository}/releases/latest`, ...downloads.platforms.map(({ id }) => `${testRelease}/ask-marcel-${id}.zip`)].sort()
+      [
+        copy.links.repository,
+        copy.links.license,
+        `${copy.links.repository}/releases/latest`,
+        ...[...downloads.platforms, { id: 'bun' }].map(({ id }) => `${testRelease}/ask-marcel-${id}.zip`),
+      ].sort()
     );
   });
 
