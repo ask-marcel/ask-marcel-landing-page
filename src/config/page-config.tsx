@@ -115,6 +115,7 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
     install: installOf(pageCopy),
     faq: { title: faq.title, faqs: faq.items },
     footer: {
+      visits: footer.visits,
       navigation: [
         { name: footer.follow, href: links.repository },
         { name: footer.license, href: links.license },
