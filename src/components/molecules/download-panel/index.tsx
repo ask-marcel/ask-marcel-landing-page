@@ -19,7 +19,7 @@ type BunLineProps = Pick<DownloadPanelProps, 'createLink'> & NonNullable<Downloa
 const BunLine: FC<BunLineProps> = ({ createLink, question, name, href }) => {
   const Link = createLink(href);
   return (
-    <p className="mt-2 text-soft max-md:px-1.5 md:mt-3">
+    <p className="mt-2 text-soft md:mt-3">
       {question}{' '}
       <Link className="inline-flex min-h-11 items-center rounded-xl text-ink underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink">
         {name}
