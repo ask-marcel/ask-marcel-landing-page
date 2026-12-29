@@ -6,6 +6,10 @@ To go back, promote the last good deployment in Vercel, then revert the change o
 
 `vercel.json` holds the short download addresses, for example `/download/win-x64`. They go to the downloads part of the page until a file is released, and `src/lib/release/vercel-config.test.ts` keeps them equal to the buttons on the page.
 
+## The count of visits
+
+`src/page/visit-count.tsx` puts Vercel Web Analytics and Speed Insights on the page. `app/page.tsx` holds it, because in the layout it would cost 4 KB more JavaScript. They are only in the build that Vercel makes for production (`VERCEL_ENV` is `production`): a local build, a test and a preview send nothing. Each address goes out with no query and no anchor. In the Vercel project, turn on **Analytics** and keep "Enable access to System Environment Variables" on, then deploy again.
+
 ## The address of the site
 
 The canonical address, the sitemap and the picture for shared links use `https://www.ask-marcel.com`. That address shows this site since 28 December 2026. `https://ask-marcel.com` goes to it with a 308 redirect. Both domains are in the Vercel project, and their DNS records are those that Vercel gives. The name servers changed on that day, so some networks can still reach the old page of the domain registrar for up to two days.

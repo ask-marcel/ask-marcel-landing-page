@@ -29,7 +29,7 @@ data/copy/            en.json, the single source of every text of the page
 public/               logo-mark.svg, og-image.png
 src/components/       design system: atoms, molecules, organisms (all styling lives here)
 src/config/           page-config.tsx, from the text to the props of the components
-src/lib/              text check, release state, layout wrappers, seo, hooks, utils
+src/lib/              text check, release state, layout wrappers, seo, count of visits, hooks, utils
 src/lib/play/         what the two films and the cards show, and when
 src/lib/fonts/        Figtree and its licence
 src/page/             home-page.tsx, the one 'use client' shell, and the parts that hold a state
