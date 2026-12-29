@@ -21,7 +21,7 @@ describe('the page that a visitor gets', () => {
     const firstScreen = page.slice(page.indexOf('<main'), page.indexOf('<figure'));
 
     expect(firstScreen).toContain('Outlook, Teams and Office');
-    expect(firstScreen).toContain('Claude desktop app');
+    expect(firstScreen).toContain('AI agents that can start programs on your computer');
   });
 
   it('asks to follow on GitHub one time', () => {

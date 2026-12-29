@@ -31,7 +31,7 @@ export const Hero: FC<HeroProps> = ({ createLink, title, audience, description, 
         {cta2.name}
       </LinkButton>
     </div>
-    <p className="mt-4 text-soft">{state}</p>
+    <p className="mt-4 max-w-160 text-pretty text-soft">{state}</p>
     <div className="mt-22 max-md:-mx-1.5 md:mt-13">{children}</div>
   </section>
 );

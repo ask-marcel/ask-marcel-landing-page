@@ -46,10 +46,10 @@
       "primary": "Download",
       "secondary": "See how it works"
     },
-    "state": "Free and open source. Runs in the Claude desktop app."
+    "state": "Free and open source. Made for AI agents that can start programs on your computer, like Claude, Hermes or Kimi Code."
   },
   "app": {
-    "windowTitle": "Your AI desktop app",
+    "windowTitle": "Your AI agent",
     "note": "An invented example, shortened.",
     "choose": "Choose an example",
     "control": {
@@ -175,7 +175,7 @@
       "say": "Say it.",
       "done": "Done."
     },
-    "windowTitle": "Your AI desktop app",
+    "windowTitle": "Your AI agent",
     "control": {
       "pause": "Pause",
       "play": "Play",
@@ -190,8 +190,8 @@
       "Copied to your folder"
     ],
     "ready": "I'm installed. Open a new session and say: \"first Ask Marcel run\".",
-    "spoken": "You drop the file into your AI app and write one sentence. The app installs Marcel.",
-    "note": "Shortened, in an invented window. The app asks you where to install. You sign in to Microsoft in your browser, again after about a day."
+    "spoken": "You drop the file into your AI agent and write one sentence. The agent installs Marcel.",
+    "note": "Shortened, in an invented window. Your agent asks you where to install. You sign in to Microsoft, again after about a day."
   },
   "work": {
     "title": "A teammate who prepares.",
@@ -302,7 +302,7 @@
     },
     "phone": "Marcel runs on a computer. Open this page there.",
     "allSteps": "All steps",
-    "description": "You sign in with Edge or Chrome. With neither, Marcel offers his own browser (about 300 MB).",
+    "description": "Cowork, web chats and cloud agents do not work. You sign in with Edge or Chrome. With neither, Marcel offers his own browser (about 300 MB).",
     "steps": [
       {
         "title": "Download the zip",
@@ -310,7 +310,7 @@
       },
       {
         "title": "Open a folder for Marcel",
-        "desc": "In the Claude desktop app: the Code tab, Local, and a new folder, not in OneDrive."
+        "desc": "In your AI agent, open a new folder, not in OneDrive. In the Claude desktop app: the Code tab, then Local."
       },
       {
         "title": "Drop in the zip",
@@ -326,7 +326,7 @@
       "coming": "Coming soon",
       "needs": [
         "A Microsoft 365 work account",
-        "The Claude desktop app, with a paid plan",
+        "An AI agent that can start programs on your computer. Tried with Claude (paid plan); Hermes and Kimi Code should work too",
         "Ask your IT team first: some companies block it",
         "It is new: check each draft"
       ],
@@ -369,7 +369,7 @@
       },
       "server": {
         "title": "No server of ours",
-        "desc": "From Marcel we receive nothing, not even usage data. But your AI app sends what a task needs to its own company, under your plan with them.",
+        "desc": "From Marcel we receive nothing, not even usage data. But your AI agent sends what a task needs to the company behind its AI model, under your plan with them.",
         "result": {
           "strong": "To us: nothing",
           "soft": ""
@@ -389,7 +389,7 @@
       "server": {
         "from": "Your Microsoft 365",
         "marcel": "Marcel, on your computer",
-        "to": "The company of your AI app",
+        "to": "The company of the AI model",
         "what": "What the task needs"
       }
     }
@@ -399,19 +399,19 @@
     "items": [
       {
         "question": "Where does my mail go?",
-        "answer": "Marcel keeps a working copy in a folder on your computer. Your AI app sends what a task needs to its own company."
+        "answer": "Marcel keeps a working copy in a folder on your computer. Your AI agent sends what a task needs to the company behind its AI model."
       },
       {
         "question": "Does he read private events?",
-        "answer": "Yes, and they go to the company behind your AI app. If he adds a calendar block for one, its title is never the subject."
+        "answer": "Yes, and they go to the company behind your AI model. If he adds a calendar block for one, its title is never the subject."
       },
       {
         "question": "Will my company allow it?",
-        "answer": "He signs in as you, through the sign-in of Microsoft's own Teams and Microsoft 365 websites. Some companies block this. Ask your IT team before you install."
+        "answer": "He signs in as you, through the sign-in of Microsoft's own Teams and Microsoft 365 websites. Ask your IT team before you install."
       },
       {
         "question": "What does it cost?",
-        "answer": "Marcel is free. You pay for your AI app."
+        "answer": "Marcel is free. Your AI agent can cost money: Claude needs a paid plan."
       },
       {
         "question": "Can he work in the background?",
