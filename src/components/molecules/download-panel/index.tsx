@@ -10,10 +10,28 @@ export type DownloadPanelProps = {
   /** For a visitor on a phone or a tablet, which cannot run Marcel. */
   phone: string;
   targets: Omit<DownloadLinkProps, 'createLink'>[];
+  /** One more zip, for the few who run it with their own Bun. Absent while it is not public. */
+  bun?: { question: string; name: string; href: string };
 };
 
+type BunLineProps = Pick<DownloadPanelProps, 'createLink'> & NonNullable<DownloadPanelProps['bun']>;
+
+const BunLine: FC<BunLineProps> = ({ createLink, question, name, href }) => {
+  const Link = createLink(href);
+  return (
+    <p className="mt-2 text-soft max-md:px-1.5 md:mt-3">
+      {question}{' '}
+      <Link className="inline-flex min-h-11 items-center rounded-xl text-ink underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink">
+        {name}
+      </Link>
+    </p>
+  );
+};
+
+BunLine.displayName = 'BunLine';
+
 /** The facts, then the files. The files stand in one column where the film is beside them, else in a row. */
-export const DownloadPanel: FC<DownloadPanelProps> = ({ createLink, needs, phone, targets }) => (
+export const DownloadPanel: FC<DownloadPanelProps> = ({ createLink, needs, phone, targets, bun }) => (
   <div className="max-md:px-1.5">
     <ul className="grid gap-x-10 gap-y-2 text-lg/snug md:max-lg:grid-cols-2">
       {needs.map((need) => (
@@ -29,6 +47,7 @@ export const DownloadPanel: FC<DownloadPanelProps> = ({ createLink, needs, phone
         <DownloadLink key={target.name} createLink={createLink} {...target} />
       ))}
     </ul>
+    {bun && <BunLine createLink={createLink} {...bun} />}
   </div>
 );
 

@@ -14,6 +14,7 @@ this page start at the root of the repository.
 - **A release**: `links.releaseFiles` in the text file is the one address of the files. The three buttons and the link to the guide follow it. It is `https://github.com/ask-marcel/ask-marcel/releases/latest/download`: always the newest full release. A new release needs no change here.
   - `src/lib/release/vercel-config.test.ts` keeps the three addresses in `vercel.json` the same: Vercel reads that file before the build, so it cannot take them from the text file.
   - On GitHub, do not mark the full release as a pre-release: `latest` does not find one.
+  - The line for people who have Bun is `install.downloads.bun`. With a `status` other than `ready` there is no line. Its file is `ask-marcel-bun.zip`, since version 1.0.1.
   - A platform with a `status` other than `ready` shows "Coming soon" and has no button. Set `ready` only after the file is on the release: a visitor finds a broken link before that.
 - **A new section**: add the text to the catalogue, add an organism in `src/components/organisms/` or a card in `src/page/work-section.tsx`, map it in `src/config/page-config.tsx`, and render it in `src/page/home-page.tsx`.
 - **Visual change**: only in `src/components/**` and the `@theme` tokens in `app/globals.css`. Routes, the page shell, `src/lib/**` and `src/config/**` never carry a class string.
