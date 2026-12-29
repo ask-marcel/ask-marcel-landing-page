@@ -124,7 +124,7 @@ export const getPageConfig = (pageCopy: PageCopy = copy): PageConfig => {
       navigation: [
         { name: footer.follow, href: links.repository },
         { name: footer.license, href: links.license },
-        { name: footer.top, href: '/' },
+        { name: footer.top, href: '#top' },
       ],
     },
   };

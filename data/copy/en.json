@@ -186,8 +186,8 @@
     "hint": "Write a message",
     "did": [
       "Zip opened",
-      "Copied to your folder",
-      "Files checked"
+      "Files checked",
+      "Copied to your folder"
     ],
     "ready": "I'm installed. Open a new session and say: \"first Ask Marcel run\".",
     "spoken": "You drop the file into your AI app and write one sentence. The app installs Marcel.",
@@ -196,7 +196,7 @@
   "work": {
     "title": "A teammate who prepares.",
     "description": "He reads your mail, calendar, Teams chats and files.",
-    "more": "You get work ready to check.",
+    "more": "You check the result.",
     "note": "All examples are invented.",
     "items": {
       "day": {
@@ -318,7 +318,7 @@
       },
       {
         "title": "Sign in and start",
-        "desc": "Open a new session and say: \"first Ask Marcel run\". Sign in to Microsoft in your browser."
+        "desc": "Open a new session in the same folder and say: \"first Ask Marcel run\". Then sign in to Microsoft."
       }
     ],
     "downloads": {

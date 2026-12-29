@@ -17,7 +17,7 @@ export type HeroProps = {
 };
 
 export const Hero: FC<HeroProps> = ({ createLink, title, audience, description, cta1, cta2, state, children }) => (
-  <section className="mx-auto max-w-310 px-5 pt-7.5 md:px-6 md:pt-[clamp(1.75rem,5vw,4.5rem)]">
+  <section id="top" className="mx-auto max-w-310 px-5 pt-7.5 md:px-6 md:pt-[clamp(1.75rem,5vw,4.5rem)]">
     {/* Two sentences, two owners: the space keeps them apart in the accessible name too. */}
     <h1 className="text-display font-medium text-balance">
       <span className="block">{title.you}</span> <span className="block">{title.marcel}</span>
