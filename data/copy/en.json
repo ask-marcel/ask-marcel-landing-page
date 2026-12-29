@@ -4,7 +4,7 @@
     "siteUrl": "https://www.ask-marcel.com",
     "locale": "en_US",
     "title": "Ask Marcel: you own the decisions, he owns the execution",
-    "description": "Marcel reads your Microsoft 365 mail, calendar and files on your own computer. He prepares replies, slides, meetings and documents, and brings you the decisions. You press send. Free and open source.",
+    "description": "Marcel reads your Microsoft 365 mail, calendar and files. He prepares replies, slides, meetings and documents, and brings you the decisions. You press send. Free and open source.",
     "keywords": [
       "Microsoft 365 AI assistant"
     ],
@@ -226,13 +226,13 @@
       "Files checked"
     ],
     "ready": "I'm installed. Open a new session and say: \"first Ask Marcel run\".",
-    "spoken": "An invented example. You drop the file into your AI app and write one sentence. The app opens the zip, copies the files and checks them.",
+    "spoken": "You drop the file into your AI app and write one sentence. The app opens the zip, copies the files and checks them.",
     "note": "Shortened, in an invented window. The app asks you where to install. You sign in to Microsoft in your own browser window, again after about a day."
   },
   "work": {
     "title": "A teammate who prepares.",
     "description": "He reads your mail, calendar, Teams chats and files.",
-    "more": "You get work that is ready to check, not advice.",
+    "more": "You get work ready to check, not advice.",
     "note": "All examples are invented.",
     "items": {
       "day": {
@@ -269,7 +269,7 @@
       },
       "learning": {
         "title": "He learns how you write",
-        "desc": "Correct him during the daily plan, and he keeps the rule. He also compares his drafts with what you sent.",
+        "desc": "Correct him during the daily plan, and he keeps the rule. He also compares drafts with what you sent.",
         "result": {
           "strong": "1 new rule",
           "soft": "from your correction"
@@ -277,7 +277,7 @@
       },
       "plugin": {
         "title": "Teach him a new job",
-        "desc": "A plugin is one small text file: a new source, or a rule of your own. Take plugins only from people you trust, because a plugin can start a program.",
+        "desc": "A plugin is a small text file: a new source, or your own rule. Take plugins only from people you trust: a plugin can start a program.",
         "result": {
           "strong": "Off until you say yes",
           "soft": ""
@@ -529,6 +529,7 @@
     "follow": "Follow on GitHub",
     "license": "License",
     "top": "Back to the top",
+    "visits": "This website, not Marcel, counts visits and measures speed with Vercel. No cookies.",
     "copyright": "© {year} Ask Marcel contributors. MIT license."
   }
 }

@@ -5,9 +5,11 @@ export type FooterProps = {
   createLink: CreateLink;
   navigation: { name: string; href: string }[];
   copyright: string;
+  /** What the website itself counts. */
+  visits: string;
 };
 
-export const Footer: FC<FooterProps> = ({ navigation, copyright, createLink }) => (
+export const Footer: FC<FooterProps> = ({ navigation, copyright, visits, createLink }) => (
   <footer className="mx-auto flex max-w-310 flex-wrap items-center gap-x-7 gap-y-1 px-5 pt-[clamp(4.4rem,8vw,7.5rem)] pb-6.5 text-soft md:px-6">
     <p className="mr-auto max-md:w-full">{copyright}</p>
     <ul className="flex flex-wrap gap-x-7">
@@ -22,6 +24,7 @@ export const Footer: FC<FooterProps> = ({ navigation, copyright, createLink }) =
         );
       })}
     </ul>
+    <p className="w-full">{visits}</p>
   </footer>
 );
 
