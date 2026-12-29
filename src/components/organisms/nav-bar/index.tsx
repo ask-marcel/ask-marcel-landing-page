@@ -13,6 +13,8 @@ export type NavBarProps = {
   /** The name of the navigation, for a screen reader. */
   label: string;
   skip: { name: string; href: string };
+  /** The address of the page around the menu. */
+  path: string;
   navLinkProps: { name: string; href: string }[];
   ctaProps: { name: string; href: string };
   mobileMenuButtonLabels: { open: string; close: string };
@@ -34,6 +36,7 @@ export const NavBar: FC<NavBarProps> = ({
   brandName,
   label,
   skip,
+  path,
   navLinkProps,
   ctaProps,
   mobileMenuButtonLabels,
@@ -63,7 +66,8 @@ export const NavBar: FC<NavBarProps> = ({
                 <li key={href}>
                   <Link
                     onClick={onNavigate}
-                    className={`flex min-h-14 items-center text-2xl font-medium tracking-tight underline-offset-5 hover:underline md:min-h-11 md:min-w-11 md:justify-center md:text-base md:tracking-normal ${focus}`}
+                    aria-current={href === path ? 'page' : undefined}
+                    className={`flex min-h-14 items-center text-2xl font-medium tracking-tight underline-offset-5 hover:underline aria-[current=page]:underline md:min-h-11 md:min-w-11 md:justify-center md:text-base md:tracking-normal ${focus}`}
                   >
                     {name}
                   </Link>
