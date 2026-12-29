@@ -18,7 +18,7 @@ Developers who read the repository are a second group. The GitHub link serves th
 
 Ask Marcel is a skill for a desktop AI agent. The agent becomes Marcel: he reads the visitor's Microsoft 365 work on the visitor's computer, prepares mail, slides, meetings and documents, and brings each decision ready to take.
 
-The page makes a visitor understand this, shows how to install it, and says why it runs on their computer. Before the first full release, success is a visitor who understood and follows the work on GitHub. After it, success is an install by a visitor who knew what they installed.
+The page makes a visitor understand this, shows how to install it, and says why it runs on their computer. Success is an install by a visitor who knew what they installed.
 
 ## Positioning
 
@@ -35,32 +35,29 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | Marcel's own commands cannot send a mail, post in Teams or invite a person | Command line: `mail-send-guard.ts` and the no-send tests | Code and tests. The agent itself is held by a written rule (skill: `references/writes.md`), and a plugin can start another program, so the page never says that he "cannot send" |
 | If he gives a colleague a Planner task, Planner tells them | Command line: the option `--notify-others` | Code |
 | Each kind of change starts switched off | Command line: ADR 0006 | Code and tests, with one exception that the page names: to read an attached file, he can put a temporary copy in the visitor's OneDrive, then remove it |
-| He asks before a delete | Skill: `references/permissions.md` | A written rule for the agent. No code stops a delete once deletes are on, so the page calls it "his rule" |
-| The visitor signs in, in a window of Edge or Chrome | Command line: `auth/README.md`, `browser-auth.ts` | Code |
+| The visitor signs in, in a window of Edge or Chrome | Command line: `auth/README.md`, `browser-auth.ts` | Code. The page says it in "All steps" |
 | With neither Edge nor Chrome, he offers to download a browser of his own, about 300 MB | Skill: `references/browser.md` | Text. Nothing downloads before a yes. The page says it in "All steps" |
-| The files are a test version with no signature, and Windows or a Mac can show a warning | `VERSION.json` in each zip has no signer. Skill: `INSTALL.md` | The page says it beside the buttons, with "Not yet tried with a real sign-in on a real Mac" |
-| There is a guide, and the visitor can check the fingerprint of the file | The page of the test release on GitHub, with `READ-ME-FIRST.md` and `SHA256SUMS` | The link goes there. `test-2` is public since 28 December 2026 |
+| Marcel is new: check each draft. The Mac file was not tried with a real sign-in on a real Mac | Version 1.0.0 is the first full release. Skill: `INSTALL.md` ("Mac: Not tested") | The page says both beside the buttons |
+| There is a guide, and the visitor can check the fingerprint of the file | The page of the newest full release on GitHub, with `READ-ME-FIRST.md` and `SHA256SUMS` | The link goes there. It works only after 1.0.0 is public |
 | The folder for Marcel must not be in OneDrive | Skill: the store in `.marcel/` is a copy of the mail with no encryption | Text |
 | It signs in through the sign-in of Microsoft's own Teams and Microsoft 365 websites, so no new app is registered in the company | Command line: `auth/README.md`, `browser-auth.ts` | Code. The page says to ask the IT team first. Not tried with a company that blocks it |
-| No server of ours, no usage data | The code of the tools calls Microsoft only. The update check reads one public file on GitHub. After a yes, his own browser is downloaded too | Read in the code |
+| No server of ours. From Marcel we receive nothing, not even usage data | The code of the tools calls Microsoft only. The update check reads one public file on GitHub. After a yes, his own browser is downloaded too | Read in the code |
 | The website, not Marcel, counts visits and measures its speed with Vercel, with no cookies | `src/page/visit-count.tsx`. Vercel's pages on [Web Analytics](https://vercel.com/docs/analytics/privacy-policy) ("without using any third-party cookies") and [Speed Insights](https://vercel.com/docs/speed-insights/privacy-policy) (no tie to "a visitor's identity or IP address") | Code and tests. Each address goes out with no query. Vercel makes a hash of the request that changes each day, and sees the place (down to the city), the browser and the kind of device. It also gets the address of the page that the visitor came from, usually only the name of that site. So the page never says "anonymous" |
-| At most once a day, when he is used, he asks GitHub if there is a newer version. GitHub sees the internet address. The visitor can switch it off | Skill: `references/update.md`, the command `update` | Code and tests. The answer in the questions has the same words as the page of the test release |
+| At most once a day, he asks GitHub for a newer version. GitHub sees the internet address. The visitor can switch it off | Skill: `references/update.md`, the command `update` | Code and tests. He asks only when he is used |
+| After a yes, the computer updates the copy by itself, also with the app closed. A sign-in window can open about once a day. It can be switched off | Skill: `references/background.md`, the command `background` | Code and tests. **Not tried:** the window on a real desktop, a whole day, and the job on a real Linux or Mac desktop. The page says that it is new and that few people have tried it |
+| Plans and drafts need the app open and the computer awake | The Claude documentation, see "Platform truth" | Text |
 | The AI app sends what a task needs to its own company | Skill: `INSTRUCTIONS.md`, the agent reads the mail | Text |
 | Replies wait in the Outlook drafts, in the visitor's style | Skill: `references/drafts.md` | Text. Quality not measured |
 | A first draft of slides | Skill: `agents/document-builder.md` | Text. Without a deck tool in the agent the result is an outline. Quality not measured |
 | Documents show a missing fact as a gap | Skill: `references/drafts.md` | Text |
-| In the app window, he does five pieces of work: mail, a meeting, slides, open answers and one page from two files | Command line: the mail, calendar, chat and file commands. Skill: `references/one-question.md`, `references/drafts.md`, `agents/document-builder.md` | Code and text, shortened. A question gives an answer and, on request, one draft: mail, meetings and tasks. Slides and a page come only in a run, so those two talks start with "Ask Marcel, make my plan". The names, the dates and the numbers are invented, and a note below the window says so. The reply only asks: it agrees to nothing, because the decision is the visitor's. Each talk ends with something that the visitor sends or checks |
+| In the app window, he does four pieces of work: mail, a meeting, slides and one page from two files | Command line: the mail, calendar and file commands. Skill: `references/one-question.md`, `references/drafts.md`, `agents/document-builder.md` | Code and text, shortened. A question gives an answer and, on request, one draft: mail and meetings. Slides and a page come only in a run, so those two talks start with "Ask Marcel, make my plan". The names, the dates and the numbers are invented, and a note below the window says so. The reply only asks: it agrees to nothing, because the decision is the visitor's. Each talk ends with something that the visitor sends or checks |
 | In the install film, the app opens the zip, copies it to a folder and checks the files | Skill: `INSTALL.md`, case A, steps 6 and 7 | Text, shortened. The note below the film names what is left out: the question where to install, and the sign-in, which Microsoft asks again after about a day. The film ends with the sentence that starts the first run in a new session |
-| The plan keeps time before and after a meeting. The full notes come when the visitor asks | Skill: `references/plan-commands.md`, `references/one-question.md` | Text |
-| He reads and prepares private events like all others, and the title of a calendar block for one says only that it is a draft preparation, never the subject | Decision of the owner, 22 December 2026. Skill: `references/plan.md`, `agents/drafter.md`; its plan program: `plan-view.ts` | On the main branch of the skill since 22 December 2026. Code and tests for the plan. The title of the block is a written rule for the agent: no code holds it |
-| He keeps a correction that he gets during the daily plan as a rule, and compares his drafts with what the visitor sent | Skill: `references/learn-loop.md` | Text |
-| The four install steps, with the sentence for a zip with no signature | Skill: `INSTALL.md`, case A | **Not tried:** a zip dropped into the Code tab of the Claude desktop app |
-| A plugin is one text file, off until the visitor says yes, and it can start a program | Skill: `references/plugins.md` | Text. **Not tried** by a sentence in the chat |
-| From a normal chat or Cowork, Marcel's sign-in program cannot open its window on the visitor's screen | The Claude help page: Cowork runs on the servers of Anthropic | **Not tried.** Cowork can use a browser of its own in the desktop app, so the page never says that "no browser can open" |
-| One mailbox, no shared mailbox | Command line: `docs/COMMANDS.md` | Documented |
-| The three systems: Windows, a Mac with an Apple chip, Ubuntu or Debian | The three builds, and the Claude desktop app for Linux | On a Mac, the system blocks the program until the visitor allows it (skill: `INSTALL.md`) |
+| The plan plans the preparation of a meeting (the picture of the day shows it). The full notes come when the visitor asks | Skill: `references/plan-commands.md`, `references/one-question.md` | Text |
+| He reads and prepares private events like all others, and the title of a calendar block for one is never the subject | Decision of the owner, 22 December 2026. Skill: `references/plan.md`, `agents/drafter.md`; its plan program: `plan-view.ts` | On the main branch of the skill since 22 December 2026. Code and tests for the plan. The title of the block is a written rule for the agent: no code holds it |
+| The four install steps, with the sentence "Install this skill." | Skill: `INSTALL.md`, case A | **Not tried:** a zip dropped into the Code tab of the Claude desktop app |
+| The three systems: Windows, a Mac with an Apple chip, Linux | The three builds, and the Claude desktop app for Linux | On a Mac, the system blocks the program until the visitor allows it (skill: `INSTALL.md`). The guide of the release says it, not the page |
 
-A row that says "not tried" needs one real try before the first full release. The test version is out before that.
+A row that says "not tried" still needs one real try.
 
 ## Never on the page
 
@@ -69,11 +66,12 @@ A row that says "not tried" needs one real try before the first full release. Th
 - A download link to a file that is not on a release.
 - User counts, stars, testimonials, names of customers, press, benchmarks, certificates, or a comparison with a named competitor. None exists.
 - A length for the install, before someone measures it.
+- A word on the signature of the files (decision of the owner, 29 December 2026). Equally, nothing may say or suggest that a file is signed, checked by Microsoft or Apple, or free of warnings. The page of the release and the guide in the zip say it openly, and the page links to them.
 - Real content from an account, in a text or in a picture.
 
 ## Platform truth
 
-- The first files are a test version: the pre-release `test-2` on GitHub. There is no full release yet, so the page never says "release" for it.
+- The files are those of the newest full release on GitHub. The first one is 1.0.0. A test version is a pre-release and never comes on the page.
 - There are three builds: Windows x64, Mac with an Apple chip, Linux x64. There is none for an Intel Mac.
 - Their files must be named `ask-marcel-win-x64.zip`, `ask-marcel-macos-arm64.zip` and `ask-marcel-linux-x64.zip`, with no version, because each release has the same file names. The address of the release is in one place, `links.releaseFiles` in `data/copy/en.json`.
 - No file has a signature today. Only the Windows programs are planned with one. The Mac build has had no test on a real Mac.
@@ -84,7 +82,7 @@ A row that says "not tried" needs one real try before the first full release. Th
 - Name: **Ask Marcel**. The agent is **Marcel**, "he", always.
 - Author and copyright holder: the Ask Marcel contributors. MIT licensed.
 - Existing assets: `public/logo-mark.svg`, `public/og-image.png`.
-- Voice: short and warm, plain and candid. It is a marketing page and not a manual: 12 phone screens (390 by 844) at most, 13 for a visitor who asks for less motion, and 1,520 words with the closed answers.
+- Voice: short and warm, plain and candid. It is a marketing page and not a manual: 10 phone screens (390 by 844) at most, 11 for a visitor who asks for less motion, and 650 words with the closed answers, without the words in the drawn pictures. A detail goes to the guide of the skill, not to the page.
 - The names that the product had before are never used, also not in a link. `src/lib/copy/check-copy.ts` refuses them.
 - English only, one page.
 
@@ -96,7 +94,7 @@ All other pictures are drawn screens, and all are invented:
 
 - The app window under the headline. It stands for any desktop AI app, because Marcel has no app of his own, so its title names no product. The visitor can choose one of five kinds of work.
 - The install film: drop the zip, say one sentence, done. A note says that it is shortened.
-- One piece of a screen on each card. The visitor can answer the decision in the first card.
+- One piece of a screen on each card: four cards for the work, two for the limits. The visitor can answer the decision in the first card.
 
 The two films play only while they are on the screen, and each has a pause button. A card moves one time when it comes on the screen. A visitor who asks for less motion, or whose browser runs no script, sees the finished pictures.
 

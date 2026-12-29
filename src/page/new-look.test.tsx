@@ -22,8 +22,8 @@ describe('the first screen', () => {
     expect([hero.cta1.href, navBar.ctaProps.href, hero.cta2.href]).toEqual(['#install', '#install', '#how']);
   });
 
-  it('says beside the buttons that it is a test version with no signature', () => {
-    expect(page.slice(page.indexOf(copy.hero.cta.secondary), page.indexOf('<figure'))).toContain('Test version. Not signed yet.');
+  it('says beside the buttons what it costs, and where it runs', () => {
+    expect(page.slice(page.indexOf(copy.hero.cta.secondary), page.indexOf('<figure'))).toContain('Free and open source. Runs in the Claude desktop app.');
   });
 });
 

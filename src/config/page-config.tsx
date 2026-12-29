@@ -76,12 +76,12 @@ const filmOf = ({ film }: PageCopy): PageConfig['film'] => {
 };
 
 const installOf = ({ install, links }: PageCopy): PageConfig['install'] => {
-  const { note, fingerprint, button, coming, platforms } = install.downloads;
+  const { needs, note, fingerprint, button, coming, platforms } = install.downloads;
   const targets = platforms.map((platform) => toDownloadTarget(platform, { button, coming, releaseFiles: links.releaseFiles }));
   const hasFile = targets.some(({ href }) => href !== undefined);
   return {
     ...install,
-    downloads: { note, targets, ...(hasFile && { fingerprint: { name: fingerprint, href: releasePageOf(links.releaseFiles) } }) },
+    downloads: { needs, note, targets, ...(hasFile && { fingerprint: { name: fingerprint, href: releasePageOf(links.releaseFiles) } }) },
   };
 };
 

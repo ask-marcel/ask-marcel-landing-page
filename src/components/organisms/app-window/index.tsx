@@ -60,7 +60,7 @@ export const AppWindow: FC<AppWindowProps> = ({ windowTitle, note, choose, contr
   return (
     <figure className={`relative ${paused ? '**:[animation-play-state:paused]!' : ''}`}>
       <Marcel key={mood} mood={mood} life="always" className="absolute right-[clamp(1rem,5vw,4.5rem)] bottom-full w-26 translate-y-[11%] md:w-[clamp(6.75rem,23vw,18.75rem)]" />
-      <div className="relative grid h-157 grid-cols-[4.4rem_minmax(0,1fr)] overflow-hidden rounded-4xl bg-white shadow-window max-[23rem]:h-187 md:h-150 md:grid-cols-[6.5rem_minmax(0,1fr)] md:rounded-[2.25rem]">
+      <div className="relative grid h-157 grid-cols-[4.4rem_minmax(0,1fr)] overflow-hidden rounded-4xl bg-white shadow-window max-[23rem]:h-187 md:h-126 md:grid-cols-[6.5rem_minmax(0,1fr)] md:rounded-[2.25rem]">
         <div role="group" aria-label={choose} className="flex flex-col items-center gap-1.5 bg-side px-1.5 pt-5 md:px-3 md:pt-6">
           <WindowDots />
           <div className="mt-3 grid w-full gap-1.5">
