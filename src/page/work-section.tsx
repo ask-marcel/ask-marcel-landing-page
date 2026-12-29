@@ -2,8 +2,6 @@ import type { FC } from 'react';
 import type { DecisionAnswer } from '../components/molecules/decision-screen';
 import { DecisionScreen } from '../components/molecules/decision-screen';
 import { DraftScreen } from '../components/molecules/draft-screen';
-import { LessonScreen } from '../components/molecules/lesson-screen';
-import { PluginScreen } from '../components/molecules/plugin-screen';
 import { RowsScreen } from '../components/molecules/rows-screen';
 import { SlidesScreen } from '../components/molecules/slides-screen';
 import { CardSection } from '../components/organisms/card-section';
@@ -26,10 +24,6 @@ const WorkScreen: FC<{ id: WorkId; onAnswer: (answer: DecisionAnswer) => void }>
       return <RowsScreen {...screens.meetings} />;
     case 'slides':
       return <SlidesScreen {...screens.slides} />;
-    case 'learning':
-      return <LessonScreen {...screens.learning} />;
-    case 'plugin':
-      return <PluginScreen {...screens.plugin} />;
   }
 };
 
@@ -37,7 +31,7 @@ WorkScreen.displayName = 'WorkScreen';
 
 export type WorkCardsProps = { answer?: CardResult | undefined; onAnswer: (answer: DecisionAnswer) => void };
 
-/** The six cards. The first one shows the result of the visitor's answer, and a screen reader reads it out. */
+/** The four cards. The first one shows the result of the visitor's answer, and a screen reader reads it out. */
 export const WorkCards: FC<WorkCardsProps> = ({ answer, onAnswer }) => (
   <CardSection {...section}>
     {features.map(({ id, result, ...card }) => (

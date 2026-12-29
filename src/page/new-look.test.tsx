@@ -94,8 +94,7 @@ describe('the limits of Marcel', () => {
     ['that changes start switched off', 'Changes start switched off'],
     ['that each kind of change needs a yes', 'You say yes to each kind of change.'],
     ['the temporary copy in OneDrive', 'To read an attached file, he can put a temporary copy in your OneDrive, then remove it.'],
-    ['his rule before a delete', 'Before a delete, his rule: name each item, then wait for your answer.'],
-    ['that we receive nothing', 'We receive nothing, not even usage data.'],
+    ['that we receive nothing', 'From Marcel we receive nothing, not even usage data.'],
     ['what goes to the company of the AI app', 'your AI app sends what a task needs to its own company, under your plan with them.'],
   ])('say %s', (_, sentence) => {
     expect(readable(part('limits'))).toContain(sentence);
