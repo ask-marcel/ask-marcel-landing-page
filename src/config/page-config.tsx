@@ -71,6 +71,7 @@ const navBarOf = ({ navBar, seo }: PageCopy): PageConfig['navBar'] => ({
     { name: navBar.links.work, href: '#features' },
     { name: navBar.links.limits, href: '#limits' },
     { name: navBar.links.questions, href: '#faq' },
+    { name: navBar.links.plugins, href: '/plugins' },
   ],
   ctaProps: { name: navBar.cta, href: '#install' },
   mobileMenuButtonLabels: navBar.menuButton,

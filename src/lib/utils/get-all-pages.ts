@@ -7,14 +7,19 @@ export type PageInfo = {
 };
 
 /**
- * Every page in the sitemap. The site is a single landing page, so the list is one
- * entry; new routes are added here and the sitemap picks them up automatically.
+ * Every page in the sitemap. New routes are added here and the sitemap picks them up automatically.
  */
 export const getAllPages = async (): Promise<PageInfo[]> => [
   {
     path: '/',
-    lastModified: new Date('2026-12-29'),
+    lastModified: new Date('2026-12-30'),
     changeFrequency: 'monthly',
     priority: 1,
+  },
+  {
+    path: '/plugins',
+    lastModified: new Date('2026-12-30'),
+    changeFrequency: 'monthly',
+    priority: 0.8,
   },
 ];
