@@ -118,7 +118,7 @@
     "title": "Nothing fits?",
     "desc": "Tell Marcel what you need every week. He can write a plugin for you.",
     "idea": {
-      "status": "coming",
+      "status": "ready",
       "name": "Or tell us your idea",
       "public": "A public form on GitHub: no names, no company data."
     },
