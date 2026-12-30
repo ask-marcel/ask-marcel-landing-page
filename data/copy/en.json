@@ -204,7 +204,7 @@
     "items": {
       "day": {
         "title": "Your day",
-        "desc": "One daily plan, your decisions on top.",
+        "desc": "One daily plan, the important things on top.",
         "result": {
           "strong": "3 drafts wait",
           "soft": "2 people owe you an answer"

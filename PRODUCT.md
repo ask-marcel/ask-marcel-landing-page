@@ -56,6 +56,7 @@ Each claim on the page needs a line here. "Skill" is the folder of the skill in 
 | `/plugins`: he can write a plugin for you | Skill 1.1.0: "Marcel offers to build a plugin" | Public since 2026-12-30 |
 | Cowork, web chats and cloud agents do not work | They work apart from the visitor's computer, so the sign-in program cannot open its window there | Text, not tried |
 | The AI agent sends what a task needs to the company behind its AI model. That is not always the maker of the agent | Skill: `INSTRUCTIONS.md`, the agent reads the mail | Text |
+| One daily plan, the important things on top | Skill 1.2.0: a plan of more than 700 words starts with one page for today: now, decide, meetings, notes to self, team. `references/plan-commands.md`, "The first page" | Code and tests for the page. **Goes online only after 1.2.0 is public** |
 | Replies wait in the Outlook drafts, in the visitor's style | Skill: `references/drafts.md` | Text. Quality not measured |
 | A first draft of slides | Skill: `agents/document-builder.md` | Text. Without a deck tool in the agent the result is an outline. Quality not measured |
 | Documents show a missing fact as a gap | Skill: `references/drafts.md` | Text |
