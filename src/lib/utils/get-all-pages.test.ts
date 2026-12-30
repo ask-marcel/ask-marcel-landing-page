@@ -20,8 +20,8 @@ describe('collecting every page for the sitemap', () => {
     expect(paths).toContain('/');
   });
 
-  it('publishes a single page, because the site is one landing page', async () => {
-    expect(await getAllPages()).toHaveLength(1);
+  it('publishes the first page and the page of the plugins', async () => {
+    expect(await getAllPages()).toHaveLength(2);
   });
 
   it('lists every page exactly once, so the sitemap has no duplicates', async () => {
