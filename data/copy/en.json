@@ -331,9 +331,9 @@
         "A Microsoft 365 work account",
         "An AI agent that can start programs on your computer. Tried with Claude (paid plan), Hermes and Kimi Code",
         "Ask your IT team first: some companies block it",
-        "It is new: check each draft"
+        "Check each draft before you send it"
       ],
-      "note": "On a Mac, use Chrome or Edge: Safari can unzip the file. Not yet tried with a real sign-in on a real Mac.",
+      "note": "On a Mac, use Chrome or Edge: Safari can unzip the file. Tell us how the sign-in works on your Mac.",
       "bun": {
         "status": "ready",
         "question": "Have Bun?",
@@ -423,7 +423,7 @@
       },
       {
         "question": "Can he work in the background?",
-        "answer": "After your yes, your computer updates his copy by itself, also with the app closed. A sign-in window can open about once a day. This is new, few people have tried it, and you can switch it off. Plans and drafts need the app open and the computer awake."
+        "answer": "After your yes, your computer updates his copy by itself, also with the app closed. A sign-in window can open about once a day. You can switch it off at any time. Plans and drafts need the app open and the computer awake."
       },
       {
         "question": "What about updates?",

@@ -31,11 +31,11 @@ describe('a page that a visitor reads in two minutes', () => {
 });
 
 describe('what a visitor must know before the download', () => {
-  it('stands above the buttons: the account, the app, the IT team, and that it is new', () => {
+  it('stands above the buttons: the account, the app, the IT team, and to check each draft', () => {
     const above = part('install').slice(0, part('install').indexOf('.zip"'));
 
-    ['Microsoft 365 work account', 'AI agent that can start programs on your computer. Tried with Claude (paid plan)', 'Ask your IT team first', 'It is new'].forEach((words) =>
-      expect(above).toContain(words)
+    ['Microsoft 365 work account', 'AI agent that can start programs on your computer. Tried with Claude (paid plan)', 'Ask your IT team first', 'Check each draft'].forEach(
+      (words) => expect(above).toContain(words)
     );
   });
 });
@@ -130,10 +130,10 @@ describe('the AI agents that Marcel works with', () => {
 });
 
 describe('the background work and the app', () => {
-  it('needs a yes, can open a window, is new, and can be switched off', () => {
+  it('needs a yes, can open a window, and can be switched off', () => {
     const answer = copy.faq.items.find(({ question }) => question.includes('background'))?.answer;
 
-    ['After your yes', 'A sign-in window can open about once a day', 'few people have tried it', 'you can switch it off'].forEach((words) => expect(answer).toContain(words));
+    ['After your yes', 'A sign-in window can open about once a day', 'You can switch it off'].forEach((words) => expect(answer).toContain(words));
     expect(answer).toContain('Plans and drafts need the app open and the computer awake.');
   });
 });

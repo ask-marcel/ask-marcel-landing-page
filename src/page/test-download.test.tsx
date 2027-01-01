@@ -37,7 +37,7 @@ describe('a visitor who downloads the files', () => {
   it('reads beside the buttons what is not finished, and whom to ask', () => {
     const beside = install.slice(0, install.indexOf('</section>'));
 
-    ['It is new', 'real Mac', 'Ask your IT team first'].forEach((words) => expect(beside).toContain(words));
+    ['Check each draft', 'on your Mac', 'Ask your IT team first'].forEach((words) => expect(beside).toContain(words));
   });
 
   it('finds the fingerprints of the files from there', () => {
