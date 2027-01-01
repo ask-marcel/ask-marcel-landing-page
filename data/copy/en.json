@@ -427,7 +427,7 @@
       },
       {
         "question": "What about updates?",
-        "answer": "At most once a day, he asks GitHub for a newer version. GitHub sees your internet address, we receive nothing. You can switch it off."
+        "answer": "Daily, or when you ask, he checks GitHub for a newer version. GitHub sees your internet address, we receive nothing. You can switch it off."
       }
     ]
   },
